@@ -98,7 +98,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  to={LocaleRoutes.brunoWorkshop}
+                  to={LocaleRoutes.playwrightApiWorkshop}
                   params={localizedParams}
                   className={externalLinkClass}
                 >

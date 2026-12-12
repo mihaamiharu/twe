@@ -1,13 +1,13 @@
 {
-  "bruno": {
+  "playwrightApi": {
     "seo": {
-      "title": "Ngulik Bruno — Free 8-Session API Automation Cohort | TestingWithEkki",
-      "description": "From zero-coding manual QA to API automation in 8 live online sessions (5 seats). Fundamentals first with TestingWithEkki, AI speed-up via @usebruno/mcp, Rp 0 tuition + Rp 500k 100% refundable deposit."
+      "title": "Ngulik Playwright API — Free 8-Session API Automation Cohort | TestingWithEkki",
+      "description": "From zero-coding manual QA to API automation in 8 live online sessions (5 seats). Visual Swagger UI bridge + TestingWithEkki pre-work, Playwright TypeScript, AI speed-up, Rp 0 tuition + Rp 500k 100% refundable deposit."
     },
     "hero": {
       "eyebrow": "FREE LIVE COHORT · 8 SESSIONS · BATCH 1 (5 SEATS)",
-      "title": "Ngulik Bruno: From zero-coding manual QA to API automation",
-      "description": "An 8-session online cohort designed for manual QA engineers with zero coding background. Build strong HTTP, assertion, and chaining fundamentals first using TestingWithEkki lessons—then speed up real-world API testing with AI and @usebruno/mcp.",
+      "title": "Ngulik Playwright API: From zero-coding manual QA to API automation",
+      "description": "An 8-session online cohort designed for manual QA engineers with zero coding background. Start visually with Swagger UI, build strong TypeScript and Playwright fundamentals via TestingWithEkki lessons—then speed up real-world API testing with AI.",
       "meta": {
         "free": "Rp 0 Tuition (Rp 500k Refundable Deposit)",
         "format": "8 Live Sessions · 5 Seats",
@@ -27,19 +27,19 @@
       "helper": "Double opt-in · Confirm your email to receive cohort schedule, pre-work, and refundable commitment deposit details.",
       "invalidEmail": "Please enter a valid email address.",
       "successTitle": "Check your inbox to confirm your application",
-      "successMessage": "We sent a confirmation link to your email. Click it to receive the Ngulik Bruno 8-session schedule, TestingWithEkki pre-work, and refundable deposit details.",
+      "successMessage": "We sent a confirmation link to your email. Click it to receive the Ngulik Playwright API 8-session schedule, TestingWithEkki pre-work, and refundable deposit details.",
       "alreadySubscribedTitle": "You're already on the list",
-      "alreadySubscribedMessage": "This email is already confirmed—you're on the list for Ngulik Bruno Batch 1 updates and upcoming Ngulik Playwright & Ngulik Maestro cohorts.",
+      "alreadySubscribedMessage": "This email is already confirmed—you're on the list for Ngulik Playwright API Batch 1 updates and upcoming Ngulik Playwright Web & Ngulik Maestro cohorts.",
       "rateLimitError": "Too many attempts. Please wait a few minutes before trying again.",
       "errorMessage": "We couldn't save your registration right now. Please try again in a moment.",
       "reset": "Use a different email"
     },
     "preview": {
-      "fileLabel": "04-approve-booking.bru",
-      "badge": "API + APPROVAL + WEBHOOK",
-      "footerLeft": "PLAIN-TEXT GIT DIFF",
-      "footerRight": "@usebruno/mcp",
-      "caption": "You learn every HTTP block, assertion, and script manually first—then pair Bruno's plain-text .bru files with @usebruno/mcp to move faster without losing QA control."
+      "fileLabel": "tests/approvals.spec.ts",
+      "badge": "PLAYWRIGHT API + WEBHOOK",
+      "footerLeft": "TYPESCRIPT · FIXTURES · POLLING",
+      "footerRight": "npx playwright test",
+      "caption": "Inspect HTTP visually in Swagger UI first, write clean TypeScript fixtures manually, then use AI strictly to speed up edge-case coverage and CI failure triage."
     },
     "commitment": {
       "eyebrow": "TRANSPARENCY, DEPOSIT & REQUIREMENTS",
@@ -54,33 +54,33 @@
         "aiSub": {
           "badge": "PREREQUISITE · BATCH 1 (5 SEATS)",
           "title": "Active ~$20/mo AI subscription required",
-          "description": "Keep an active ~$20/mo AI plan (Claude Pro, Cursor Pro, ChatGPT Plus, or equivalent) during the cohort. Sessions 1–3 build manual fundamentals; Sessions 4–7 use AI as tutor and speed-up via @usebruno/mcp."
+          "description": "Keep an active ~$20/mo AI plan (Claude Pro, Cursor Pro, ChatGPT Plus, or equivalent) during the cohort. Sessions 1–3 build manual Playwright fundamentals; Sessions 4–7 use AI as tutor and speed-up."
         },
         "refundRule": {
           "badge": "FINAL PROJECT EVALUATION",
           "title": "Graded at Session 8 Demo Day for full refund",
-          "description": "Deliver a clean Bruno repo covering a multi-role E2E flow, webhook verification, CSV data-driven tests, 3+ caught bugs, green GitHub Actions CI, and explain your own tests during Demo Day."
+          "description": "Deliver a clean Playwright TypeScript repo with custom multi-role fixtures, expect.poll() webhook verification, data-driven tests, 3+ caught bugs, green GitHub Actions CI + HTML Report, and explain your own code at Demo Day."
         }
       }
     },
     "highlights": {
       "eyebrow": "HOW YOU LEARN",
-      "title": "Fundamentals first, AI strictly as your speed-up",
+      "title": "One Playwright stack from day one, zero wasted syntax",
       "items": {
-        "gitNative": {
+        "fundamentals": {
           "number": "01",
-          "title": "Zero-coding friendly + TWE pre-work",
-          "description": "Before live sessions on JS or test design, you complete short interactive lessons and coding drills right here on TestingWithEkki so 90-minute calls stay practical."
+          "title": "Visual Swagger bridge + TWE pre-work",
+          "description": "Start Session 1 visually in Swagger UI (/docs) so HTTP clicks immediately—then reinforce JS, TypeScript, async/await, and fixtures with TestingWithEkki /learn & /practice drills."
         },
-        "aiMcp": {
+        "aiPhased": {
           "number": "02",
           "title": "Phased AI: Dictionary -> Tutor -> Speed-Up",
-          "description": "Sessions 1–3 ban AI codegen so you master HTTP and assertions yourself. Sessions 4–5 enforce Read-Before-Run. Sessions 6–7 unlock @usebruno/mcp speed-up with strict diff auditing."
+          "description": "Sessions 1–3 ban AI codegen so you master Playwright APIRequestContext and assertions yourself. Sessions 4–5 enforce Read-Before-Run. Sessions 6–7 unlock AI speed-up with strict diff auditing."
         },
         "realApi": {
           "number": "03",
           "title": "One complex practice system end-to-end",
-          "description": "Practice on a realistic multi-role system with bookings, wallet & vouchers, approval workflows, in-app notifications, webhooks, and seeded bugs—the exact backend reused in Playwright & Maestro."
+          "description": "Test a realistic multi-role system with bookings, wallet & vouchers, approval workflows, in-app notifications, webhooks, and seeded bugs—the exact backend reused in Playwright Web & Maestro."
         }
       }
     },
@@ -95,122 +95,122 @@
           "number": "01",
           "duration": "90 min",
           "checkpoint": "sesi-1",
-          "title": "API Mental Model & Your First Bruno Request",
-          "summary": "Understand how APIs work behind the UI without scary jargon and send your first real requests in Bruno.",
+          "title": "Visual API Bridge (Swagger UI) -> First Playwright Test",
+          "summary": "See how APIs work visually in Swagger UI (/docs) first, then turn those exact requests into your first Playwright API tests.",
           "topics": {
-            "t1": "UI testing vs API testing in plain language (TWE pre-work recap)",
-            "t2": "HTTP anatomy: methods, path vs query params, headers, JSON body & status codes",
-            "t3": "Phase 1 (Zero AI Codegen): create a collection, hit GET/POST, inspect .bru files"
+            "t1": "UI vs API testing in plain language + HTTP methods, headers, JSON & status codes",
+            "t2": "30-minute visual bridge: click Try it out in Swagger UI (/docs) for GET/POST",
+            "t3": "Phase 1 (Zero AI Codegen): write test('...', ({ request }) => ...) & run via terminal"
           },
-          "handsOn": "4 working requests in Bruno plus 2 filtered GET queries as light homework."
+          "handsOn": "2 green Playwright API tests running via npx playwright test + 2 filtered GET queries."
         },
         "block2": {
           "number": "02",
           "duration": "90 min",
           "checkpoint": "sesi-2",
-          "title": "Collection Structure, Environments, Secrets & Git",
-          "summary": "Stop hardcoding URLs or tokens and learn just enough Git to push clean API tests safely to GitHub.",
+          "title": "Project Structure, .env Secrets, Config & Git Basics",
+          "summary": "Stop hardcoding URLs or tokens, configure playwright.config.ts cleanly, and push safe code to GitHub.",
           "topics": {
-            "t1": "Feature-based folders with folder-level Auth and shared headers",
-            "t2": "Separating sandbox and local environments via {{baseUrl}}",
-            "t3": "Secret safety (.env + .gitignore) and Git basics (status, add, commit, push, diff)"
+            "t1": "Configuring playwright.config.ts: baseURL, extraHTTPHeaders (X-Sandbox-Id) & tags",
+            "t2": "Managing URLs and credentials safely with .env and .gitignore",
+            "t3": "Git basics for QA: status, add, commit, push, and reading .spec.ts git diffs"
           },
-          "handsOn": "First clean GitHub repo pushed with zero leaked tokens + multi-role login env."
+          "handsOn": "Clean GitHub repo pushed with zero leaked tokens + multi-role .env accounts."
         },
         "block3": {
           "number": "03",
           "duration": "90 min",
           "checkpoint": "sesi-3",
-          "title": "QA Thinking in API: Declarative Assert & Negative Cases",
-          "summary": "Prove business rules without writing code yet, and design strong negative and boundary test cases.",
+          "title": "Meaningful Assertions, Zod Schemas & Negative Cases",
+          "summary": "Move past checking status 200 only by proving business math, response schemas, and negative edge cases.",
           "topics": {
-            "t1": "Why status == 200 is a trap when response contracts or math are wrong",
-            "t2": "Using Bruno's no-code Assert tab for fields, types, array counts & responseTime",
-            "t3": "Negative & boundary cases: 401 auth, 403 RBAC, 404, 409 double-booking, 422 validation"
+            "t1": "Validating critical fields and response contracts with Zod (schema.safeParse)",
+            "t2": "Structuring readable QA scenarios inside Playwright HTML Report via test.step()",
+            "t3": "Negative & boundary cases: 401 auth, 403 RBAC, 404, 409 double-booking, 422"
           },
-          "handsOn": "6+ positive and negative requests with strict declarative assertions."
+          "handsOn": "6+ positive, negative, and Zod schema tests running green."
         },
         "block4": {
           "number": "04",
           "duration": "90 min",
           "checkpoint": "sesi-4",
-          "title": "Just-Enough JavaScript for QA + Chai Assertions",
-          "summary": "Apply TestingWithEkki JS fundamentals directly inside Bruno's Tests tab with AI as a Read-Before-Run tutor.",
+          "title": "Just-Enough JS/TS, Async/Await & Clean Helpers",
+          "summary": "Apply TestingWithEkki JS/TS pre-work to extract simple, readable auth and payload helpers without over-engineering.",
           "topics": {
-            "t1": "Only 4 JS essentials: const/let, JSON objects/arrays, if/.every(), Chai expect()",
-            "t2": "Asserting filter accuracy and wallet/voucher discount calculations",
-            "t3": "Phase 2 (AI as Tutor): Read-Before-Run rule—explain every line before clicking Send"
+            "t1": "4 essentials: const/let, JSON interfaces, .every()/.find(), and async/await",
+            "t2": "Extracting clean createDynamicBookingPayload() and loginAs() helpers",
+            "t3": "Phase 2 (AI as Tutor): Read-Before-Run rule—explain every line before executing"
           },
-          "handsOn": "3 custom Chai test scripts you understand line-by-line without guesswork."
+          "handsOn": "Clean auth & dynamic payload helpers you understand 100% line-by-line."
         },
         "block5": {
           "number": "05",
           "duration": "90 min",
           "checkpoint": "sesi-5",
-          "title": "Request Chaining, Approval Flows & Notifications",
-          "summary": "Automate realistic multi-role workflows across Member and Approver accounts without manual copy-paste.",
+          "title": "Custom Multi-Role Fixtures, Approvals & Notifications",
+          "summary": "Use Playwright test.extend() fixtures (memberApi, approverApi) to automate multi-role workflows cleanly.",
           "topics": {
-            "t1": "Pre-Request dynamic data and Post-Response variable capture (bru.setVar)",
-            "t2": "Multi-role E2E: Member books -> Approver approves -> Member sees CONFIRMED",
-            "t3": "Verifying side effects in GET /notifications and running folders via Collection Runner"
+            "t1": "Why custom fixtures beat repeated token setup (applying TWE /learn/test-fixtures)",
+            "t2": "Multi-role E2E: Member books -> Approver approves -> Member verifies CONFIRMED",
+            "t3": "Checking cross-role side effects in GET /notifications + PATCH read state"
           },
-          "handsOn": "1 full multi-role approval flow running end-to-end plus reject/refund homework."
+          "handsOn": "1 full E2E approval flow using memberApi & approverApi fixtures + reject/refund homework."
         },
         "block6": {
           "number": "06",
           "duration": "90 min",
           "checkpoint": "sesi-6",
-          "title": "Webhooks, CSV Data-Driven Tests & AI Speed-Up",
-          "summary": "Verify asynchronous webhook events, run CSV test matrices, and unlock @usebruno/mcp speed-up with diff audits.",
+          "title": "Async Webhooks (expect.poll), DDT & AI Speed-Up",
+          "summary": "Verify asynchronous webhooks without fixed sleeps, loop JSON/CSV test data, and unlock AI speed-up with diff audits.",
           "topics": {
-            "t1": "Testing webhooks: mock sink registration, delivery logs & X-TWE-Signature check",
-            "t2": "Data-Driven Testing with CSV tables for voucher and boundary combinations",
-            "t3": "Phase 3 (AI Speed-Up): connect @usebruno/mcp, expand negative cases, audit weak assertions"
+            "t1": "Waiting cleanly for webhook deliveries with expect.poll() + HMAC X-TWE-Signature",
+            "t2": "Data-Driven Testing from JSON/CSV matrices for voucher and boundary scenarios",
+            "t3": "Phase 3 (AI Speed-Up): expand negative/IDOR coverage fast, audit out weak AI assertions"
           },
-          "handsOn": "Working webhook verification, CSV suite, and audited AI-assisted negative tests."
+          "handsOn": "Flake-free expect.poll() webhook test, DDT suite, and audited AI-expanded PR."
         },
         "block7": {
           "number": "07",
           "duration": "90 min",
           "checkpoint": "sesi-7",
-          "title": "Bruno CLI, GitHub Actions CI & Live Bug Hunt",
-          "summary": "Run your suite headless in CI on every push and hunt real seeded bugs using QA instincts plus AI speed.",
+          "title": "GitHub Actions CI, HTML Report, AI Triage & Bug Hunt",
+          "summary": "Automate your suite in GitHub Actions with HTML Report artifacts and hunt real seeded bugs.",
           "topics": {
-            "t1": "Running tests from terminal via bru run and exporting HTML/JUnit reports",
-            "t2": "Setting up GitHub Actions + GitHub Secrets and triaging CI failures with AI",
-            "t3": "Live Bug Hunt: expose seeded business/security bugs with failing .bru proof"
+            "t1": "GitHub Actions workflow, GitHub Secrets, and uploading Playwright HTML Reports",
+            "t2": "Using AI to triage CI failures rapidly: product bug vs test script bug",
+            "t3": "Live Bug Hunt: expose seeded business/security bugs with failing Playwright proof"
           },
-          "handsOn": "Green GitHub Actions pipeline + reproducible HTTP bug report + Final Project kickoff."
+          "handsOn": "Green GitHub Actions CI + HTML Report artifact + reproducible bug proof."
         },
         "block8": {
           "number": "08",
           "duration": "90 min",
           "checkpoint": "sesi-8",
           "title": "Final Project Demo Day & 100% Deposit Refund Review",
-          "summary": "Every participant gets a dedicated 15-minute Demo Day slot to present their suite, explain their tests, and trigger their deposit refund.",
+          "summary": "Each participant gets a 15-minute Demo Day slot to present their repo, explain their code, and trigger their deposit refund.",
           "topics": {
-            "t1": "7 min: Live repo walkthrough, bru run / green CI demo, and 3+ caught bugs",
-            "t2": "5 min: Comprehension check—explain test logic and what you fixed from AI drafts",
+            "t1": "7 min: Live repo walkthrough, green CI + HTML Report demo, and 3+ caught bugs",
+            "t2": "5 min: Comprehension check—explain fixtures, assertions, and fixes made to AI drafts",
             "t3": "3 min: Direct feedback from Ekki and confirmation of 100% Rp 500k deposit refund"
           },
-          "handsOn": "Portfolio-ready GitHub API test suite + 100% commitment deposit returned."
+          "handsOn": "Portfolio-ready Playwright API repo + 100% commitment deposit returned."
         }
       }
     },
     "practiceApi": {
       "eyebrow": "SHARED PRACTICE BACKEND",
-      "title": "One complex real-world API across Bruno, Playwright & Maestro",
-      "description": "You test realistic multi-role business rules—not toy CRUD endpoints—with isolated sandboxes (X-Sandbox-Id) and instant state resets.",
-      "isolationNote": "Every participant gets an isolated X-Sandbox-Id workspace and POST /testing/reset so tests never collide during live sessions.",
+      "title": "One complex real-world API across Playwright API, Web & Maestro",
+      "description": "Test realistic multi-role business rules—not toy CRUD endpoints—with Swagger UI (/docs), isolated sandboxes (X-Sandbox-Id), and instant state resets.",
+      "isolationNote": "Every participant gets Swagger UI (/docs), an isolated X-Sandbox-Id workspace, and POST /testing/reset so tests never collide.",
       "groups": {
         "auth": {
-          "title": "Auth, RBAC & Sandbox",
-          "description": "Test JWT sessions, file uploads, and role permissions across Member, Approver, and Admin.",
+          "title": "Swagger UI, Auth & RBAC",
+          "description": "Explore visually in Swagger UI, test JWT rotation, and enforce Member/Approver/Admin boundaries.",
           "endpoints": {
             "e1": {
               "method": "GET",
-              "path": "/health & /openapi.json",
-              "note": "Connectivity check & spec reference"
+              "path": "/docs & /openapi.json",
+              "note": "Visual Swagger UI bridge & OpenAPI spec"
             },
             "e2": {
               "method": "POST",
@@ -268,17 +268,17 @@
         },
         "advanced": {
           "title": "Notifications, Webhooks & Uploads",
-          "description": "Prove cross-role side effects, signed webhook deliveries, and multipart file validation.",
+          "description": "Prove cross-role side effects, async webhook polling, and multipart file validation.",
           "endpoints": {
             "e1": {
               "method": "GET",
               "path": "/notifications",
-              "note": "Cross-role approval alerts & mark-read PATCH"
+              "note": "Cross-role approval alerts & PATCH mark-read"
             },
             "e2": {
               "method": "GET",
               "path": "/webhooks/deliveries",
-              "note": "Event payload, retry logs & X-TWE-Signature"
+              "note": "expect.poll(), retry logs & X-TWE-Signature"
             },
             "e3": {
               "method": "POST",
@@ -293,37 +293,37 @@
       "audienceEyebrow": "WHO THIS COHORT IS FOR",
       "audienceTitle": "Built for zero-coding manual QAs",
       "audienceItems": {
-        "a1": "Manual QA engineers with zero coding background who want a structured, step-by-step bridge into API automation.",
-        "a2": "Postman users switching to an offline-first, Git-native workflow that plays cleanly with pull requests and AI tools.",
-        "a3": "Learners who want real fundamentals and review judgment first, using AI as a speed-up rather than a crutch."
+        "a1": "Manual QA engineers with zero coding background who want a direct, structured bridge into Playwright API automation.",
+        "a2": "Postman users ready to graduate into a single TypeScript + Playwright stack with fixtures, Zod schemas, and HTML reports.",
+        "a3": "Learners who want solid fundamentals and code-review judgment first, using AI strictly as a speed-up."
       },
       "checklistEyebrow": "SESSION 0 CHECKLIST",
       "checklistTitle": "Ready before Session 1 starts",
       "checklistItems": {
         "c1": "Active ~$20/mo AI subscription (Claude Pro, Cursor Pro, ChatGPT Plus, or equivalent).",
-        "c2": "Install Bruno Desktop (free), VS Code, Git, and Node.js before Session 0.",
+        "c2": "Install Node.js 22+, VS Code, Git, and Playwright starter repo before Session 0.",
         "c3": "Create a TestingWithEkki account for pre-work lessons on /learn and /practice.",
-        "c4": "Verify GET /health connectivity during the 30-minute Session 0 install check."
+        "c4": "Verify GET /health and Swagger UI (/docs) access during the 30-minute Session 0 check."
       }
     },
     "trilogy": {
       "eyebrow": "THE NGULIK SERIES",
       "title": "Learn API, Web & Mobile testing on one real system",
-      "description": "Once you understand the backend contracts in Ngulik Bruno, moving into Web and Mobile automation becomes dramatically faster.",
+      "description": "Because you start directly in Playwright for API testing, moving into Playwright Web UI and Maestro Mobile becomes seamless.",
       "items": {
-        "bruno": {
+        "playwrightApi": {
           "number": "01",
-          "tool": "Ngulik Bruno",
+          "tool": "Ngulik Playwright API",
           "domain": "API Automation · 8 Sessions · 5 Seats",
           "status": "Batch 1 Waitlist Open",
-          "description": "From zero-coding manual QA to Bruno collections, Chai assertions, multi-role chaining, webhooks, GitHub Actions CI, and @usebruno/mcp speed-up."
+          "description": "From Swagger UI visual bridge and zero-coding manual QA to Playwright fixtures, Zod schemas, expect.poll() webhooks, GitHub Actions CI, and AI speed-up."
         },
-        "playwright": {
+        "playwrightWeb": {
           "number": "02",
-          "tool": "Ngulik Playwright",
-          "domain": "Web Automation · Same Backend",
+          "tool": "Ngulik Playwright Web",
+          "domain": "Web Automation · Same Stack & Backend",
           "status": "Core Lessons Live",
-          "description": "Multi-role web UI automation across Member & Approver dashboards, Trace Viewer debugging, and CI policy. Start the core lessons anytime."
+          "description": "Reuse your API fixtures for instant UI test seeding across Member & Approver dashboards, Trace Viewer debugging, and CI policy. Start core lessons anytime."
         },
         "maestro": {
           "number": "03",
@@ -338,8 +338,8 @@
     },
     "cta": {
       "eyebrow": "BATCH 1 · 5 SEATS · RP 0 TUITION",
-      "title": "Ready to transition from manual QA to API automation?",
-      "description": "Apply for one of 5 Batch 1 seats above. Your Rp 500,000 commitment deposit is returned 100% when you complete the Final Project. Questions or team inquiries?",
+      "title": "Ready to transition from manual QA to Playwright API?",
+      "description": "Apply for one of 5 Batch 1 seats above. Your Rp 500,000 commitment deposit is returned 100% when you complete the Final Project. Questions?",
       "reserveCta": "Join Batch 1 waitlist",
       "contactCta": "Ask Ekki directly"
     }

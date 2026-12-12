@@ -1,13 +1,13 @@
 {
-  "bruno": {
+  "playwrightApi": {
     "seo": {
-      "title": "Ngulik Bruno — Kelas Live Gratis 8 Sesi API Automation | TestingWithEkki",
-      "description": "Kelas live online 8 sesi dari QA manual nol coding ke API automation (kuota 5 orang). Fondasi dulu pakai materi TestingWithEkki, AI untuk speed-up lewat @usebruno/mcp, gratis dengan deposit komitmen Rp 500 rb kembali 100%."
+      "title": "Ngulik Playwright API — Kelas Live Gratis 8 Sesi API Automation | TestingWithEkki",
+      "description": "Kelas live online 8 sesi dari QA manual nol coding ke API automation (kuota 5 orang). Jembatan visual Swagger UI + pre-work TestingWithEkki, Playwright TypeScript, AI untuk speed-up, gratis dengan deposit komitmen Rp 500 rb kembali 100%."
     },
     "hero": {
       "eyebrow": "KELAS LIVE GRATIS · 8 SESI · BATCH 1 (5 KURSI)",
-      "title": "Ngulik Bruno: Dari QA manual nol coding ke API automation",
-      "description": "Kelas live online 8 sesi khusus untuk QA manual yang belum pernah ngoding. Kita bangun fondasi HTTP, assertion, dan alur bisnis dulu memakai materi TestingWithEkki—baru pakai AI dan @usebruno/mcp untuk mempercepat kerja.",
+      "title": "Ngulik Playwright API: Dari QA manual nol coding ke API automation",
+      "description": "Kelas live online 8 sesi khusus untuk QA manual yang belum pernah ngoding. Mulai secara visual lewat Swagger UI, bangun fondasi TypeScript & Playwright bersama materi TestingWithEkki—lalu pakai AI untuk mempercepat testing API nyata.",
       "meta": {
         "free": "Gratis (Deposit Komitmen Rp 500 rb — Kembali 100%)",
         "format": "8 Sesi Live · Kuota 5 Orang",
@@ -27,19 +27,19 @@
       "helper": "Konfirmasi ganda · Klik link konfirmasi di inbox-mu untuk menerima jadwal 8 sesi, pre-work, dan info deposit komitmen.",
       "invalidEmail": "Masukkan alamat email yang valid.",
       "successTitle": "Cek inbox untuk konfirmasi pendaftaranmu",
-      "successMessage": "Kami sudah mengirim link konfirmasi ke emailmu. Klik link tersebut untuk menerima jadwal Ngulik Bruno (8 sesi), tautan pre-work TestingWithEkki, dan panduan deposit komitmen.",
+      "successMessage": "Kami sudah mengirim link konfirmasi ke emailmu. Klik link tersebut untuk menerima jadwal Ngulik Playwright API (8 sesi), tautan pre-work TestingWithEkki, dan panduan deposit komitmen.",
       "alreadySubscribedTitle": "Kamu sudah terdaftar",
-      "alreadySubscribedMessage": "Email ini sudah terkonfirmasi—kamu sudah masuk daftar info Ngulik Bruno Batch 1 serta kelas Ngulik Playwright & Ngulik Maestro berikutnya.",
+      "alreadySubscribedMessage": "Email ini sudah terkonfirmasi—kamu sudah masuk daftar info Ngulik Playwright API Batch 1 serta kelas Ngulik Playwright Web & Ngulik Maestro berikutnya.",
       "rateLimitError": "Terlalu banyak percobaan pendaftaran. Silakan tunggu beberapa menit sebelum mencoba lagi.",
       "errorMessage": "Pendaftaran belum bisa disimpan saat ini. Silakan coba lagi sebentar lagi.",
       "reset": "Gunakan email lain"
     },
     "preview": {
-      "fileLabel": "04-approve-booking.bru",
-      "badge": "API + APPROVAL + WEBHOOK",
-      "footerLeft": "PLAIN-TEXT GIT DIFF",
-      "footerRight": "@usebruno/mcp",
-      "caption": "Kamu belajar menulis request, assertion, dan script dasar sendiri dulu—lalu memadukan file teks .bru dengan @usebruno/mcp agar kerja makin cepat tanpa kehilangan kontrol QA."
+      "fileLabel": "tests/approvals.spec.ts",
+      "badge": "PLAYWRIGHT API + WEBHOOK",
+      "footerLeft": "TYPESCRIPT · FIXTURES · POLLING",
+      "footerRight": "npx playwright test",
+      "caption": "Pahami HTTP secara visual di Swagger UI dulu, tulis Playwright TypeScript & fixtures sendiri, lalu gunakan AI murni untuk speed-up skenario negatif dan triase CI."
     },
     "commitment": {
       "eyebrow": "TRANSPARANSI BIAYA, DEPOSIT & SYARAT",
@@ -54,33 +54,33 @@
         "aiSub": {
           "badge": "SYARAT WAJIB · KUOTA 5 ORANG",
           "title": "Wajib punya subs AI ~$20/bulan selama kelas",
-          "description": "Peserta wajib memiliki langganan AI aktif kisaran $20/bulan (Claude Pro, Cursor Pro, ChatGPT Plus, atau setara). Sesi 1–3 murni fundamental; Sesi 4–7 memakai AI sebagai tutor dan speed-up via @usebruno/mcp."
+          "description": "Peserta wajib memiliki langganan AI aktif kisaran $20/bulan (Claude Pro, Cursor Pro, ChatGPT Plus, atau setara). Sesi 1–3 murni fundamental Playwright; Sesi 4–7 memakai AI sebagai tutor dan speed-up."
         },
         "refundRule": {
           "badge": "PENILAIAN FINAL PROJECT",
           "title": "Dinilai di Sesi 8 Demo Day untuk refund penuh",
-          "description": "Kumpulkan repo Bruno rapi berisi flow E2E multi-role, verifikasi webhook, data-driven CSV, temuan 3+ bug, GitHub Actions CI hijau, dan jelaskan isi test-mu sendiri saat Demo Day."
+          "description": "Kumpulkan repo Playwright TypeScript rapi berisi custom fixtures multi-role, cek webhook expect.poll(), data-driven tests, 3+ temuan bug, GitHub Actions CI + HTML Report hijau, dan jelaskan kodemu saat Demo Day."
         }
       }
     },
     "highlights": {
       "eyebrow": "CARA BELAJARNYA",
-      "title": "Fundamental dulu, AI murni buat mempercepat kerja",
+      "title": "Langsung 1 stack Playwright dari awal, tanpa buang sintaks",
       "items": {
-        "gitNative": {
+        "fundamentals": {
           "number": "01",
-          "title": "Ramah nol coding + pre-work di TWE",
-          "description": "Sebelum sesi coding JS atau test design, kamu kerjakan dulu materi dan latihan interaktif yang sudah ada di TestingWithEkki supaya sesi live 90 menit fokus praktik."
+          "title": "Jembatan visual Swagger + pre-work TWE",
+          "description": "Sesi 1 dimulai secara visual di Swagger UI (/docs) agar bentuk API langsung kebayang—lalu diperkuat lewat materi JS, TypeScript, async/await, dan fixtures di /learn & /practice TestingWithEkki."
         },
-        "aiMcp": {
+        "aiPhased": {
           "number": "02",
           "title": "AI bertahap: Kamus -> Tutor -> Speed-Up",
-          "description": "Sesi 1–3 tanpa AI codegen agar paham HTTP & Assert sendiri. Sesi 4–5 wajib Read-Before-Run. Sesi 6–7 baru pakai @usebruno/mcp untuk speed-up sambil audit diff."
+          "description": "Sesi 1–3 tanpa AI codegen agar paham APIRequestContext & assertion sendiri. Sesi 4–5 wajib Read-Before-Run. Sesi 6–7 pakai AI untuk speed-up sambil audit Git diff."
         },
         "realApi": {
           "number": "03",
           "title": "Satu sistem praktik kompleks dari ujung ke ujung",
-          "description": "Latihan di API nyata dengan booking jadwal, wallet & voucher, approval workflow multi-role, notifikasi, webhook, serta bug tersembunyi—sistem yang sama untuk Playwright & Maestro."
+          "description": "Latihan di API nyata dengan booking jadwal, wallet & voucher, approval workflow multi-role, notifikasi, webhook, serta bug tersembunyi—backend yang sama untuk Playwright Web & Maestro."
         }
       }
     },
@@ -95,122 +95,122 @@
           "number": "01",
           "duration": "90 mnt",
           "checkpoint": "sesi-1",
-          "title": "Mental Model API & Request Pertama di Bruno",
-          "summary": "Pahami cara kerja API di balik layar tanpa istilah rumit dan kirim request pertamamu di Bruno.",
+          "title": "Jembatan Visual Swagger UI -> Test Playwright Pertama",
+          "summary": "Lihat bentuk API secara visual di Swagger UI (/docs) dulu, lalu ubah request tersebut menjadi test Playwright API pertamamu.",
           "topics": {
-            "t1": "Bedanya testing lewat UI vs API dengan bahasa sehari-hari (recap pre-work TWE)",
-            "t2": "Anatomi HTTP: method, path vs query param, header, JSON body & status code",
-            "t3": "Fase 1 (Tanpa AI Codegen): buat collection, hit GET/POST, intip file .bru"
+            "t1": "Bedanya UI vs API testing dengan bahasa sehari-hari + anatomi HTTP & JSON",
+            "t2": "Jembatan visual 30 menit: klik Try it out di Swagger UI (/docs) untuk GET/POST",
+            "t3": "Fase 1 (Tanpa AI Codegen): tulis test('...', ({ request }) => ...) & jalankan di terminal"
           },
-          "handsOn": "4 request dasar berjalan di Bruno + PR ringan 2 query filter."
+          "handsOn": "2 test Playwright API hijau via npx playwright test + PR 2 query filter GET."
         },
         "block2": {
           "number": "02",
           "duration": "90 mnt",
           "checkpoint": "sesi-2",
-          "title": "Struktur Collection, Environment, Secret & Git",
-          "summary": "Berhenti hardcode URL atau token dan kuasai Git secukupnya untuk push API test ke GitHub dengan aman.",
+          "title": "Struktur Project, .env Secrets, Config & Dasar Git",
+          "summary": "Berhenti hardcode URL atau token, rapikan playwright.config.ts, dan push kode ke GitHub dengan aman.",
           "topics": {
-            "t1": "Folder per fitur dengan folder-level Auth dan shared headers",
-            "t2": "Memisahkan environment sandbox dan local lewat {{baseUrl}}",
-            "t3": "Keamanan secret (.env + .gitignore) dan dasar Git (status, add, commit, push, diff)"
+            "t1": "Mengatur playwright.config.ts: baseURL, extraHTTPHeaders (X-Sandbox-Id) & tags",
+            "t2": "Mengamankan URL & credential lewat .env dan .gitignore",
+            "t3": "Dasar Git untuk QA: status, add, commit, push, dan baca git diff file .spec.ts"
           },
-          "handsOn": "Repo GitHub pertama ter-push rapi tanpa secret bocor + env multi-role."
+          "handsOn": "Repo GitHub pertama ter-push rapi tanpa secret bocor + akun .env multi-role."
         },
         "block3": {
           "number": "03",
           "duration": "90 mnt",
           "checkpoint": "sesi-3",
-          "title": "Berpikir Seperti QA: Declarative Assert & Negative Cases",
-          "summary": "Buktikan aturan bisnis tanpa ngoding dulu, lalu rancang negative dan boundary test cases yang tajam.",
+          "title": "Assertions Bermakna, Zod Schema & Negative Cases",
+          "summary": "Lampaui cek status 200 saja dengan memvalidasi aturan bisnis, kontrak schema, dan skenario negatif.",
           "topics": {
-            "t1": "Kenapa status == 200 saja itu jebakan saat kontrak atau hitungan bisnis salah",
-            "t2": "Pakai tab Assert no-code untuk cek field, tipe data, panjang array & responseTime",
-            "t3": "Negative & boundary cases: 401 auth, 403 RBAC, 404, 409 double-booking, 422 validasi"
+            "t1": "Validasi field penting & kontrak response memakai Zod (schema.safeParse)",
+            "t2": "Merapikan skenario QA di Playwright HTML Report menggunakan test.step()",
+            "t3": "Negative & boundary cases: 401 auth, 403 RBAC, 404, 409 double-booking, 422"
           },
-          "handsOn": "Minimal 6 request positive & negative dengan declarative assertion ketat."
+          "handsOn": "Minimal 6 test positive, negative & Zod schema validation berjalan hijau."
         },
         "block4": {
           "number": "04",
           "duration": "90 mnt",
           "checkpoint": "sesi-4",
-          "title": "JavaScript Secukupnya untuk QA + Chai Assertions",
-          "summary": "Terapkan pre-work JS dari TestingWithEkki langsung di tab Tests Bruno dengan AI sebagai tutor Read-Before-Run.",
+          "title": "JS/TS Secukupnya, Async/Await & Helper Bersih",
+          "summary": "Terapkan pre-work JS/TS dari TestingWithEkki untuk mengekstrak helper auth dan payload tanpa over-engineering.",
           "topics": {
-            "t1": "4 konsep JS inti: const/let, object/array JSON, if/.every(), Chai expect()",
-            "t2": "Validasi hasil filter ruang dan hitungan diskon voucher/wallet",
-            "t3": "Fase 2 (AI Tutor): aturan Read-Before-Run—jelaskan tiap baris sebelum klik Send"
+            "t1": "4 fondasi inti: const/let, interface JSON, .every()/.find(), dan async/await",
+            "t2": "Membuat helper sederhana createDynamicBookingPayload() dan loginAs()",
+            "t3": "Fase 2 (AI Tutor): aturan Read-Before-Run—jelaskan tiap baris sebelum dijalankan"
           },
-          "handsOn": "3 script Chai custom yang benar-benar kamu pahami baris per baris."
+          "handsOn": "Helper auth & payload dinamis yang benar-benar kamu pahami baris per baris."
         },
         "block5": {
           "number": "05",
           "duration": "90 mnt",
           "checkpoint": "sesi-5",
-          "title": "Request Chaining, Approval Workflow & Notifikasi",
-          "summary": "Rangkai alur bisnis lintas role Member dan Approver secara otomatis tanpa copy-paste token/ID manual.",
+          "title": "Custom Fixtures Multi-Role, Approval & Notifikasi",
+          "summary": "Gunakan Playwright test.extend() fixtures (memberApi, approverApi) untuk menguji alur lintas role dengan rapi.",
           "topics": {
-            "t1": "Data dinamis Pre-Request dan tangkap token/ID via bru.setVar di Post-Response",
-            "t2": "E2E multi-role: Member booking -> Approver approve -> status jadi CONFIRMED",
-            "t3": "Verifikasi efek samping di GET /notifications dan eksekusi Collection Runner"
+            "t1": "Kenapa custom fixtures lebih bersih daripada setup token berulang (pre-work /learn/test-fixtures)",
+            "t2": "E2E multi-role: Member booking -> Approver approve -> Member verifikasi CONFIRMED",
+            "t3": "Verifikasi efek samping di GET /notifications + PATCH status terbaca"
           },
-          "handsOn": "1 flow approval multi-role E2E hijau otomatis + PR skenario reject/refund."
+          "handsOn": "1 flow E2E approval memakai fixtures memberApi & approverApi + PR reject/refund."
         },
         "block6": {
           "number": "06",
           "duration": "90 mnt",
           "checkpoint": "sesi-6",
-          "title": "Webhooks, CSV Data-Driven Tests & AI Speed-Up",
-          "summary": "Uji event webhook asinkron, jalankan matriks CSV, dan aktifkan speed-up @usebruno/mcp sambil audit diff.",
+          "title": "Webhook Asinkron (expect.poll), DDT & AI Speed-Up",
+          "summary": "Uji webhook asinkron tanpa sleep statis, jalankan data-driven test JSON/CSV, dan aktifkan AI speed-up sambil audit diff.",
           "topics": {
-            "t1": "Uji webhook: registrasi mock sink, delivery logs & cek header X-TWE-Signature",
-            "t2": "Data-Driven Testing pakai file CSV untuk banyak kombinasi voucher/booking",
-            "t3": "Fase 3 (AI Speed-Up): pasang @usebruno/mcp, perluas negative cases, audit assertion lemah"
+            "t1": "Menunggu delivery webhook secara stabil pakai expect.poll() + cek HMAC X-TWE-Signature",
+            "t2": "Data-Driven Testing lewat tabel JSON/CSV untuk kombinasi voucher & boundary",
+            "t3": "Fase 3 (AI Speed-Up): perluas negative/IDOR cases cepat, lalu audit assertion AI yang lemah"
           },
-          "handsOn": "Test webhook jalan, suite CSV aktif, dan pengalaman mengaudit .bru buatan AI."
+          "handsOn": "Test webhook anti-flaky dengan expect.poll(), suite DDT, dan hasil audit diff kode AI."
         },
         "block7": {
           "number": "07",
           "duration": "90 mnt",
           "checkpoint": "sesi-7",
-          "title": "Bruno CLI, GitHub Actions CI & Live Bug Hunt",
-          "summary": "Otomatiskan eksekusi headless di CI dan berburu bug tersembunyi pakai insting QA + kecepatan AI.",
+          "title": "GitHub Actions CI, HTML Report, AI Triage & Bug Hunt",
+          "summary": "Otomatiskan seluruh suite di GitHub Actions dengan HTML Report dan berburu bug tersembunyi.",
           "topics": {
-            "t1": "Jalankan test dari terminal lewat bru run serta export report HTML/JUnit",
-            "t2": "Pasang GitHub Actions + GitHub Secrets dan triase log gagal pakai AI",
-            "t3": "Live Bug Hunt: tangkap seeded bugs lewat request .bru yang merah sebagai bukti"
+            "t1": "Workflow GitHub Actions, GitHub Secrets & upload artifact Playwright HTML Report",
+            "t2": "Memakai AI untuk triase error CI lebih cepat: bedakan bug produk vs bug script test",
+            "t3": "Live Bug Hunt: tangkap seeded bugs lewat test Playwright yang merah sebagai bukti"
           },
-          "handsOn": "Pipeline GitHub Actions hijau + bukti bug report + briefing Final Project."
+          "handsOn": "GitHub Actions CI hijau + HTML Report artifact + bukti reproduksi bug."
         },
         "block8": {
           "number": "08",
           "duration": "90 mnt",
           "checkpoint": "sesi-8",
           "title": "Final Project Demo Day & Penilaian Refund Deposit",
-          "summary": "Tiap peserta mendapat slot 15 menit untuk mendemokan repo, menjelaskan isi test, dan proses pengembalian deposit.",
+          "summary": "Tiap peserta mendapat slot 15 menit untuk mendemokan repo, menjelaskan kode, dan proses pengembalian deposit.",
           "topics": {
-            "t1": "7 menit: Demo repo GitHub, jalankan bru run / CI hijau & paparkan 3+ bug temuan",
-            "t2": "5 menit: Cek pemahaman—jelaskan logika test & perbaikan yang dilakukan atas draft AI",
+            "t1": "7 menit: Demo repo GitHub, CI + HTML Report hijau & paparkan 3+ bug temuan",
+            "t2": "5 menit: Cek pemahaman—jelaskan fixture, assertion & perbaikan yang dilakukan atas draft AI",
             "t3": "3 menit: Feedback langsung dari Ekki & konfirmasi refund 100% deposit Rp 500.000"
           },
-          "handsOn": "Portofolio GitHub API test suite + deposit komitmen Rp 500.000 kembali 100%."
+          "handsOn": "Portofolio repo Playwright API + deposit komitmen Rp 500.000 kembali 100%."
         }
       }
     },
     "practiceApi": {
       "eyebrow": "SISTEM PRAKTIK BERSAMA",
-      "title": "Satu API kompleks untuk Bruno, Playwright & Maestro",
-      "description": "Kamu menguji aturan bisnis multi-role yang nyata—bukan sekadar CRUD kosong—dengan sandbox terisolasi (X-Sandbox-Id) dan reset instan.",
-      "isolationNote": "Setiap peserta mendapat ruang terisolasi lewat header X-Sandbox-Id dan endpoint POST /testing/reset agar test tidak pernah bentrok.",
+      "title": "Satu API kompleks untuk Playwright API, Web & Maestro",
+      "description": "Kamu menguji aturan bisnis multi-role yang nyata—bukan sekadar CRUD kosong—dengan Swagger UI (/docs), sandbox terisolasi (X-Sandbox-Id), dan reset instan.",
+      "isolationNote": "Setiap peserta mendapat Swagger UI (/docs), ruang terisolasi X-Sandbox-Id, dan POST /testing/reset agar test tidak pernah bentrok.",
       "groups": {
         "auth": {
-          "title": "Auth, RBAC & Sandbox",
-          "description": "Uji sesi JWT, upload file, dan batasan hak akses antara Member, Approver, dan Admin.",
+          "title": "Swagger UI, Auth & RBAC",
+          "description": "Eksplorasi visual di Swagger UI, uji rotasi JWT, dan batasan hak akses Member/Approver/Admin.",
           "endpoints": {
             "e1": {
               "method": "GET",
-              "path": "/health & /openapi.json",
-              "note": "Cek koneksi & referensi kontrak API"
+              "path": "/docs & /openapi.json",
+              "note": "Jembatan visual Swagger UI & kontrak OpenAPI"
             },
             "e2": {
               "method": "POST",
@@ -268,7 +268,7 @@
         },
         "advanced": {
           "title": "Notifikasi, Webhook & Upload",
-          "description": "Buktikan efek samping lintas role, delivery webhook bertanda tangan, dan validasi upload file.",
+          "description": "Buktikan efek samping lintas role, polling webhook asinkron, dan validasi upload file.",
           "endpoints": {
             "e1": {
               "method": "GET",
@@ -278,7 +278,7 @@
             "e2": {
               "method": "GET",
               "path": "/webhooks/deliveries",
-              "note": "Payload event, retry logs & X-TWE-Signature"
+              "note": "expect.poll(), retry logs & X-TWE-Signature"
             },
             "e3": {
               "method": "POST",
@@ -293,42 +293,42 @@
       "audienceEyebrow": "COCOK UNTUK SIAPA",
       "audienceTitle": "Dirancang untuk QA manual nol coding",
       "audienceItems": {
-        "a1": "QA manual yang belum pernah ngoding dan ingin jalur belajar terstruktur masuk ke API automation.",
-        "a2": "Pengguna Postman yang ingin beralih ke workflow offline-first, Git-native, dan rapi di-review lewat PR.",
-        "a3": "Peserta yang ingin menguasai fundamental dulu sebelum memakai AI sebagai alat bantu mempercepat kerja."
+        "a1": "QA manual yang belum pernah ngoding dan ingin jalur terstruktur langsung masuk ke Playwright API automation.",
+        "a2": "Pengguna Postman yang siap naik ke satu stack TypeScript + Playwright dengan fixtures, Zod schema, dan HTML report.",
+        "a3": "Peserta yang ingin menguasai fundamental dan code review dulu, menjadikan AI murni sebagai speed-up."
       },
       "checklistEyebrow": "CHECKLIST SESI 0",
       "checklistTitle": "Siap sebelum Sesi 1 dimulai",
       "checklistItems": {
         "c1": "Punya langganan AI aktif ~$20/bulan (Claude Pro, Cursor Pro, ChatGPT Plus, atau setara).",
-        "c2": "Install Bruno Desktop (gratis), VS Code, Git, dan Node.js sebelum Sesi 0.",
+        "c2": "Install Node.js 22+, VS Code, Git, dan starter repo Playwright sebelum Sesi 0.",
         "c3": "Buat akun TestingWithEkki untuk mengerjakan materi pre-work di /learn dan /practice.",
-        "c4": "Tes koneksi GET /health saat sesi install check 30 menit di Sesi 0."
+        "c4": "Tes akses GET /health dan Swagger UI (/docs) saat sesi install check 30 menit di Sesi 0."
       }
     },
     "trilogy": {
       "eyebrow": "SERI KELAS NGULIK",
       "title": "Belajar testing API, Web & Mobile di satu sistem yang sama",
-      "description": "Setelah paham kontrak API di Ngulik Bruno, lanjut ke automasi Web dan Mobile di sistem yang sama jadi jauh lebih cepat.",
+      "description": "Karena langsung mulai pakai Playwright di layer API, transisi ke Playwright Web UI dan Maestro Mobile bakal terasa mulus.",
       "items": {
-        "bruno": {
+        "playwrightApi": {
           "number": "01",
-          "tool": "Ngulik Bruno",
+          "tool": "Ngulik Playwright API",
           "domain": "API Automation · 8 Sesi · 5 Kursi",
           "status": "Waitlist Batch 1 Dibuka",
-          "description": "Dari QA manual nol coding ke koleksi Bruno, Chai assertions, chaining multi-role, webhook, GitHub Actions CI, dan AI speed-up via @usebruno/mcp."
+          "description": "Dari jembatan visual Swagger UI dan QA manual nol coding ke Playwright fixtures, Zod schema, webhook expect.poll(), GitHub Actions CI, dan AI speed-up."
         },
-        "playwright": {
+        "playwrightWeb": {
           "number": "02",
-          "tool": "Ngulik Playwright",
-          "domain": "Web Automation · Backend yang Sama",
+          "tool": "Ngulik Playwright Web",
+          "domain": "Web Automation · Stack & Backend Sama",
           "status": "Materi Inti Aktif",
-          "description": "Automasi Web UI multi-role antara portal Member & dashboard Approver, Trace Viewer, dan CI policy. Mulai materi dasarnya kapan saja."
+          "description": "Pakai ulang API fixtures untuk seeding test UI secara instan di portal Member & dashboard Approver, Trace Viewer, dan CI policy."
         },
         "maestro": {
           "number": "03",
           "tool": "Ngulik Maestro",
-          "domain": "Mobile Automation · Backend yang Sama",
+          "domain": "Mobile Automation · Backend Sama",
           "status": "Berikutnya",
           "description": "Flow mobile UI berbasis YAML, inspeksi Maestro Studio, reusable subflows, cek notifikasi/booking, dan reporting CI mobile."
         }
@@ -338,7 +338,7 @@
     },
     "cta": {
       "eyebrow": "BATCH 1 · 5 KURSI · BIAYA RP 0",
-      "title": "Siap transisi dari QA manual ke API automation?",
+      "title": "Siap transisi dari QA manual ke Playwright API?",
       "description": "Daftar waitlist Batch 1 di atas (kuota 5 orang). Deposit komitmen Rp 500.000 dikembalikan 100% setelah Final Project selesai. Ada pertanyaan?",
       "reserveCta": "Gabung waitlist Batch 1",
       "contactCta": "Tanya Ekki langsung"

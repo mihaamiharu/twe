@@ -4,7 +4,7 @@ import commonEn from '@/lib/i18n/resources/en/common.json';
 import commonId from '@/lib/i18n/resources/id/common.json';
 import workshopsEn from '@/lib/i18n/resources/en/workshops.json';
 import workshopsId from '@/lib/i18n/resources/id/workshops.json';
-import { BrunoWorkshopPage } from '@/routes/$locale/workshops/bruno';
+import { PlaywrightApiWorkshopPage } from '@/routes/$locale/workshops/playwright-api';
 
 function collectKeys(obj: Record<string, unknown>, prefix = ''): string[] {
   return Object.entries(obj)
@@ -18,7 +18,7 @@ function collectKeys(obj: Record<string, unknown>, prefix = ''): string[] {
     .sort();
 }
 
-describe('Ngulik Bruno Cohort Page', () => {
+describe('Ngulik Playwright API Cohort Page', () => {
   afterEach(() => {
     cleanup();
   });
@@ -29,37 +29,45 @@ describe('Ngulik Bruno Cohort Page', () => {
       expect(collectKeys(commonEn)).toEqual(collectKeys(commonId));
     });
 
-    it('includes Ngulik Bruno, @usebruno/mcp, Rp 500k refundable deposit, $20 AI sub, and Webhook coverage without Lab 001 hero branding', () => {
+    it('includes Ngulik Playwright API, Swagger, expect.poll, Rp 500k refundable deposit, $20 AI sub, and Webhook coverage without Lab 001 hero branding', () => {
       const serializedEn = JSON.stringify(workshopsEn);
       const serializedId = JSON.stringify(workshopsId);
 
-      for (const marker of ['Ngulik Bruno', '@usebruno/mcp', '500', '$20']) {
+      for (const marker of [
+        'Ngulik Playwright API',
+        'Swagger',
+        'expect.poll',
+        '500',
+        '$20',
+      ]) {
         expect(serializedEn).toContain(marker);
         expect(serializedId).toContain(marker);
       }
 
       expect(serializedEn.toLowerCase()).toContain('webhook');
       expect(serializedId.toLowerCase()).toContain('webhook');
-      expect(workshopsEn.bruno.hero.eyebrow).not.toContain('Lab 001');
-      expect(workshopsId.bruno.hero.eyebrow).not.toContain('Lab 001');
-      expect(workshopsEn.bruno.seo.title).not.toContain('Lab 001');
-      expect(workshopsId.bruno.seo.title).not.toContain('Lab 001');
+      expect(workshopsEn.playwrightApi.hero.eyebrow).not.toContain('Lab 001');
+      expect(workshopsId.playwrightApi.hero.eyebrow).not.toContain('Lab 001');
+      expect(workshopsEn.playwrightApi.seo.title).not.toContain('Lab 001');
+      expect(workshopsId.playwrightApi.seo.title).not.toContain('Lab 001');
     });
   });
 
-  describe('BrunoWorkshopPage rendering', () => {
+  describe('PlaywrightApiWorkshopPage rendering', () => {
     it('renders hero, seat application form, commitment policy, all 8 curriculum sessions, 4 practice API groups, and trilogy roadmap', () => {
-      render(<BrunoWorkshopPage />);
+      render(<PlaywrightApiWorkshopPage />);
 
       expect(screen.getByRole('heading', { level: 1 }).textContent).toContain(
-        'bruno.hero.title',
+        'playwrightApi.hero.title',
       );
-      expect(screen.getByTestId('bruno-workshop-signup')).toBeTruthy();
-      expect(screen.getByTestId('bruno-commitment-policy')).toBeTruthy();
+      expect(screen.getByTestId('playwright-api-workshop-signup')).toBeTruthy();
+      expect(
+        screen.getByTestId('playwright-api-commitment-policy'),
+      ).toBeTruthy();
 
       for (const cardKey of ['deposit', 'aiSub', 'refundRule']) {
         expect(
-          screen.getByText(`bruno.commitment.cards.${cardKey}.title`),
+          screen.getByText(`playwrightApi.commitment.cards.${cardKey}.title`),
         ).toBeTruthy();
       }
 
@@ -74,19 +82,23 @@ describe('Ngulik Bruno Cohort Page', () => {
         'block8',
       ]) {
         expect(
-          screen.getByText(`bruno.curriculum.blocks.${blockKey}.title`),
+          screen.getByText(
+            `playwrightApi.curriculum.blocks.${blockKey}.title`,
+          ),
         ).toBeTruthy();
       }
 
       for (const groupKey of ['auth', 'catalog', 'orders', 'advanced']) {
         expect(
-          screen.getByText(`bruno.practiceApi.groups.${groupKey}.title`),
+          screen.getByText(
+            `playwrightApi.practiceApi.groups.${groupKey}.title`,
+          ),
         ).toBeTruthy();
       }
 
-      for (const toolKey of ['bruno', 'playwright', 'maestro']) {
+      for (const toolKey of ['playwrightApi', 'playwrightWeb', 'maestro']) {
         expect(
-          screen.getByText(`bruno.trilogy.items.${toolKey}.tool`),
+          screen.getByText(`playwrightApi.trilogy.items.${toolKey}.tool`),
         ).toBeTruthy();
       }
     });

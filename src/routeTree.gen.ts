@@ -51,7 +51,7 @@ import { Route as ApiTestSeedUserRouteImport } from './routes/api/test/seed-user
 import { Route as ApiTestResetProgressRouteImport } from './routes/api/test/reset-progress'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 import { Route as AdminUsersUserIdRouteImport } from './routes/admin/users.$userId'
-import { Route as LocaleWorkshopsBrunoRouteImport } from './routes/$locale/workshops/bruno'
+import { Route as LocaleWorkshopsPlaywrightApiRouteImport } from './routes/$locale/workshops/playwright-api'
 import { Route as LocalePracticeSlugRouteImport } from './routes/$locale/practice/$slug'
 import { Route as LocaleLearnSlugRouteImport } from './routes/$locale/learn/$slug'
 import { Route as LocaleAuthenticatedProfileRouteImport } from './routes/$locale/_authenticated/profile'
@@ -266,11 +266,12 @@ const AdminUsersUserIdRoute = AdminUsersUserIdRouteImport.update({
   path: '/users/$userId',
   getParentRoute: () => AdminRoute,
 } as any)
-const LocaleWorkshopsBrunoRoute = LocaleWorkshopsBrunoRouteImport.update({
-  id: '/workshops/bruno',
-  path: '/workshops/bruno',
-  getParentRoute: () => LocaleRoute,
-} as any)
+const LocaleWorkshopsPlaywrightApiRoute =
+  LocaleWorkshopsPlaywrightApiRouteImport.update({
+    id: '/workshops/playwright-api',
+    path: '/workshops/playwright-api',
+    getParentRoute: () => LocaleRoute,
+  } as any)
 const LocalePracticeSlugRoute = LocalePracticeSlugRouteImport.update({
   id: '/practice/$slug',
   path: '/practice/$slug',
@@ -324,7 +325,7 @@ export interface FileRoutesByFullPath {
   '/$locale/profile': typeof LocaleAuthenticatedProfileRoute
   '/$locale/learn/$slug': typeof LocaleLearnSlugRoute
   '/$locale/practice/$slug': typeof LocalePracticeSlugRoute
-  '/$locale/workshops/bruno': typeof LocaleWorkshopsBrunoRoute
+  '/$locale/workshops/playwright-api': typeof LocaleWorkshopsPlaywrightApiRoute
   '/admin/users/$userId': typeof AdminUsersUserIdRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/test/reset-progress': typeof ApiTestResetProgressRoute
@@ -369,7 +370,7 @@ export interface FileRoutesByTo {
   '/$locale/profile': typeof LocaleAuthenticatedProfileRoute
   '/$locale/learn/$slug': typeof LocaleLearnSlugRoute
   '/$locale/practice/$slug': typeof LocalePracticeSlugRoute
-  '/$locale/workshops/bruno': typeof LocaleWorkshopsBrunoRoute
+  '/$locale/workshops/playwright-api': typeof LocaleWorkshopsPlaywrightApiRoute
   '/admin/users/$userId': typeof AdminUsersUserIdRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/test/reset-progress': typeof ApiTestResetProgressRoute
@@ -418,7 +419,7 @@ export interface FileRoutesById {
   '/$locale/_authenticated/profile': typeof LocaleAuthenticatedProfileRoute
   '/$locale/learn/$slug': typeof LocaleLearnSlugRoute
   '/$locale/practice/$slug': typeof LocalePracticeSlugRoute
-  '/$locale/workshops/bruno': typeof LocaleWorkshopsBrunoRoute
+  '/$locale/workshops/playwright-api': typeof LocaleWorkshopsPlaywrightApiRoute
   '/admin/users/$userId': typeof AdminUsersUserIdRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/test/reset-progress': typeof ApiTestResetProgressRoute
@@ -467,7 +468,7 @@ export interface FileRouteTypes {
     | '/$locale/profile'
     | '/$locale/learn/$slug'
     | '/$locale/practice/$slug'
-    | '/$locale/workshops/bruno'
+    | '/$locale/workshops/playwright-api'
     | '/admin/users/$userId'
     | '/api/auth/$'
     | '/api/test/reset-progress'
@@ -512,7 +513,7 @@ export interface FileRouteTypes {
     | '/$locale/profile'
     | '/$locale/learn/$slug'
     | '/$locale/practice/$slug'
-    | '/$locale/workshops/bruno'
+    | '/$locale/workshops/playwright-api'
     | '/admin/users/$userId'
     | '/api/auth/$'
     | '/api/test/reset-progress'
@@ -560,7 +561,7 @@ export interface FileRouteTypes {
     | '/$locale/_authenticated/profile'
     | '/$locale/learn/$slug'
     | '/$locale/practice/$slug'
-    | '/$locale/workshops/bruno'
+    | '/$locale/workshops/playwright-api'
     | '/admin/users/$userId'
     | '/api/auth/$'
     | '/api/test/reset-progress'
@@ -886,11 +887,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminUsersUserIdRouteImport
       parentRoute: typeof AdminRoute
     }
-    '/$locale/workshops/bruno': {
-      id: '/$locale/workshops/bruno'
-      path: '/workshops/bruno'
-      fullPath: '/$locale/workshops/bruno'
-      preLoaderRoute: typeof LocaleWorkshopsBrunoRouteImport
+    '/$locale/workshops/playwright-api': {
+      id: '/$locale/workshops/playwright-api'
+      path: '/workshops/playwright-api'
+      fullPath: '/$locale/workshops/playwright-api'
+      preLoaderRoute: typeof LocaleWorkshopsPlaywrightApiRouteImport
       parentRoute: typeof LocaleRoute
     }
     '/$locale/practice/$slug': {
@@ -945,7 +946,7 @@ interface LocaleRouteChildren {
   LocaleIndexRoute: typeof LocaleIndexRoute
   LocaleLearnSlugRoute: typeof LocaleLearnSlugRoute
   LocalePracticeSlugRoute: typeof LocalePracticeSlugRoute
-  LocaleWorkshopsBrunoRoute: typeof LocaleWorkshopsBrunoRoute
+  LocaleWorkshopsPlaywrightApiRoute: typeof LocaleWorkshopsPlaywrightApiRoute
   LocaleLearnIndexRoute: typeof LocaleLearnIndexRoute
   LocalePracticeIndexRoute: typeof LocalePracticeIndexRoute
 }
@@ -967,7 +968,7 @@ const LocaleRouteChildren: LocaleRouteChildren = {
   LocaleIndexRoute: LocaleIndexRoute,
   LocaleLearnSlugRoute: LocaleLearnSlugRoute,
   LocalePracticeSlugRoute: LocalePracticeSlugRoute,
-  LocaleWorkshopsBrunoRoute: LocaleWorkshopsBrunoRoute,
+  LocaleWorkshopsPlaywrightApiRoute: LocaleWorkshopsPlaywrightApiRoute,
   LocaleLearnIndexRoute: LocaleLearnIndexRoute,
   LocalePracticeIndexRoute: LocalePracticeIndexRoute,
 }

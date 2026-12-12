@@ -16,7 +16,7 @@ const HERO_META_KEYS = [
 
 const COMMITMENT_KEYS = ['deposit', 'aiSub', 'refundRule'] as const;
 
-const HIGHLIGHT_KEYS = ['gitNative', 'aiMcp', 'realApi'] as const;
+const HIGHLIGHT_KEYS = ['fundamentals', 'aiPhased', 'realApi'] as const;
 
 const CURRICULUM_BLOCK_KEYS = [
   'block1',
@@ -44,9 +44,9 @@ const AUDIENCE_KEYS = ['a1', 'a2', 'a3'] as const;
 
 const CHECKLIST_KEYS = ['c1', 'c2', 'c3', 'c4'] as const;
 
-const TRILOGY_KEYS = ['bruno', 'playwright', 'maestro'] as const;
+const TRILOGY_KEYS = ['playwrightApi', 'playwrightWeb', 'maestro'] as const;
 
-const BRU_PREVIEW_LINES: readonly {
+const PW_PREVIEW_LINES: readonly {
   num: string;
   content: React.ReactNode;
 }[] = [
@@ -54,7 +54,11 @@ const BRU_PREVIEW_LINES: readonly {
     num: '01',
     content: (
       <>
-        <span className="text-[#f28b5b]">meta</span> &#123;
+        <span className="text-[#f28b5b]">test</span>(
+        <span className="text-[#e7ba73]">
+          &apos;approver confirms booking &amp; triggers webhook&apos;
+        </span>
+        ,
       </>
     ),
   },
@@ -62,8 +66,7 @@ const BRU_PREVIEW_LINES: readonly {
     num: '02',
     content: (
       <>
-        {'  '}name:{' '}
-        <span className="text-[#e7ba73]">Approver Confirms Booking</span>
+        {'  '}async (&#123; memberApi, approverApi &#125;) =&gt; &#123;
       </>
     ),
   },
@@ -71,20 +74,30 @@ const BRU_PREVIEW_LINES: readonly {
     num: '03',
     content: (
       <>
-        {'  '}type: <span className="text-[#9fa39c]">http</span> · seq:{' '}
-        <span className="text-[#9fa39c]">4</span>
+        {'    '}const created = <span className="text-[#f28b5b]">await</span>{' '}
+        memberApi.post(
+        <span className="text-[#e7ba73]">&apos;/bookings&apos;</span>, &#123;
+        data &#125;);
       </>
     ),
   },
   {
     num: '04',
-    content: <>&#125;</>,
+    content: (
+      <>
+        {'    '}const &#123; id &#125; ={' '}
+        <span className="text-[#f28b5b]">await</span> created.json();
+      </>
+    ),
   },
   {
     num: '05',
     content: (
       <>
-        <span className="text-[#f28b5b]">post</span> &#123;
+        {'    '}const approved = <span className="text-[#f28b5b]">await</span>{' '}
+        approverApi.post(
+        <span className="text-[#e7ba73]">&#96;/bookings/$&#123;id&#125;/approve&#96;</span>
+        );
       </>
     ),
   },
@@ -92,10 +105,8 @@ const BRU_PREVIEW_LINES: readonly {
     num: '06',
     content: (
       <>
-        {'  '}url:{' '}
-        <span className="text-[#e7ba73]">
-          &#123;&#123;baseUrl&#125;&#125;/bookings/&#123;&#123;bookingId&#125;&#125;/approve
-        </span>
+        {'    '}<span className="text-[#7ce3c1]">expect</span>
+        (approved.status()).toBe(<span className="text-[#e7ba73]">200</span>);
       </>
     ),
   },
@@ -103,19 +114,28 @@ const BRU_PREVIEW_LINES: readonly {
     num: '07',
     content: (
       <>
-        {'  '}auth: <span className="text-[#9fa39c]">bearer</span>
+        {'    '}<span className="text-[#f28b5b]">await</span>{' '}
+        <span className="text-[#7ce3c1]">expect.poll</span>(async () =&gt; &#123;
       </>
     ),
   },
   {
     num: '08',
-    content: <>&#125;</>,
+    content: (
+      <>
+        {'      '}const res = <span className="text-[#f28b5b]">await</span>{' '}
+        approverApi.get(
+        <span className="text-[#e7ba73]">&apos;/webhooks/deliveries&apos;</span>
+        );
+      </>
+    ),
   },
   {
     num: '09',
     content: (
       <>
-        <span className="text-[#f28b5b]">assert</span> &#123;
+        {'      '}return (await res.json()).items.some((e) =&gt; e.bookingId ===
+        id);
       </>
     ),
   },
@@ -123,58 +143,19 @@ const BRU_PREVIEW_LINES: readonly {
     num: '10',
     content: (
       <>
-        {'  '}res.status: <span className="text-[#7ce3c1]">eq 200</span>
+        {'    '}&#125;).toBe(<span className="text-[#7ce3c1]">true</span>);
       </>
     ),
   },
   {
     num: '11',
-    content: (
-      <>
-        {'  '}res.body.status:{' '}
-        <span className="text-[#7ce3c1]">eq CONFIRMED</span>
-      </>
-    ),
-  },
-  {
-    num: '12',
-    content: (
-      <>
-        {'  '}res.responseTime: <span className="text-[#7ce3c1]">lt 500</span>
-      </>
-    ),
-  },
-  {
-    num: '13',
-    content: <>&#125;</>,
-  },
-  {
-    num: '14',
-    content: (
-      <>
-        <span className="text-[#f28b5b]">script:post-response</span> &#123;
-      </>
-    ),
-  },
-  {
-    num: '15',
-    content: (
-      <>
-        {'  '}bru.setVar(
-        <span className="text-[#e7ba73]">&quot;webhookEventId&quot;</span>,
-        res.body.eventId);
-      </>
-    ),
-  },
-  {
-    num: '16',
-    content: <>&#125;</>,
+    content: <>&#125;);</>,
   },
 ];
 
 function buildCourseSchema(locale: string) {
-  const title = i18n.t('workshops:bruno.seo.title', { lng: locale });
-  const description = i18n.t('workshops:bruno.seo.description', {
+  const title = i18n.t('workshops:playwrightApi.seo.title', { lng: locale });
+  const description = i18n.t('workshops:playwrightApi.seo.description', {
     lng: locale,
   });
 
@@ -183,7 +164,7 @@ function buildCourseSchema(locale: string) {
     '@type': 'Course',
     name: title,
     description,
-    url: `${BASE_URL}/${locale}/workshops/bruno`,
+    url: `${BASE_URL}/${locale}/workshops/playwright-api`,
     inLanguage: locale,
     isAccessibleForFree: true,
     provider: {
@@ -192,28 +173,30 @@ function buildCourseSchema(locale: string) {
     hasCourseInstance: {
       '@type': 'CourseInstance',
       courseMode: 'online',
-      courseWorkload: 'PT150M',
+      courseWorkload: 'PT12H',
     },
   };
 }
 
-export const Route = createFileRoute('/$locale/workshops/bruno')({
-  component: BrunoWorkshopPage,
+export const Route = createFileRoute('/$locale/workshops/playwright-api')({
+  component: PlaywrightApiWorkshopPage,
   head: ({ params }) => {
     const locale = params.locale || 'en';
     return createSeoHead({
-      title: i18n.t('workshops:bruno.seo.title', { lng: locale }),
-      description: i18n.t('workshops:bruno.seo.description', { lng: locale }),
-      path: '/workshops/bruno',
+      title: i18n.t('workshops:playwrightApi.seo.title', { lng: locale }),
+      description: i18n.t('workshops:playwrightApi.seo.description', {
+        lng: locale,
+      }),
+      path: '/workshops/playwright-api',
       locale,
       jsonLd: [buildCourseSchema(locale)],
     });
   },
 });
 
-const routeApi = getRouteApi('/$locale/workshops/bruno');
+const routeApi = getRouteApi('/$locale/workshops/playwright-api');
 
-export function BrunoWorkshopPage() {
+export function PlaywrightApiWorkshopPage() {
   const { locale } = routeApi.useParams();
   const { t } = useTranslation('workshops');
   const params = localeParams(locale);
@@ -227,18 +210,18 @@ export function BrunoWorkshopPage() {
       >
         <div className="max-w-xl">
           <p className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--brand-orange-text)]">
-            {t('bruno.hero.eyebrow')}
+            {t('playwrightApi.hero.eyebrow')}
           </p>
-          <h1 className="reveal-solid mt-5 text-[clamp(2.6rem,5.6vw,4.3rem)] font-semibold leading-[0.98] tracking-[-0.055em]">
-            {t('bruno.hero.title')}
+          <h1 className="reveal-solid mt-5 text-[clamp(2.6rem,5.4vw,4.1rem)] font-semibold leading-[0.98] tracking-[-0.055em]">
+            {t('playwrightApi.hero.title')}
             <span className="text-[var(--brand-orange-text)]">.</span>
           </h1>
           <p className="mt-6 max-w-lg text-lg leading-8 text-[var(--muted-graphite)] sm:text-xl">
-            {t('bruno.hero.description')}
+            {t('playwrightApi.hero.description')}
           </p>
 
           <ul
-            aria-label="Workshop highlights"
+            aria-label="Cohort highlights"
             className="mt-6 flex flex-wrap gap-2"
           >
             {HERO_META_KEYS.map((metaKey) => (
@@ -246,40 +229,42 @@ export function BrunoWorkshopPage() {
                 key={metaKey}
                 className="rounded-md border border-[var(--soft-border)] bg-[var(--paper-surface)] px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--graphite)]"
               >
-                {t(`bruno.hero.meta.${metaKey}`)}
+                {t(`playwrightApi.hero.meta.${metaKey}`)}
               </li>
             ))}
           </ul>
 
           <NewsletterSignup
             variant="editorial"
-            testId="bruno-workshop-signup"
+            testId="playwright-api-workshop-signup"
             className="mt-8"
             copy={{
-              eyebrow: t('bruno.signup.eyebrow'),
-              title: t('bruno.signup.title'),
-              description: t('bruno.signup.description'),
-              emailLabel: t('bruno.signup.emailLabel'),
-              emailPlaceholder: t('bruno.signup.emailPlaceholder'),
-              submit: t('bruno.signup.submit'),
-              submitting: t('bruno.signup.submitting'),
-              helper: t('bruno.signup.helper'),
-              invalidEmail: t('bruno.signup.invalidEmail'),
-              successTitle: t('bruno.signup.successTitle'),
-              successMessage: t('bruno.signup.successMessage'),
-              alreadySubscribedTitle: t('bruno.signup.alreadySubscribedTitle'),
-              alreadySubscribedMessage: t(
-                'bruno.signup.alreadySubscribedMessage',
+              eyebrow: t('playwrightApi.signup.eyebrow'),
+              title: t('playwrightApi.signup.title'),
+              description: t('playwrightApi.signup.description'),
+              emailLabel: t('playwrightApi.signup.emailLabel'),
+              emailPlaceholder: t('playwrightApi.signup.emailPlaceholder'),
+              submit: t('playwrightApi.signup.submit'),
+              submitting: t('playwrightApi.signup.submitting'),
+              helper: t('playwrightApi.signup.helper'),
+              invalidEmail: t('playwrightApi.signup.invalidEmail'),
+              successTitle: t('playwrightApi.signup.successTitle'),
+              successMessage: t('playwrightApi.signup.successMessage'),
+              alreadySubscribedTitle: t(
+                'playwrightApi.signup.alreadySubscribedTitle',
               ),
-              rateLimitError: t('bruno.signup.rateLimitError'),
-              errorMessage: t('bruno.signup.errorMessage'),
-              reset: t('bruno.signup.reset'),
+              alreadySubscribedMessage: t(
+                'playwrightApi.signup.alreadySubscribedMessage',
+              ),
+              rateLimitError: t('playwrightApi.signup.rateLimitError'),
+              errorMessage: t('playwrightApi.signup.errorMessage'),
+              reset: t('playwrightApi.signup.reset'),
             }}
           />
         </div>
 
         {/* Framed Dark Technical Preview Card (Rebrand V1 PracticePreview grammar) */}
-        <div className="relative mx-auto w-full max-w-[520px] lg:justify-self-end">
+        <div className="relative mx-auto w-full max-w-[540px] lg:justify-self-end">
           <div className="absolute -inset-4 rounded-[2rem] border border-[var(--brand-orange)]/20" />
           <div className="relative rounded-2xl border border-[var(--soft-border)] bg-[var(--paper-surface)] p-5 shadow-sm sm:p-6">
             <div className="surface-dark overflow-hidden rounded-[10px] border border-[#393c38] bg-[#171918] text-[#f2f1ec]">
@@ -289,16 +274,16 @@ export function BrunoWorkshopPage() {
                   <span className="h-2 w-2 rounded-full bg-[#b78327]" />
                   <span className="h-2 w-2 rounded-full bg-[#23856d]" />
                   <span className="ml-1.5 font-mono text-[11px] text-[#c9c7bf]">
-                    {t('bruno.preview.fileLabel')}
+                    {t('playwrightApi.preview.fileLabel')}
                   </span>
                 </div>
                 <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#7ce3c1]">
-                  {t('bruno.preview.badge')}
+                  {t('playwrightApi.preview.badge')}
                 </span>
               </div>
 
               <div className="overflow-x-auto p-4 font-mono text-[12px] leading-6">
-                {BRU_PREVIEW_LINES.map((line) => (
+                {PW_PREVIEW_LINES.map((line) => (
                   <div key={line.num} className="flex gap-3.5 whitespace-pre">
                     <span className="select-none text-[#5d615d]">
                       {line.num}
@@ -311,52 +296,52 @@ export function BrunoWorkshopPage() {
               <div className="space-y-1.5 border-t border-[#2b2e2b] bg-[#131514] px-4 py-3 font-mono text-[11px]">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[#c9c7bf]">
-                    POST /bookings/&#123;&#123;bookingId&#125;&#125;/approve
+                    npx playwright test tests/approvals.spec.ts
                   </span>
-                  <span className="text-[#7ce3c1]">200 · 94ms</span>
+                  <span className="text-[#7ce3c1]">1 passed (1.1s)</span>
                 </div>
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[#c9c7bf]">
-                    Secrets redacted: Authorization, .env
+                    expect.poll(/webhooks/deliveries) &middot; X-TWE-Signature
                   </span>
-                  <span className="text-[#e7ba73]">SAFE</span>
+                  <span className="text-[#e7ba73]">VERIFIED</span>
                 </div>
               </div>
             </div>
 
             <p className="mt-4 text-sm leading-6 text-[var(--muted-graphite)]">
-              {t('bruno.preview.caption')}
+              {t('playwrightApi.preview.caption')}
             </p>
 
             <div className="mt-4 flex items-center justify-between border-t border-[var(--soft-border)] pt-4 font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted-graphite)]">
-              <span>{t('bruno.preview.footerLeft')}</span>
+              <span>{t('playwrightApi.preview.footerLeft')}</span>
               <span className="text-[var(--brand-orange-text)]">
-                {t('bruno.preview.footerRight')}
+                {t('playwrightApi.preview.footerRight')}
               </span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. Transparent Policy, Commitment Fee & Requirements */}
+      {/* 2. Transparent Policy, Commitment Deposit & Requirements */}
       <section
-        aria-labelledby="bruno-commitment-title"
-        data-testid="bruno-commitment-policy"
+        aria-labelledby="playwright-api-commitment-title"
+        data-testid="playwright-api-commitment-policy"
         className="mx-auto max-w-7xl px-6 pb-20 sm:px-8 lg:px-12 lg:pb-24"
       >
         <div className="rounded-xl border border-[var(--soft-border)] bg-[var(--paper-surface)] p-7 sm:p-10 lg:p-12">
           <div className="max-w-2xl">
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--brand-orange-text)]">
-              {t('bruno.commitment.eyebrow')}
+              {t('playwrightApi.commitment.eyebrow')}
             </p>
             <h2
-              id="bruno-commitment-title"
+              id="playwright-api-commitment-title"
               className="mt-3 text-3xl font-semibold tracking-[-0.035em] sm:text-4xl"
             >
-              {t('bruno.commitment.title')}
+              {t('playwrightApi.commitment.title')}
             </h2>
             <p className="mt-3 text-base leading-7 text-[var(--muted-graphite)]">
-              {t('bruno.commitment.description')}
+              {t('playwrightApi.commitment.description')}
             </p>
           </div>
 
@@ -371,14 +356,14 @@ export function BrunoWorkshopPage() {
                     0{index + 1}
                   </span>
                   <span className="rounded bg-[var(--orange-tint)] px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--brand-orange-text)]">
-                    {t(`bruno.commitment.cards.${key}.badge`)}
+                    {t(`playwrightApi.commitment.cards.${key}.badge`)}
                   </span>
                 </div>
                 <h3 className="mt-4 text-xl font-semibold tracking-[-0.025em]">
-                  {t(`bruno.commitment.cards.${key}.title`)}
+                  {t(`playwrightApi.commitment.cards.${key}.title`)}
                 </h3>
                 <p className="mt-2.5 text-sm leading-6 text-[var(--muted-graphite)]">
-                  {t(`bruno.commitment.cards.${key}.description`)}
+                  {t(`playwrightApi.commitment.cards.${key}.description`)}
                 </p>
               </div>
             ))}
@@ -386,15 +371,15 @@ export function BrunoWorkshopPage() {
         </div>
       </section>
 
-      {/* 3. Why AI-Assisted Bruno (Soft Blush Contained Card) */}
+      {/* 3. How You Learn (Soft Blush Contained Card) */}
       <section className="mx-auto max-w-7xl px-6 pb-20 sm:px-8 lg:px-12 lg:pb-24">
         <div className="rounded-xl bg-[var(--orange-tint)]/55 p-7 sm:p-10 lg:p-12">
           <div className="max-w-2xl">
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--brand-orange-text)]">
-              {t('bruno.highlights.eyebrow')}
+              {t('playwrightApi.highlights.eyebrow')}
             </p>
             <h2 className="mt-3 text-3xl font-semibold tracking-[-0.035em] sm:text-4xl">
-              {t('bruno.highlights.title')}
+              {t('playwrightApi.highlights.title')}
             </h2>
           </div>
 
@@ -405,14 +390,14 @@ export function BrunoWorkshopPage() {
                 className="rounded-xl border border-[var(--soft-border)] bg-[var(--paper-surface)] p-6"
               >
                 <span className="font-mono text-xs font-medium tabular-nums text-[var(--brand-orange-text)]">
-                  {t(`bruno.highlights.items.${key}.number`)}
+                  {t(`playwrightApi.highlights.items.${key}.number`)}
                 </span>
                 <div className="mt-3 h-px w-10 bg-[var(--brand-orange)]" />
                 <h3 className="mt-4 text-xl font-semibold tracking-[-0.025em]">
-                  {t(`bruno.highlights.items.${key}.title`)}
+                  {t(`playwrightApi.highlights.items.${key}.title`)}
                 </h3>
                 <p className="mt-2.5 text-sm leading-6 text-[var(--muted-graphite)]">
-                  {t(`bruno.highlights.items.${key}.description`)}
+                  {t(`playwrightApi.highlights.items.${key}.description`)}
                 </p>
               </div>
             ))}
@@ -420,17 +405,17 @@ export function BrunoWorkshopPage() {
         </div>
       </section>
 
-      {/* 4. 150-Minute AI-Assisted Curriculum */}
+      {/* 4. 8-Session Cohort Curriculum */}
       <section className="mx-auto max-w-7xl px-6 pb-20 sm:px-8 lg:px-12 lg:pb-24">
         <div className="max-w-2xl">
           <p className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--brand-orange-text)]">
-            {t('bruno.curriculum.eyebrow')}
+            {t('playwrightApi.curriculum.eyebrow')}
           </p>
           <h2 className="mt-3 text-3xl font-semibold tracking-[-0.035em] sm:text-4xl">
-            {t('bruno.curriculum.title')}
+            {t('playwrightApi.curriculum.title')}
           </h2>
           <p className="mt-4 text-base leading-7 text-[var(--muted-graphite)]">
-            {t('bruno.curriculum.description')}
+            {t('playwrightApi.curriculum.description')}
           </p>
         </div>
 
@@ -443,23 +428,25 @@ export function BrunoWorkshopPage() {
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--soft-border)] pb-4">
                   <span className="font-mono text-xs font-medium tabular-nums text-[var(--brand-orange-text)]">
-                    {t(`bruno.curriculum.blocks.${blockKey}.number`)}
+                    {t(`playwrightApi.curriculum.blocks.${blockKey}.number`)}
                     <span className="text-[var(--muted-graphite)]">
                       {' · '}
-                      {t(`bruno.curriculum.blocks.${blockKey}.duration`)}
+                      {t(`playwrightApi.curriculum.blocks.${blockKey}.duration`)}
                     </span>
                   </span>
                   <span className="rounded bg-[var(--orange-tint)] px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--brand-orange-text)]">
-                    {t('bruno.curriculum.checkpointLabel')}:{' '}
-                    {t(`bruno.curriculum.blocks.${blockKey}.checkpoint`)}
+                    {t('playwrightApi.curriculum.checkpointLabel')}:{' '}
+                    {t(
+                      `playwrightApi.curriculum.blocks.${blockKey}.checkpoint`,
+                    )}
                   </span>
                 </div>
 
                 <h3 className="mt-4 text-xl font-semibold tracking-[-0.025em]">
-                  {t(`bruno.curriculum.blocks.${blockKey}.title`)}
+                  {t(`playwrightApi.curriculum.blocks.${blockKey}.title`)}
                 </h3>
                 <p className="mt-2 text-sm leading-6 text-[var(--muted-graphite)]">
-                  {t(`bruno.curriculum.blocks.${blockKey}.summary`)}
+                  {t(`playwrightApi.curriculum.blocks.${blockKey}.summary`)}
                 </p>
 
                 <ul className="mt-4 space-y-2">
@@ -476,7 +463,7 @@ export function BrunoWorkshopPage() {
                       </span>
                       <span>
                         {t(
-                          `bruno.curriculum.blocks.${blockKey}.topics.${topicKey}`,
+                          `playwrightApi.curriculum.blocks.${blockKey}.topics.${topicKey}`,
                         )}
                       </span>
                     </li>
@@ -486,32 +473,32 @@ export function BrunoWorkshopPage() {
 
               <p className="mt-5 border-l-2 border-[var(--brand-orange)] pl-3.5 text-xs leading-5 text-[var(--graphite)]">
                 <span className="font-mono uppercase tracking-[0.12em] text-[var(--brand-orange-text)]">
-                  {t('bruno.curriculum.handsOnLabel')}:{' '}
+                  {t('playwrightApi.curriculum.handsOnLabel')}:{' '}
                 </span>
-                {t(`bruno.curriculum.blocks.${blockKey}.handsOn`)}
+                {t(`playwrightApi.curriculum.blocks.${blockKey}.handsOn`)}
               </p>
             </article>
           ))}
         </div>
       </section>
 
-      {/* 5. Custom Practice Target: TWE Shop API */}
+      {/* 5. Shared Complex Practice API */}
       <section className="mx-auto max-w-7xl px-6 pb-20 sm:px-8 lg:px-12 lg:pb-24">
         <div className="rounded-xl border border-[var(--soft-border)] bg-[var(--paper-surface)] p-7 sm:p-10 lg:p-12">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
               <p className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--brand-orange-text)]">
-                {t('bruno.practiceApi.eyebrow')}
+                {t('playwrightApi.practiceApi.eyebrow')}
               </p>
               <h2 className="mt-3 text-3xl font-semibold tracking-[-0.035em] sm:text-4xl">
-                {t('bruno.practiceApi.title')}
+                {t('playwrightApi.practiceApi.title')}
               </h2>
               <p className="mt-3 text-base leading-7 text-[var(--muted-graphite)]">
-                {t('bruno.practiceApi.description')}
+                {t('playwrightApi.practiceApi.description')}
               </p>
             </div>
             <p className="max-w-sm rounded-lg border border-[var(--brand-orange)]/25 bg-[var(--orange-tint)]/55 px-4 py-3 text-xs leading-5 text-[var(--graphite)]">
-              {t('bruno.practiceApi.isolationNote')}
+              {t('playwrightApi.practiceApi.isolationNote')}
             </p>
           </div>
 
@@ -522,10 +509,12 @@ export function BrunoWorkshopPage() {
                 className="rounded-xl border border-[var(--soft-border)] bg-[var(--warm-canvas)] p-5"
               >
                 <h3 className="text-lg font-semibold tracking-[-0.02em]">
-                  {t(`bruno.practiceApi.groups.${groupKey}.title`)}
+                  {t(`playwrightApi.practiceApi.groups.${groupKey}.title`)}
                 </h3>
                 <p className="mt-1 text-sm leading-6 text-[var(--muted-graphite)]">
-                  {t(`bruno.practiceApi.groups.${groupKey}.description`)}
+                  {t(
+                    `playwrightApi.practiceApi.groups.${groupKey}.description`,
+                  )}
                 </p>
                 <ul className="mt-4 space-y-2.5">
                   {ENDPOINT_KEYS.map((epKey) => (
@@ -536,18 +525,18 @@ export function BrunoWorkshopPage() {
                       <div className="flex items-center gap-2.5">
                         <span className="rounded bg-[var(--orange-tint)] px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-[var(--brand-orange-text)]">
                           {t(
-                            `bruno.practiceApi.groups.${groupKey}.endpoints.${epKey}.method`,
+                            `playwrightApi.practiceApi.groups.${groupKey}.endpoints.${epKey}.method`,
                           )}
                         </span>
                         <code className="font-mono text-xs text-[var(--graphite)]">
                           {t(
-                            `bruno.practiceApi.groups.${groupKey}.endpoints.${epKey}.path`,
+                            `playwrightApi.practiceApi.groups.${groupKey}.endpoints.${epKey}.path`,
                           )}
                         </code>
                       </div>
                       <span className="text-xs text-[var(--muted-graphite)]">
                         {t(
-                          `bruno.practiceApi.groups.${groupKey}.endpoints.${epKey}.note`,
+                          `playwrightApi.practiceApi.groups.${groupKey}.endpoints.${epKey}.note`,
                         )}
                       </span>
                     </li>
@@ -559,15 +548,15 @@ export function BrunoWorkshopPage() {
         </div>
       </section>
 
-      {/* 6. Who Should Join & Pre-Workshop Checklist */}
+      {/* 6. Who Should Join & Session 0 Checklist */}
       <section className="mx-auto max-w-7xl px-6 pb-20 sm:px-8 lg:px-12 lg:pb-24">
         <div className="grid gap-8 rounded-xl border border-[var(--soft-border)] bg-[var(--paper-surface)] p-7 sm:p-10 lg:grid-cols-2 lg:gap-12 lg:p-12">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--brand-orange-text)]">
-              {t('bruno.prep.audienceEyebrow')}
+              {t('playwrightApi.prep.audienceEyebrow')}
             </p>
             <h2 className="mt-3 text-2xl font-semibold tracking-[-0.03em] sm:text-3xl">
-              {t('bruno.prep.audienceTitle')}
+              {t('playwrightApi.prep.audienceTitle')}
             </h2>
             <ul className="mt-5 space-y-3">
               {AUDIENCE_KEYS.map((audienceKey) => (
@@ -581,7 +570,9 @@ export function BrunoWorkshopPage() {
                   >
                     —
                   </span>
-                  <span>{t(`bruno.prep.audienceItems.${audienceKey}`)}</span>
+                  <span>
+                    {t(`playwrightApi.prep.audienceItems.${audienceKey}`)}
+                  </span>
                 </li>
               ))}
             </ul>
@@ -589,10 +580,10 @@ export function BrunoWorkshopPage() {
 
           <div className="border-t border-[var(--soft-border)] pt-6 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0">
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--brand-orange-text)]">
-              {t('bruno.prep.checklistEyebrow')}
+              {t('playwrightApi.prep.checklistEyebrow')}
             </p>
             <h2 className="mt-3 text-2xl font-semibold tracking-[-0.03em] sm:text-3xl">
-              {t('bruno.prep.checklistTitle')}
+              {t('playwrightApi.prep.checklistTitle')}
             </h2>
             <ul className="mt-5 divide-y divide-[var(--soft-border)] border-y border-[var(--soft-border)]">
               {CHECKLIST_KEYS.map((checkKey, index) => (
@@ -603,7 +594,9 @@ export function BrunoWorkshopPage() {
                   <span className="font-mono text-xs font-medium tabular-nums text-[var(--brand-orange-text)]">
                     0{index + 1}
                   </span>
-                  <span>{t(`bruno.prep.checklistItems.${checkKey}`)}</span>
+                  <span>
+                    {t(`playwrightApi.prep.checklistItems.${checkKey}`)}
+                  </span>
                 </li>
               ))}
             </ul>
@@ -611,24 +604,24 @@ export function BrunoWorkshopPage() {
         </div>
       </section>
 
-      {/* 7. Modern QA Trilogy Roadmap */}
+      {/* 7. Ngulik Series Roadmap */}
       <section className="mx-auto max-w-7xl px-6 pb-20 sm:px-8 lg:px-12 lg:pb-24">
         <div className="rounded-xl border border-[var(--soft-border)] bg-[var(--paper-surface)] p-7 sm:p-10 lg:p-12">
           <div className="max-w-2xl">
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--brand-orange-text)]">
-              {t('bruno.trilogy.eyebrow')}
+              {t('playwrightApi.trilogy.eyebrow')}
             </p>
             <h2 className="mt-3 text-3xl font-semibold tracking-[-0.035em] sm:text-4xl">
-              {t('bruno.trilogy.title')}
+              {t('playwrightApi.trilogy.title')}
             </h2>
             <p className="mt-3 text-base leading-7 text-[var(--muted-graphite)]">
-              {t('bruno.trilogy.description')}
+              {t('playwrightApi.trilogy.description')}
             </p>
           </div>
 
           <div className="mt-9 grid gap-8 border-t border-[var(--soft-border)] pt-8 lg:grid-cols-3 lg:gap-0">
             {TRILOGY_KEYS.map((itemKey) => {
-              const isPlaywright = itemKey === 'playwright';
+              const isPlaywrightWeb = itemKey === 'playwrightWeb';
               return (
                 <div
                   key={itemKey}
@@ -637,31 +630,31 @@ export function BrunoWorkshopPage() {
                   <div>
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-mono text-xs tabular-nums text-[var(--brand-orange-text)]">
-                        {t(`bruno.trilogy.items.${itemKey}.number`)}
+                        {t(`playwrightApi.trilogy.items.${itemKey}.number`)}
                       </span>
                       <span className="rounded bg-[var(--orange-tint)] px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--brand-orange-text)]">
-                        {t(`bruno.trilogy.items.${itemKey}.status`)}
+                        {t(`playwrightApi.trilogy.items.${itemKey}.status`)}
                       </span>
                     </div>
                     <h3 className="mt-4 text-2xl font-semibold tracking-[-0.03em]">
-                      {t(`bruno.trilogy.items.${itemKey}.tool`)}
+                      {t(`playwrightApi.trilogy.items.${itemKey}.tool`)}
                     </h3>
                     <p className="mt-1 font-mono text-xs text-[var(--muted-graphite)]">
-                      {t(`bruno.trilogy.items.${itemKey}.domain`)}
+                      {t(`playwrightApi.trilogy.items.${itemKey}.domain`)}
                     </p>
                     <p className="mt-3 text-sm leading-6 text-[var(--muted-graphite)]">
-                      {t(`bruno.trilogy.items.${itemKey}.description`)}
+                      {t(`playwrightApi.trilogy.items.${itemKey}.description`)}
                     </p>
                   </div>
 
-                  {isPlaywright && (
+                  {isPlaywrightWeb && (
                     <div className="mt-5 flex flex-wrap gap-4 border-t border-[var(--soft-border)] pt-4">
                       <Link
                         to={LocaleRoutes.learn}
                         params={params}
                         className="motion-hover-arrow-group inline-flex items-center gap-1.5 text-xs font-medium text-[var(--brand-orange-text)] underline-offset-4 hover:underline"
                       >
-                        {t('bruno.trilogy.playwrightLearnCta')}
+                        {t('playwrightApi.trilogy.playwrightLearnCta')}
                         <ArrowRight
                           className="motion-hover-arrow h-3.5 w-3.5"
                           aria-hidden="true"
@@ -672,7 +665,7 @@ export function BrunoWorkshopPage() {
                         params={params}
                         className="motion-hover-arrow-group inline-flex items-center gap-1.5 text-xs font-medium text-[var(--graphite)] underline-offset-4 hover:underline"
                       >
-                        {t('bruno.trilogy.playwrightPracticeCta')}
+                        {t('playwrightApi.trilogy.playwrightPracticeCta')}
                         <ArrowRight
                           className="motion-hover-arrow h-3.5 w-3.5"
                           aria-hidden="true"
@@ -692,13 +685,13 @@ export function BrunoWorkshopPage() {
         <div className="reveal-scroll surface-dark rounded-xl bg-[var(--graphite)] px-7 py-12 text-[var(--paper-surface)] sm:px-12 sm:py-14 lg:flex lg:items-center lg:justify-between lg:gap-12">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--orange-tint)]">
-              {t('bruno.cta.eyebrow')}
+              {t('playwrightApi.cta.eyebrow')}
             </p>
             <h2 className="mt-4 text-3xl font-semibold tracking-[-0.035em] sm:text-4xl">
-              {t('bruno.cta.title')}
+              {t('playwrightApi.cta.title')}
             </h2>
             <p className="mt-4 max-w-xl text-base leading-7 text-[#d2d0c9]">
-              {t('bruno.cta.description')}
+              {t('playwrightApi.cta.description')}
             </p>
           </div>
           <div className="mt-8 flex shrink-0 flex-col items-start gap-4 sm:flex-row lg:mt-0 lg:flex-col lg:items-start">
@@ -706,7 +699,7 @@ export function BrunoWorkshopPage() {
               href="#reserve-seat"
               className="motion-hover-lift motion-press inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-[var(--brand-orange-deep)] px-5 text-[15px] font-medium text-white hover:bg-[#9c3618] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-orange)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--graphite)]"
             >
-              {t('bruno.cta.reserveCta')}
+              {t('playwrightApi.cta.reserveCta')}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
             <Link
@@ -714,7 +707,7 @@ export function BrunoWorkshopPage() {
               params={params}
               className="motion-hover-arrow-group inline-flex items-center gap-2 text-[15px] font-medium text-[var(--orange-tint)] hover:text-white"
             >
-              {t('bruno.cta.contactCta')}
+              {t('playwrightApi.cta.contactCta')}
               <ArrowRight
                 className="motion-hover-arrow h-3.5 w-3.5"
                 aria-hidden="true"
