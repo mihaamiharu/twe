@@ -3,6 +3,7 @@
 import {
   BookOpen,
   Bug,
+  CalendarDays,
   FileText,
   FlaskConical,
   Github,
@@ -92,6 +93,19 @@ export function Footer() {
                   {t('common:navigation.labs')}
                   <span className="rounded bg-[var(--orange-tint)] px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--brand-orange-text)]">
                     {t('common:navigation.labsSoon')}
+                  </span>
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to={LocaleRoutes.brunoWorkshop}
+                  params={localizedParams}
+                  className={externalLinkClass}
+                >
+                  <CalendarDays className={iconClass} aria-hidden="true" />
+                  {t('common:navigation.workshops')}
+                  <span className="rounded bg-[var(--orange-tint)] px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--brand-orange-text)]">
+                    {t('common:navigation.workshopsFree')}
                   </span>
                 </Link>
               </li>

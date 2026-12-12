@@ -1,0 +1,347 @@
+{
+  "bruno": {
+    "seo": {
+      "title": "Ngulik Bruno — Free 8-Session API Automation Cohort | TestingWithEkki",
+      "description": "From zero-coding manual QA to API automation in 8 live online sessions (5 seats). Fundamentals first with TestingWithEkki, AI speed-up via @usebruno/mcp, Rp 0 tuition + Rp 500k 100% refundable deposit."
+    },
+    "hero": {
+      "eyebrow": "FREE LIVE COHORT · 8 SESSIONS · BATCH 1 (5 SEATS)",
+      "title": "Ngulik Bruno: From zero-coding manual QA to API automation",
+      "description": "An 8-session online cohort designed for manual QA engineers with zero coding background. Build strong HTTP, assertion, and chaining fundamentals first using TestingWithEkki lessons—then speed up real-world API testing with AI and @usebruno/mcp.",
+      "meta": {
+        "free": "Rp 0 Tuition (Rp 500k Refundable Deposit)",
+        "format": "8 Live Sessions · 5 Seats",
+        "duration": "90 Min / Session",
+        "practiceApi": "Fundamentals + AI Speed-Up",
+        "aiReady": "Req: ~$20 AI Sub"
+      }
+    },
+    "signup": {
+      "eyebrow": "APPLY FOR BATCH 1",
+      "title": "Reserve one of 5 cohort seats",
+      "description": "Register your email to receive the 8-session schedule, refundable Rp 500,000 commitment deposit terms, pre-work links on TestingWithEkki, and Session 0 setup checklist.",
+      "emailLabel": "Email address",
+      "emailPlaceholder": "you@example.com",
+      "submit": "Join Batch 1 waitlist",
+      "submitting": "Submitting...",
+      "helper": "Double opt-in · Confirm your email to receive cohort schedule, pre-work, and refundable commitment deposit details.",
+      "invalidEmail": "Please enter a valid email address.",
+      "successTitle": "Check your inbox to confirm your application",
+      "successMessage": "We sent a confirmation link to your email. Click it to receive the Ngulik Bruno 8-session schedule, TestingWithEkki pre-work, and refundable deposit details.",
+      "alreadySubscribedTitle": "You're already on the list",
+      "alreadySubscribedMessage": "This email is already confirmed—you're on the list for Ngulik Bruno Batch 1 updates and upcoming Ngulik Playwright & Ngulik Maestro cohorts.",
+      "rateLimitError": "Too many attempts. Please wait a few minutes before trying again.",
+      "errorMessage": "We couldn't save your registration right now. Please try again in a moment.",
+      "reset": "Use a different email"
+    },
+    "preview": {
+      "fileLabel": "04-approve-booking.bru",
+      "badge": "API + APPROVAL + WEBHOOK",
+      "footerLeft": "PLAIN-TEXT GIT DIFF",
+      "footerRight": "@usebruno/mcp",
+      "caption": "You learn every HTTP block, assertion, and script manually first—then pair Bruno's plain-text .bru files with @usebruno/mcp to move faster without losing QA control."
+    },
+    "commitment": {
+      "eyebrow": "TRANSPARENCY, DEPOSIT & REQUIREMENTS",
+      "title": "Rp 0 tuition. Five seats for committed manual QAs.",
+      "description": "I do not expect or take tuition money from this cohort. A refundable commitment deposit keeps this small 5-person group focused from Session 1 to Demo Day.",
+      "cards": {
+        "deposit": {
+          "badge": "NO TUITION · 100% REFUNDABLE",
+          "title": "Rp 0 tuition + Rp 500,000 commitment deposit",
+          "description": "This cohort is completely free—not a paid bootcamp. A Rp 500,000 commitment deposit simply proves you are serious about finishing, and is refunded 100% when you pass the Final Project."
+        },
+        "aiSub": {
+          "badge": "PREREQUISITE · BATCH 1 (5 SEATS)",
+          "title": "Active ~$20/mo AI subscription required",
+          "description": "Keep an active ~$20/mo AI plan (Claude Pro, Cursor Pro, ChatGPT Plus, or equivalent) during the cohort. Sessions 1–3 build manual fundamentals; Sessions 4–7 use AI as tutor and speed-up via @usebruno/mcp."
+        },
+        "refundRule": {
+          "badge": "FINAL PROJECT EVALUATION",
+          "title": "Graded at Session 8 Demo Day for full refund",
+          "description": "Deliver a clean Bruno repo covering a multi-role E2E flow, webhook verification, CSV data-driven tests, 3+ caught bugs, green GitHub Actions CI, and explain your own tests during Demo Day."
+        }
+      }
+    },
+    "highlights": {
+      "eyebrow": "HOW YOU LEARN",
+      "title": "Fundamentals first, AI strictly as your speed-up",
+      "items": {
+        "gitNative": {
+          "number": "01",
+          "title": "Zero-coding friendly + TWE pre-work",
+          "description": "Before live sessions on JS or test design, you complete short interactive lessons and coding drills right here on TestingWithEkki so 90-minute calls stay practical."
+        },
+        "aiMcp": {
+          "number": "02",
+          "title": "Phased AI: Dictionary -> Tutor -> Speed-Up",
+          "description": "Sessions 1–3 ban AI codegen so you master HTTP and assertions yourself. Sessions 4–5 enforce Read-Before-Run. Sessions 6–7 unlock @usebruno/mcp speed-up with strict diff auditing."
+        },
+        "realApi": {
+          "number": "03",
+          "title": "One complex practice system end-to-end",
+          "description": "Practice on a realistic multi-role system with bookings, wallet & vouchers, approval workflows, in-app notifications, webhooks, and seeded bugs—the exact backend reused in Playwright & Maestro."
+        }
+      }
+    },
+    "curriculum": {
+      "eyebrow": "8-SESSION COHORT SYLLABUS (@90 MIN)",
+      "title": "Four weeks from zero coding to CI & Bug Hunt",
+      "description": "Includes an optional Session 0 install party plus a Git checkpoint branch after every session so all 5 participants stay in sync.",
+      "checkpointLabel": "Checkpoint",
+      "handsOnLabel": "Output",
+      "blocks": {
+        "block1": {
+          "number": "01",
+          "duration": "90 min",
+          "checkpoint": "sesi-1",
+          "title": "API Mental Model & Your First Bruno Request",
+          "summary": "Understand how APIs work behind the UI without scary jargon and send your first real requests in Bruno.",
+          "topics": {
+            "t1": "UI testing vs API testing in plain language (TWE pre-work recap)",
+            "t2": "HTTP anatomy: methods, path vs query params, headers, JSON body & status codes",
+            "t3": "Phase 1 (Zero AI Codegen): create a collection, hit GET/POST, inspect .bru files"
+          },
+          "handsOn": "4 working requests in Bruno plus 2 filtered GET queries as light homework."
+        },
+        "block2": {
+          "number": "02",
+          "duration": "90 min",
+          "checkpoint": "sesi-2",
+          "title": "Collection Structure, Environments, Secrets & Git",
+          "summary": "Stop hardcoding URLs or tokens and learn just enough Git to push clean API tests safely to GitHub.",
+          "topics": {
+            "t1": "Feature-based folders with folder-level Auth and shared headers",
+            "t2": "Separating sandbox and local environments via {{baseUrl}}",
+            "t3": "Secret safety (.env + .gitignore) and Git basics (status, add, commit, push, diff)"
+          },
+          "handsOn": "First clean GitHub repo pushed with zero leaked tokens + multi-role login env."
+        },
+        "block3": {
+          "number": "03",
+          "duration": "90 min",
+          "checkpoint": "sesi-3",
+          "title": "QA Thinking in API: Declarative Assert & Negative Cases",
+          "summary": "Prove business rules without writing code yet, and design strong negative and boundary test cases.",
+          "topics": {
+            "t1": "Why status == 200 is a trap when response contracts or math are wrong",
+            "t2": "Using Bruno's no-code Assert tab for fields, types, array counts & responseTime",
+            "t3": "Negative & boundary cases: 401 auth, 403 RBAC, 404, 409 double-booking, 422 validation"
+          },
+          "handsOn": "6+ positive and negative requests with strict declarative assertions."
+        },
+        "block4": {
+          "number": "04",
+          "duration": "90 min",
+          "checkpoint": "sesi-4",
+          "title": "Just-Enough JavaScript for QA + Chai Assertions",
+          "summary": "Apply TestingWithEkki JS fundamentals directly inside Bruno's Tests tab with AI as a Read-Before-Run tutor.",
+          "topics": {
+            "t1": "Only 4 JS essentials: const/let, JSON objects/arrays, if/.every(), Chai expect()",
+            "t2": "Asserting filter accuracy and wallet/voucher discount calculations",
+            "t3": "Phase 2 (AI as Tutor): Read-Before-Run rule—explain every line before clicking Send"
+          },
+          "handsOn": "3 custom Chai test scripts you understand line-by-line without guesswork."
+        },
+        "block5": {
+          "number": "05",
+          "duration": "90 min",
+          "checkpoint": "sesi-5",
+          "title": "Request Chaining, Approval Flows & Notifications",
+          "summary": "Automate realistic multi-role workflows across Member and Approver accounts without manual copy-paste.",
+          "topics": {
+            "t1": "Pre-Request dynamic data and Post-Response variable capture (bru.setVar)",
+            "t2": "Multi-role E2E: Member books -> Approver approves -> Member sees CONFIRMED",
+            "t3": "Verifying side effects in GET /notifications and running folders via Collection Runner"
+          },
+          "handsOn": "1 full multi-role approval flow running end-to-end plus reject/refund homework."
+        },
+        "block6": {
+          "number": "06",
+          "duration": "90 min",
+          "checkpoint": "sesi-6",
+          "title": "Webhooks, CSV Data-Driven Tests & AI Speed-Up",
+          "summary": "Verify asynchronous webhook events, run CSV test matrices, and unlock @usebruno/mcp speed-up with diff audits.",
+          "topics": {
+            "t1": "Testing webhooks: mock sink registration, delivery logs & X-TWE-Signature check",
+            "t2": "Data-Driven Testing with CSV tables for voucher and boundary combinations",
+            "t3": "Phase 3 (AI Speed-Up): connect @usebruno/mcp, expand negative cases, audit weak assertions"
+          },
+          "handsOn": "Working webhook verification, CSV suite, and audited AI-assisted negative tests."
+        },
+        "block7": {
+          "number": "07",
+          "duration": "90 min",
+          "checkpoint": "sesi-7",
+          "title": "Bruno CLI, GitHub Actions CI & Live Bug Hunt",
+          "summary": "Run your suite headless in CI on every push and hunt real seeded bugs using QA instincts plus AI speed.",
+          "topics": {
+            "t1": "Running tests from terminal via bru run and exporting HTML/JUnit reports",
+            "t2": "Setting up GitHub Actions + GitHub Secrets and triaging CI failures with AI",
+            "t3": "Live Bug Hunt: expose seeded business/security bugs with failing .bru proof"
+          },
+          "handsOn": "Green GitHub Actions pipeline + reproducible HTTP bug report + Final Project kickoff."
+        },
+        "block8": {
+          "number": "08",
+          "duration": "90 min",
+          "checkpoint": "sesi-8",
+          "title": "Final Project Demo Day & 100% Deposit Refund Review",
+          "summary": "Every participant gets a dedicated 15-minute Demo Day slot to present their suite, explain their tests, and trigger their deposit refund.",
+          "topics": {
+            "t1": "7 min: Live repo walkthrough, bru run / green CI demo, and 3+ caught bugs",
+            "t2": "5 min: Comprehension check—explain test logic and what you fixed from AI drafts",
+            "t3": "3 min: Direct feedback from Ekki and confirmation of 100% Rp 500k deposit refund"
+          },
+          "handsOn": "Portfolio-ready GitHub API test suite + 100% commitment deposit returned."
+        }
+      }
+    },
+    "practiceApi": {
+      "eyebrow": "SHARED PRACTICE BACKEND",
+      "title": "One complex real-world API across Bruno, Playwright & Maestro",
+      "description": "You test realistic multi-role business rules—not toy CRUD endpoints—with isolated sandboxes (X-Sandbox-Id) and instant state resets.",
+      "isolationNote": "Every participant gets an isolated X-Sandbox-Id workspace and POST /testing/reset so tests never collide during live sessions.",
+      "groups": {
+        "auth": {
+          "title": "Auth, RBAC & Sandbox",
+          "description": "Test JWT sessions, file uploads, and role permissions across Member, Approver, and Admin.",
+          "endpoints": {
+            "e1": {
+              "method": "GET",
+              "path": "/health & /openapi.json",
+              "note": "Connectivity check & spec reference"
+            },
+            "e2": {
+              "method": "POST",
+              "path": "/auth/register & /auth/login",
+              "note": "409 duplicate, 422 validation, JWT & refresh"
+            },
+            "e3": {
+              "method": "POST",
+              "path": "/testing/reset",
+              "note": "Deterministic per-participant state reset"
+            }
+          }
+        },
+        "catalog": {
+          "title": "Bookings & Schedule Conflicts",
+          "description": "Verify search filters, capacity boundaries, and strict anti double-booking rules.",
+          "endpoints": {
+            "e1": {
+              "method": "GET",
+              "path": "/spaces",
+              "note": "Filter by city, capacity, date, sort, pagination"
+            },
+            "e2": {
+              "method": "POST",
+              "path": "/bookings",
+              "note": "409 overlapping slot & 422 past-date check"
+            },
+            "e3": {
+              "method": "GET",
+              "path": "/bookings/:id",
+              "note": "Ownership / IDOR 403 enforcement"
+            }
+          }
+        },
+        "orders": {
+          "title": "Wallet, Vouchers & Approvals",
+          "description": "Chain payments, promo rules, idempotency, and multi-role approval state transitions.",
+          "endpoints": {
+            "e1": {
+              "method": "POST",
+              "path": "/wallet/topup & /vouchers",
+              "note": "Balance limits, minSpend, quota & expiry"
+            },
+            "e2": {
+              "method": "POST",
+              "path": "/bookings/:id/approve",
+              "note": "Approver RBAC & PENDING_APPROVAL -> CONFIRMED"
+            },
+            "e3": {
+              "method": "POST",
+              "path": "/bookings/:id/reject",
+              "note": "Reason required 422 + wallet/stock rollback"
+            }
+          }
+        },
+        "advanced": {
+          "title": "Notifications, Webhooks & Uploads",
+          "description": "Prove cross-role side effects, signed webhook deliveries, and multipart file validation.",
+          "endpoints": {
+            "e1": {
+              "method": "GET",
+              "path": "/notifications",
+              "note": "Cross-role approval alerts & mark-read PATCH"
+            },
+            "e2": {
+              "method": "GET",
+              "path": "/webhooks/deliveries",
+              "note": "Event payload, retry logs & X-TWE-Signature"
+            },
+            "e3": {
+              "method": "POST",
+              "path": "/users/me/avatar",
+              "note": "Multipart upload MIME/size limits (413/415)"
+            }
+          }
+        }
+      }
+    },
+    "prep": {
+      "audienceEyebrow": "WHO THIS COHORT IS FOR",
+      "audienceTitle": "Built for zero-coding manual QAs",
+      "audienceItems": {
+        "a1": "Manual QA engineers with zero coding background who want a structured, step-by-step bridge into API automation.",
+        "a2": "Postman users switching to an offline-first, Git-native workflow that plays cleanly with pull requests and AI tools.",
+        "a3": "Learners who want real fundamentals and review judgment first, using AI as a speed-up rather than a crutch."
+      },
+      "checklistEyebrow": "SESSION 0 CHECKLIST",
+      "checklistTitle": "Ready before Session 1 starts",
+      "checklistItems": {
+        "c1": "Active ~$20/mo AI subscription (Claude Pro, Cursor Pro, ChatGPT Plus, or equivalent).",
+        "c2": "Install Bruno Desktop (free), VS Code, Git, and Node.js before Session 0.",
+        "c3": "Create a TestingWithEkki account for pre-work lessons on /learn and /practice.",
+        "c4": "Verify GET /health connectivity during the 30-minute Session 0 install check."
+      }
+    },
+    "trilogy": {
+      "eyebrow": "THE NGULIK SERIES",
+      "title": "Learn API, Web & Mobile testing on one real system",
+      "description": "Once you understand the backend contracts in Ngulik Bruno, moving into Web and Mobile automation becomes dramatically faster.",
+      "items": {
+        "bruno": {
+          "number": "01",
+          "tool": "Ngulik Bruno",
+          "domain": "API Automation · 8 Sessions · 5 Seats",
+          "status": "Batch 1 Waitlist Open",
+          "description": "From zero-coding manual QA to Bruno collections, Chai assertions, multi-role chaining, webhooks, GitHub Actions CI, and @usebruno/mcp speed-up."
+        },
+        "playwright": {
+          "number": "02",
+          "tool": "Ngulik Playwright",
+          "domain": "Web Automation · Same Backend",
+          "status": "Core Lessons Live",
+          "description": "Multi-role web UI automation across Member & Approver dashboards, Trace Viewer debugging, and CI policy. Start the core lessons anytime."
+        },
+        "maestro": {
+          "number": "03",
+          "tool": "Ngulik Maestro",
+          "domain": "Mobile Automation · Same Backend",
+          "status": "Coming Next",
+          "description": "YAML-first mobile UI flows, Maestro Studio inspection, reusable subflows, booking/notification checks, and mobile CI reporting."
+        }
+      },
+      "playwrightLearnCta": "Explore Playwright Learn",
+      "playwrightPracticeCta": "Open Practice Playground"
+    },
+    "cta": {
+      "eyebrow": "BATCH 1 · 5 SEATS · RP 0 TUITION",
+      "title": "Ready to transition from manual QA to API automation?",
+      "description": "Apply for one of 5 Batch 1 seats above. Your Rp 500,000 commitment deposit is returned 100% when you complete the Final Project. Questions or team inquiries?",
+      "reserveCta": "Join Batch 1 waitlist",
+      "contactCta": "Ask Ekki directly"
+    }
+  }
+}

@@ -26,6 +26,8 @@ import contactEn from './resources/en/contact.json';
 import contactId from './resources/id/contact.json';
 import changelogEn from './resources/en/changelog.json';
 import changelogId from './resources/id/changelog.json';
+import workshopsEn from './resources/en/workshops.json';
+import workshopsId from './resources/id/workshops.json';
 
 const resources = {
   en: {
@@ -42,6 +44,7 @@ const resources = {
     about: aboutEn,
     contact: contactEn,
     changelog: changelogEn,
+    workshops: workshopsEn,
   },
   id: {
     common: commonId,
@@ -57,6 +60,7 @@ const resources = {
     about: aboutId,
     contact: contactId,
     changelog: changelogId,
+    workshops: workshopsId,
   },
 };
 
@@ -81,6 +85,7 @@ void i18n.use(initReactI18next).init({
     'about',
     'contact',
     'changelog',
+    'workshops',
   ],
   defaultNS: 'common',
 });

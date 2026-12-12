@@ -1,0 +1,347 @@
+{
+  "bruno": {
+    "seo": {
+      "title": "Ngulik Bruno — Kelas Live Gratis 8 Sesi API Automation | TestingWithEkki",
+      "description": "Kelas live online 8 sesi dari QA manual nol coding ke API automation (kuota 5 orang). Fondasi dulu pakai materi TestingWithEkki, AI untuk speed-up lewat @usebruno/mcp, gratis dengan deposit komitmen Rp 500 rb kembali 100%."
+    },
+    "hero": {
+      "eyebrow": "KELAS LIVE GRATIS · 8 SESI · BATCH 1 (5 KURSI)",
+      "title": "Ngulik Bruno: Dari QA manual nol coding ke API automation",
+      "description": "Kelas live online 8 sesi khusus untuk QA manual yang belum pernah ngoding. Kita bangun fondasi HTTP, assertion, dan alur bisnis dulu memakai materi TestingWithEkki—baru pakai AI dan @usebruno/mcp untuk mempercepat kerja.",
+      "meta": {
+        "free": "Gratis (Deposit Komitmen Rp 500 rb — Kembali 100%)",
+        "format": "8 Sesi Live · Kuota 5 Orang",
+        "duration": "90 Menit / Sesi",
+        "practiceApi": "Fundamental Dulu + AI Speed-Up",
+        "aiReady": "Wajib Subs AI ~$20"
+      }
+    },
+    "signup": {
+      "eyebrow": "DAFTAR BATCH 1",
+      "title": "Amankan 1 dari 5 kursi cohort",
+      "description": "Daftarkan email untuk mendapatkan jadwal 8 sesi, ketentuan pengembalian deposit komitmen Rp 500.000, tautan pre-work di TestingWithEkki, dan checklist Sesi 0.",
+      "emailLabel": "Alamat email",
+      "emailPlaceholder": "kamu@contoh.com",
+      "submit": "Gabung waitlist Batch 1",
+      "submitting": "Mendaftarkan...",
+      "helper": "Konfirmasi ganda · Klik link konfirmasi di inbox-mu untuk menerima jadwal 8 sesi, pre-work, dan info deposit komitmen.",
+      "invalidEmail": "Masukkan alamat email yang valid.",
+      "successTitle": "Cek inbox untuk konfirmasi pendaftaranmu",
+      "successMessage": "Kami sudah mengirim link konfirmasi ke emailmu. Klik link tersebut untuk menerima jadwal Ngulik Bruno (8 sesi), tautan pre-work TestingWithEkki, dan panduan deposit komitmen.",
+      "alreadySubscribedTitle": "Kamu sudah terdaftar",
+      "alreadySubscribedMessage": "Email ini sudah terkonfirmasi—kamu sudah masuk daftar info Ngulik Bruno Batch 1 serta kelas Ngulik Playwright & Ngulik Maestro berikutnya.",
+      "rateLimitError": "Terlalu banyak percobaan pendaftaran. Silakan tunggu beberapa menit sebelum mencoba lagi.",
+      "errorMessage": "Pendaftaran belum bisa disimpan saat ini. Silakan coba lagi sebentar lagi.",
+      "reset": "Gunakan email lain"
+    },
+    "preview": {
+      "fileLabel": "04-approve-booking.bru",
+      "badge": "API + APPROVAL + WEBHOOK",
+      "footerLeft": "PLAIN-TEXT GIT DIFF",
+      "footerRight": "@usebruno/mcp",
+      "caption": "Kamu belajar menulis request, assertion, dan script dasar sendiri dulu—lalu memadukan file teks .bru dengan @usebruno/mcp agar kerja makin cepat tanpa kehilangan kontrol QA."
+    },
+    "commitment": {
+      "eyebrow": "TRANSPARANSI BIAYA, DEPOSIT & SYARAT",
+      "title": "Gratis Rp 0. Lima kursi khusus untuk yang serius menuntaskan.",
+      "description": "Saya tidak memungut bayaran dari kelas ini. Deposit komitmen hanya diminta sebagai bukti keseriusan di grup kecil 5 orang ini, lalu dinilai lewat Final Project.",
+      "cards": {
+        "deposit": {
+          "badge": "GRATIS · DEPOSIT KEMBALI 100%",
+          "title": "Biaya kelas Rp 0 + deposit komitmen Rp 500.000",
+          "description": "Saya tidak mengharapkan pungutan biaya atau profit apa pun. Deposit Rp 500.000 hanya untuk memastikan keseriusan peserta mengikuti 8 sesi—dan dikembalikan 100% penuh setelah Final Project selesai."
+        },
+        "aiSub": {
+          "badge": "SYARAT WAJIB · KUOTA 5 ORANG",
+          "title": "Wajib punya subs AI ~$20/bulan selama kelas",
+          "description": "Peserta wajib memiliki langganan AI aktif kisaran $20/bulan (Claude Pro, Cursor Pro, ChatGPT Plus, atau setara). Sesi 1–3 murni fundamental; Sesi 4–7 memakai AI sebagai tutor dan speed-up via @usebruno/mcp."
+        },
+        "refundRule": {
+          "badge": "PENILAIAN FINAL PROJECT",
+          "title": "Dinilai di Sesi 8 Demo Day untuk refund penuh",
+          "description": "Kumpulkan repo Bruno rapi berisi flow E2E multi-role, verifikasi webhook, data-driven CSV, temuan 3+ bug, GitHub Actions CI hijau, dan jelaskan isi test-mu sendiri saat Demo Day."
+        }
+      }
+    },
+    "highlights": {
+      "eyebrow": "CARA BELAJARNYA",
+      "title": "Fundamental dulu, AI murni buat mempercepat kerja",
+      "items": {
+        "gitNative": {
+          "number": "01",
+          "title": "Ramah nol coding + pre-work di TWE",
+          "description": "Sebelum sesi coding JS atau test design, kamu kerjakan dulu materi dan latihan interaktif yang sudah ada di TestingWithEkki supaya sesi live 90 menit fokus praktik."
+        },
+        "aiMcp": {
+          "number": "02",
+          "title": "AI bertahap: Kamus -> Tutor -> Speed-Up",
+          "description": "Sesi 1–3 tanpa AI codegen agar paham HTTP & Assert sendiri. Sesi 4–5 wajib Read-Before-Run. Sesi 6–7 baru pakai @usebruno/mcp untuk speed-up sambil audit diff."
+        },
+        "realApi": {
+          "number": "03",
+          "title": "Satu sistem praktik kompleks dari ujung ke ujung",
+          "description": "Latihan di API nyata dengan booking jadwal, wallet & voucher, approval workflow multi-role, notifikasi, webhook, serta bug tersembunyi—sistem yang sama untuk Playwright & Maestro."
+        }
+      }
+    },
+    "curriculum": {
+      "eyebrow": "KURIKULUM 8 SESI (@90 MENIT)",
+      "title": "Empat minggu dari nol coding sampai CI & Bug Hunt",
+      "description": "Ditambah Sesi 0 (install party 30 menit) serta branch Git checkpoint di tiap sesi agar semua 5 peserta selalu kompak.",
+      "checkpointLabel": "Checkpoint",
+      "handsOnLabel": "Output",
+      "blocks": {
+        "block1": {
+          "number": "01",
+          "duration": "90 mnt",
+          "checkpoint": "sesi-1",
+          "title": "Mental Model API & Request Pertama di Bruno",
+          "summary": "Pahami cara kerja API di balik layar tanpa istilah rumit dan kirim request pertamamu di Bruno.",
+          "topics": {
+            "t1": "Bedanya testing lewat UI vs API dengan bahasa sehari-hari (recap pre-work TWE)",
+            "t2": "Anatomi HTTP: method, path vs query param, header, JSON body & status code",
+            "t3": "Fase 1 (Tanpa AI Codegen): buat collection, hit GET/POST, intip file .bru"
+          },
+          "handsOn": "4 request dasar berjalan di Bruno + PR ringan 2 query filter."
+        },
+        "block2": {
+          "number": "02",
+          "duration": "90 mnt",
+          "checkpoint": "sesi-2",
+          "title": "Struktur Collection, Environment, Secret & Git",
+          "summary": "Berhenti hardcode URL atau token dan kuasai Git secukupnya untuk push API test ke GitHub dengan aman.",
+          "topics": {
+            "t1": "Folder per fitur dengan folder-level Auth dan shared headers",
+            "t2": "Memisahkan environment sandbox dan local lewat {{baseUrl}}",
+            "t3": "Keamanan secret (.env + .gitignore) dan dasar Git (status, add, commit, push, diff)"
+          },
+          "handsOn": "Repo GitHub pertama ter-push rapi tanpa secret bocor + env multi-role."
+        },
+        "block3": {
+          "number": "03",
+          "duration": "90 mnt",
+          "checkpoint": "sesi-3",
+          "title": "Berpikir Seperti QA: Declarative Assert & Negative Cases",
+          "summary": "Buktikan aturan bisnis tanpa ngoding dulu, lalu rancang negative dan boundary test cases yang tajam.",
+          "topics": {
+            "t1": "Kenapa status == 200 saja itu jebakan saat kontrak atau hitungan bisnis salah",
+            "t2": "Pakai tab Assert no-code untuk cek field, tipe data, panjang array & responseTime",
+            "t3": "Negative & boundary cases: 401 auth, 403 RBAC, 404, 409 double-booking, 422 validasi"
+          },
+          "handsOn": "Minimal 6 request positive & negative dengan declarative assertion ketat."
+        },
+        "block4": {
+          "number": "04",
+          "duration": "90 mnt",
+          "checkpoint": "sesi-4",
+          "title": "JavaScript Secukupnya untuk QA + Chai Assertions",
+          "summary": "Terapkan pre-work JS dari TestingWithEkki langsung di tab Tests Bruno dengan AI sebagai tutor Read-Before-Run.",
+          "topics": {
+            "t1": "4 konsep JS inti: const/let, object/array JSON, if/.every(), Chai expect()",
+            "t2": "Validasi hasil filter ruang dan hitungan diskon voucher/wallet",
+            "t3": "Fase 2 (AI Tutor): aturan Read-Before-Run—jelaskan tiap baris sebelum klik Send"
+          },
+          "handsOn": "3 script Chai custom yang benar-benar kamu pahami baris per baris."
+        },
+        "block5": {
+          "number": "05",
+          "duration": "90 mnt",
+          "checkpoint": "sesi-5",
+          "title": "Request Chaining, Approval Workflow & Notifikasi",
+          "summary": "Rangkai alur bisnis lintas role Member dan Approver secara otomatis tanpa copy-paste token/ID manual.",
+          "topics": {
+            "t1": "Data dinamis Pre-Request dan tangkap token/ID via bru.setVar di Post-Response",
+            "t2": "E2E multi-role: Member booking -> Approver approve -> status jadi CONFIRMED",
+            "t3": "Verifikasi efek samping di GET /notifications dan eksekusi Collection Runner"
+          },
+          "handsOn": "1 flow approval multi-role E2E hijau otomatis + PR skenario reject/refund."
+        },
+        "block6": {
+          "number": "06",
+          "duration": "90 mnt",
+          "checkpoint": "sesi-6",
+          "title": "Webhooks, CSV Data-Driven Tests & AI Speed-Up",
+          "summary": "Uji event webhook asinkron, jalankan matriks CSV, dan aktifkan speed-up @usebruno/mcp sambil audit diff.",
+          "topics": {
+            "t1": "Uji webhook: registrasi mock sink, delivery logs & cek header X-TWE-Signature",
+            "t2": "Data-Driven Testing pakai file CSV untuk banyak kombinasi voucher/booking",
+            "t3": "Fase 3 (AI Speed-Up): pasang @usebruno/mcp, perluas negative cases, audit assertion lemah"
+          },
+          "handsOn": "Test webhook jalan, suite CSV aktif, dan pengalaman mengaudit .bru buatan AI."
+        },
+        "block7": {
+          "number": "07",
+          "duration": "90 mnt",
+          "checkpoint": "sesi-7",
+          "title": "Bruno CLI, GitHub Actions CI & Live Bug Hunt",
+          "summary": "Otomatiskan eksekusi headless di CI dan berburu bug tersembunyi pakai insting QA + kecepatan AI.",
+          "topics": {
+            "t1": "Jalankan test dari terminal lewat bru run serta export report HTML/JUnit",
+            "t2": "Pasang GitHub Actions + GitHub Secrets dan triase log gagal pakai AI",
+            "t3": "Live Bug Hunt: tangkap seeded bugs lewat request .bru yang merah sebagai bukti"
+          },
+          "handsOn": "Pipeline GitHub Actions hijau + bukti bug report + briefing Final Project."
+        },
+        "block8": {
+          "number": "08",
+          "duration": "90 mnt",
+          "checkpoint": "sesi-8",
+          "title": "Final Project Demo Day & Penilaian Refund Deposit",
+          "summary": "Tiap peserta mendapat slot 15 menit untuk mendemokan repo, menjelaskan isi test, dan proses pengembalian deposit.",
+          "topics": {
+            "t1": "7 menit: Demo repo GitHub, jalankan bru run / CI hijau & paparkan 3+ bug temuan",
+            "t2": "5 menit: Cek pemahaman—jelaskan logika test & perbaikan yang dilakukan atas draft AI",
+            "t3": "3 menit: Feedback langsung dari Ekki & konfirmasi refund 100% deposit Rp 500.000"
+          },
+          "handsOn": "Portofolio GitHub API test suite + deposit komitmen Rp 500.000 kembali 100%."
+        }
+      }
+    },
+    "practiceApi": {
+      "eyebrow": "SISTEM PRAKTIK BERSAMA",
+      "title": "Satu API kompleks untuk Bruno, Playwright & Maestro",
+      "description": "Kamu menguji aturan bisnis multi-role yang nyata—bukan sekadar CRUD kosong—dengan sandbox terisolasi (X-Sandbox-Id) dan reset instan.",
+      "isolationNote": "Setiap peserta mendapat ruang terisolasi lewat header X-Sandbox-Id dan endpoint POST /testing/reset agar test tidak pernah bentrok.",
+      "groups": {
+        "auth": {
+          "title": "Auth, RBAC & Sandbox",
+          "description": "Uji sesi JWT, upload file, dan batasan hak akses antara Member, Approver, dan Admin.",
+          "endpoints": {
+            "e1": {
+              "method": "GET",
+              "path": "/health & /openapi.json",
+              "note": "Cek koneksi & referensi kontrak API"
+            },
+            "e2": {
+              "method": "POST",
+              "path": "/auth/register & /auth/login",
+              "note": "409 duplikat, 422 validasi, JWT & refresh"
+            },
+            "e3": {
+              "method": "POST",
+              "path": "/testing/reset",
+              "note": "Reset state bersih per peserta"
+            }
+          }
+        },
+        "catalog": {
+          "title": "Booking & Bentrok Jadwal",
+          "description": "Validasi filter pencarian, batas kapasitas ruang, dan aturan anti double-booking.",
+          "endpoints": {
+            "e1": {
+              "method": "GET",
+              "path": "/spaces",
+              "note": "Filter kota, kapasitas, tanggal, sort, pagination"
+            },
+            "e2": {
+              "method": "POST",
+              "path": "/bookings",
+              "note": "409 jam bentrok & 422 tanggal lampau"
+            },
+            "e3": {
+              "method": "GET",
+              "path": "/bookings/:id",
+              "note": "Proteksi kepemilikan / IDOR 403"
+            }
+          }
+        },
+        "orders": {
+          "title": "Wallet, Voucher & Approval",
+          "description": "Rangkai pembayaran wallet, aturan promo, idempotency, dan transisi status approval.",
+          "endpoints": {
+            "e1": {
+              "method": "POST",
+              "path": "/wallet/topup & /vouchers",
+              "note": "Batas saldo, minSpend, kuota & expired"
+            },
+            "e2": {
+              "method": "POST",
+              "path": "/bookings/:id/approve",
+              "note": "RBAC Approver & PENDING_APPROVAL -> CONFIRMED"
+            },
+            "e3": {
+              "method": "POST",
+              "path": "/bookings/:id/reject",
+              "note": "Wajib alasan 422 + saldo & stok kembali"
+            }
+          }
+        },
+        "advanced": {
+          "title": "Notifikasi, Webhook & Upload",
+          "description": "Buktikan efek samping lintas role, delivery webhook bertanda tangan, dan validasi upload file.",
+          "endpoints": {
+            "e1": {
+              "method": "GET",
+              "path": "/notifications",
+              "note": "Notifikasi lintas role & PATCH tandai terbaca"
+            },
+            "e2": {
+              "method": "GET",
+              "path": "/webhooks/deliveries",
+              "note": "Payload event, retry logs & X-TWE-Signature"
+            },
+            "e3": {
+              "method": "POST",
+              "path": "/users/me/avatar",
+              "note": "Validasi tipe & ukuran file upload (413/415)"
+            }
+          }
+        }
+      }
+    },
+    "prep": {
+      "audienceEyebrow": "COCOK UNTUK SIAPA",
+      "audienceTitle": "Dirancang untuk QA manual nol coding",
+      "audienceItems": {
+        "a1": "QA manual yang belum pernah ngoding dan ingin jalur belajar terstruktur masuk ke API automation.",
+        "a2": "Pengguna Postman yang ingin beralih ke workflow offline-first, Git-native, dan rapi di-review lewat PR.",
+        "a3": "Peserta yang ingin menguasai fundamental dulu sebelum memakai AI sebagai alat bantu mempercepat kerja."
+      },
+      "checklistEyebrow": "CHECKLIST SESI 0",
+      "checklistTitle": "Siap sebelum Sesi 1 dimulai",
+      "checklistItems": {
+        "c1": "Punya langganan AI aktif ~$20/bulan (Claude Pro, Cursor Pro, ChatGPT Plus, atau setara).",
+        "c2": "Install Bruno Desktop (gratis), VS Code, Git, dan Node.js sebelum Sesi 0.",
+        "c3": "Buat akun TestingWithEkki untuk mengerjakan materi pre-work di /learn dan /practice.",
+        "c4": "Tes koneksi GET /health saat sesi install check 30 menit di Sesi 0."
+      }
+    },
+    "trilogy": {
+      "eyebrow": "SERI KELAS NGULIK",
+      "title": "Belajar testing API, Web & Mobile di satu sistem yang sama",
+      "description": "Setelah paham kontrak API di Ngulik Bruno, lanjut ke automasi Web dan Mobile di sistem yang sama jadi jauh lebih cepat.",
+      "items": {
+        "bruno": {
+          "number": "01",
+          "tool": "Ngulik Bruno",
+          "domain": "API Automation · 8 Sesi · 5 Kursi",
+          "status": "Waitlist Batch 1 Dibuka",
+          "description": "Dari QA manual nol coding ke koleksi Bruno, Chai assertions, chaining multi-role, webhook, GitHub Actions CI, dan AI speed-up via @usebruno/mcp."
+        },
+        "playwright": {
+          "number": "02",
+          "tool": "Ngulik Playwright",
+          "domain": "Web Automation · Backend yang Sama",
+          "status": "Materi Inti Aktif",
+          "description": "Automasi Web UI multi-role antara portal Member & dashboard Approver, Trace Viewer, dan CI policy. Mulai materi dasarnya kapan saja."
+        },
+        "maestro": {
+          "number": "03",
+          "tool": "Ngulik Maestro",
+          "domain": "Mobile Automation · Backend yang Sama",
+          "status": "Berikutnya",
+          "description": "Flow mobile UI berbasis YAML, inspeksi Maestro Studio, reusable subflows, cek notifikasi/booking, dan reporting CI mobile."
+        }
+      },
+      "playwrightLearnCta": "Jelajahi Materi Playwright",
+      "playwrightPracticeCta": "Buka Practice Playground"
+    },
+    "cta": {
+      "eyebrow": "BATCH 1 · 5 KURSI · BIAYA RP 0",
+      "title": "Siap transisi dari QA manual ke API automation?",
+      "description": "Daftar waitlist Batch 1 di atas (kuota 5 orang). Deposit komitmen Rp 500.000 dikembalikan 100% setelah Final Project selesai. Ada pertanyaan?",
+      "reserveCta": "Gabung waitlist Batch 1",
+      "contactCta": "Tanya Ekki langsung"
+    }
+  }
+}
