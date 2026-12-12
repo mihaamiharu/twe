@@ -1,4 +1,9 @@
-import { createFileRoute, getRouteApi, Link } from '@tanstack/react-router';
+import {
+  createFileRoute,
+  getRouteApi,
+  Link,
+  notFound,
+} from '@tanstack/react-router';
 import { ArrowRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { NewsletterSignup } from '@/components/newsletter-signup';
@@ -153,10 +158,14 @@ const PW_PREVIEW_LINES: readonly {
   },
 ];
 
-function buildCourseSchema(locale: string) {
-  const title = i18n.t('workshops:playwrightApi.seo.title', { lng: locale });
+export function isWorkshopLocaleEnabled(locale: string): boolean {
+  return locale === 'id';
+}
+
+function buildCourseSchema() {
+  const title = i18n.t('workshops:playwrightApi.seo.title', { lng: 'id' });
   const description = i18n.t('workshops:playwrightApi.seo.description', {
-    lng: locale,
+    lng: 'id',
   });
 
   return {
@@ -164,8 +173,8 @@ function buildCourseSchema(locale: string) {
     '@type': 'Course',
     name: title,
     description,
-    url: `${BASE_URL}/${locale}/workshops/playwright-api`,
-    inLanguage: locale,
+    url: `${BASE_URL}/id/workshops/playwright-api`,
+    inLanguage: 'id',
     isAccessibleForFree: true,
     provider: {
       '@id': ORGANIZATION_ID,
@@ -179,17 +188,29 @@ function buildCourseSchema(locale: string) {
 }
 
 export const Route = createFileRoute('/$locale/workshops/playwright-api')({
+  beforeLoad: ({ params }) => {
+    if (!isWorkshopLocaleEnabled(params.locale)) {
+      notFound({ throw: true });
+    }
+  },
   component: PlaywrightApiWorkshopPage,
   head: ({ params }) => {
     const locale = params.locale || 'en';
+    if (!isWorkshopLocaleEnabled(locale)) {
+      return {
+        meta: [{ name: 'robots', content: 'noindex, nofollow' }],
+      };
+    }
+
     return createSeoHead({
-      title: i18n.t('workshops:playwrightApi.seo.title', { lng: locale }),
+      title: i18n.t('workshops:playwrightApi.seo.title', { lng: 'id' }),
       description: i18n.t('workshops:playwrightApi.seo.description', {
-        lng: locale,
+        lng: 'id',
       }),
       path: '/workshops/playwright-api',
-      locale,
-      jsonLd: [buildCourseSchema(locale)],
+      locale: 'id',
+      supportedLocales: ['id'],
+      jsonLd: [buildCourseSchema()],
     });
   },
 });
@@ -199,7 +220,7 @@ const routeApi = getRouteApi('/$locale/workshops/playwright-api');
 export function PlaywrightApiWorkshopPage() {
   const { locale } = routeApi.useParams();
   const { t } = useTranslation('workshops');
-  const params = localeParams(locale);
+  const params = localeParams(isWorkshopLocaleEnabled(locale) ? locale : 'id');
 
   return (
     <div className="overflow-hidden bg-[var(--warm-canvas)] text-[var(--graphite)]">

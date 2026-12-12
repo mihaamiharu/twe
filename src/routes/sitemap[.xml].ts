@@ -18,12 +18,15 @@ const STATIC_PAGES = [
   { path: '/practice', changefreq: 'weekly', priority: '0.9' },
   { path: '/learn', changefreq: 'weekly', priority: '0.9' },
   { path: '/labs', changefreq: 'monthly', priority: '0.5' },
-  { path: '/workshops/playwright-api', changefreq: 'weekly', priority: '0.8' },
   { path: '/leaderboard', changefreq: 'daily', priority: '0.7' },
   { path: '/contact', changefreq: 'monthly', priority: '0.5' },
   { path: '/changelog', changefreq: 'weekly', priority: '0.5' },
   { path: '/terms', changefreq: 'yearly', priority: '0.3' },
   { path: '/privacy', changefreq: 'yearly', priority: '0.3' },
+];
+
+const ID_ONLY_STATIC_PAGES = [
+  { path: '/workshops/playwright-api', changefreq: 'weekly', priority: '0.8' },
 ];
 
 export const Route = createFileRoute('/sitemap.xml')({
@@ -72,6 +75,16 @@ export const Route = createFileRoute('/sitemap.xml')({
                 ),
               );
             }
+          }
+
+          // Indonesian-only pages (no /en version)
+          for (const page of ID_ONLY_STATIC_PAGES) {
+            const loc = `${BASE_URL}/id${page.path}`;
+            urlEntries.push(
+              buildUrlEntry(loc, page.changefreq, page.priority, undefined, [
+                { locale: 'id', href: loc },
+              ]),
+            );
           }
 
           // Challenge detail pages

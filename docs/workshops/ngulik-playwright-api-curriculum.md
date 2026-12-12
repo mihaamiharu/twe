@@ -1,6 +1,7 @@
 # Ngulik Playwright API — Locked Cohort Blueprint (Batch 1)
 
 > **Program:** **Ngulik Playwright API** — *Dari QA Manual ke API Automation*  
+> **Bahasa & URL:** **Khusus Bahasa Indonesia** (`/id/workshops/playwright-api`; route `/en` dinonaktifkan)  
 > **Series:** `Ngulik Playwright API` (8 Sesi) → `Ngulik Playwright Web` (6–8 Sesi) → `Ngulik Maestro` (4–6 Sesi)  
 > **Format:** Full Online Live Cohort · **8 Sesi (@90 menit)** + **Sesi 0 (30 menit Pre-Flight Setup)**  
 > **Batch 1 Capacity:** **5 Peserta** (Small-Group Mentoring)  

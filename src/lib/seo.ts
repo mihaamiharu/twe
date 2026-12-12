@@ -32,6 +32,8 @@ interface SeoParams {
   jsonLd?: object[];
   /** If true, adds noindex/nofollow meta */
   noIndex?: boolean;
+  /** Enabled locales for this route; defaults to both 'en' and 'id'. */
+  supportedLocales?: readonly ('en' | 'id')[];
 }
 
 /**
@@ -48,6 +50,7 @@ export function createSeoHead(params: SeoParams) {
     ogType = 'website',
     jsonLd,
     noIndex = false,
+    supportedLocales = ['en', 'id'],
   } = params;
 
   // Ensure path starts with / and remove trailing slashes
@@ -60,6 +63,7 @@ export function createSeoHead(params: SeoParams) {
     locale === 'id'
       ? { current: 'id_ID', alternate: 'en_US' }
       : { current: 'en_US', alternate: 'id_ID' };
+  const hasMultipleLocales = supportedLocales.length > 1;
   const meta: Record<string, string>[] = [
     { title },
     { name: 'description', content: description },
@@ -71,7 +75,9 @@ export function createSeoHead(params: SeoParams) {
     { property: 'og:type', content: ogType },
     { property: 'og:site_name', content: 'TestingWithEkki' },
     { property: 'og:locale', content: ogLocale.current },
-    { property: 'og:locale:alternate', content: ogLocale.alternate },
+    ...(hasMultipleLocales
+      ? [{ property: 'og:locale:alternate', content: ogLocale.alternate }]
+      : []),
     // Twitter
     { name: 'twitter:card', content: 'summary_large_image' },
     { name: 'twitter:site', content: '@ekkisyam2310' },
@@ -87,21 +93,20 @@ export function createSeoHead(params: SeoParams) {
 
   const links: Record<string, string>[] = [
     { rel: 'canonical', href: url },
-    {
+    ...supportedLocales.map((supportedLocale) => ({
       rel: 'alternate',
-      hrefLang: 'en',
-      href: `${BASE_URL}/en${normalizedPath}`,
-    },
-    {
-      rel: 'alternate',
-      hrefLang: 'id',
-      href: `${BASE_URL}/id${normalizedPath}`,
-    },
-    {
-      rel: 'alternate',
-      hrefLang: 'x-default',
-      href: `${BASE_URL}/en${normalizedPath}`,
-    },
+      hrefLang: supportedLocale,
+      href: `${BASE_URL}/${supportedLocale}${normalizedPath}`,
+    })),
+    ...(supportedLocales.includes('en')
+      ? [
+          {
+            rel: 'alternate',
+            hrefLang: 'x-default',
+            href: `${BASE_URL}/en${normalizedPath}`,
+          },
+        ]
+      : []),
   ];
 
   const scripts =

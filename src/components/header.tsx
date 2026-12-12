@@ -171,20 +171,22 @@ export function HeaderComponent({ session }: { session: AuthSession | null }) {
                     {t('common:navigation.labsSoon')}
                   </span>
                 </Link>
-                <Link
-                  to={LocaleRoutes.playwrightApiWorkshop}
-                  params={localeParams(locale)}
-                  className="inline-flex min-h-11 items-center gap-2 text-[0.9rem] font-medium text-[var(--muted-graphite)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-orange)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--paper-surface)]"
-                  activeProps={{
-                    className:
-                      'inline-flex min-h-11 items-center gap-2 text-[0.9rem] font-semibold text-[var(--graphite)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-orange)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--paper-surface)]',
-                  }}
-                >
-                  {t('common:navigation.workshops')}{' '}
-                  <span className="rounded bg-[var(--orange-tint)] px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--brand-orange-text)]">
-                    {t('common:navigation.workshopsFree')}
-                  </span>
-                </Link>
+                {locale === 'id' && (
+                  <Link
+                    to={LocaleRoutes.playwrightApiWorkshop}
+                    params={localeParams(locale)}
+                    className="inline-flex min-h-11 items-center gap-2 text-[0.9rem] font-medium text-[var(--muted-graphite)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-orange)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--paper-surface)]"
+                    activeProps={{
+                      className:
+                        'inline-flex min-h-11 items-center gap-2 text-[0.9rem] font-semibold text-[var(--graphite)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-orange)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--paper-surface)]',
+                    }}
+                  >
+                    {t('common:navigation.workshops')}{' '}
+                    <span className="rounded bg-[var(--orange-tint)] px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--brand-orange-text)]">
+                      {t('common:navigation.workshopsFree')}
+                    </span>
+                  </Link>
+                )}
                 <Link
                   to={aboutLink.to}
                   params={aboutLink.params}
@@ -333,21 +335,23 @@ export function HeaderComponent({ session }: { session: AuthSession | null }) {
                     {t('common:navigation.labsSoon')}
                   </span>
                 </Link>
-                <Link
-                  to={LocaleRoutes.playwrightApiWorkshop}
-                  params={localeParams(locale)}
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="flex min-h-12 items-center gap-2 px-1 text-[1rem] font-medium text-[var(--muted-graphite)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-orange)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--paper-surface)]"
-                  activeProps={{
-                    className:
-                      'flex min-h-12 items-center gap-2 px-1 text-[1rem] font-semibold text-[var(--graphite)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-orange)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--paper-surface)]',
-                  }}
-                >
-                  {t('common:navigation.workshops')}{' '}
-                  <span className="rounded bg-[var(--orange-tint)] px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--brand-orange-text)]">
-                    {t('common:navigation.workshopsFree')}
-                  </span>
-                </Link>
+                {locale === 'id' && (
+                  <Link
+                    to={LocaleRoutes.playwrightApiWorkshop}
+                    params={localeParams(locale)}
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="flex min-h-12 items-center gap-2 px-1 text-[1rem] font-medium text-[var(--muted-graphite)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-orange)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--paper-surface)]"
+                    activeProps={{
+                      className:
+                        'flex min-h-12 items-center gap-2 px-1 text-[1rem] font-semibold text-[var(--graphite)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-orange)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--paper-surface)]',
+                    }}
+                  >
+                    {t('common:navigation.workshops')}{' '}
+                    <span className="rounded bg-[var(--orange-tint)] px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--brand-orange-text)]">
+                      {t('common:navigation.workshopsFree')}
+                    </span>
+                  </Link>
+                )}
 
                 <Link
                   to={aboutLink.to}

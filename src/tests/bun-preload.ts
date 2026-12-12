@@ -150,6 +150,7 @@ void mock.module('@tanstack/react-router', () => ({
   RouterProvider: () => null,
   isRedirect: () => false,
   redirect: () => {},
+  notFound: () => new Error('Not Found'),
   Outlet: () => null,
   createFileRoute: () => () => ({
     useParams: () => ({ locale: 'en' }),

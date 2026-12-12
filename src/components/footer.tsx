@@ -96,19 +96,21 @@ export function Footer() {
                   </span>
                 </Link>
               </li>
-              <li>
-                <Link
-                  to={LocaleRoutes.playwrightApiWorkshop}
-                  params={localizedParams}
-                  className={externalLinkClass}
-                >
-                  <CalendarDays className={iconClass} aria-hidden="true" />
-                  {t('common:navigation.workshops')}
-                  <span className="rounded bg-[var(--orange-tint)] px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--brand-orange-text)]">
-                    {t('common:navigation.workshopsFree')}
-                  </span>
-                </Link>
-              </li>
+              {locale === 'id' && (
+                <li>
+                  <Link
+                    to={LocaleRoutes.playwrightApiWorkshop}
+                    params={localizedParams}
+                    className={externalLinkClass}
+                  >
+                    <CalendarDays className={iconClass} aria-hidden="true" />
+                    {t('common:navigation.workshops')}
+                    <span className="rounded bg-[var(--orange-tint)] px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--brand-orange-text)]">
+                      {t('common:navigation.workshopsFree')}
+                    </span>
+                  </Link>
+                </li>
+              )}
               <li>
                 <Link
                   to={LocaleRoutes.about}

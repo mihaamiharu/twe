@@ -1,10 +1,15 @@
 import { afterEach, describe, expect, it } from 'bun:test';
 import { cleanup, render, screen } from '@testing-library/react';
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
 import commonEn from '@/lib/i18n/resources/en/common.json';
 import commonId from '@/lib/i18n/resources/id/common.json';
-import workshopsEn from '@/lib/i18n/resources/en/workshops.json';
 import workshopsId from '@/lib/i18n/resources/id/workshops.json';
-import { PlaywrightApiWorkshopPage } from '@/routes/$locale/workshops/playwright-api';
+import { BASE_URL, createSeoHead } from '@/lib/seo';
+import {
+  isWorkshopLocaleEnabled,
+  PlaywrightApiWorkshopPage,
+} from '@/routes/$locale/workshops/playwright-api';
 
 function collectKeys(obj: Record<string, unknown>, prefix = ''): string[] {
   return Object.entries(obj)
@@ -18,19 +23,57 @@ function collectKeys(obj: Record<string, unknown>, prefix = ''): string[] {
     .sort();
 }
 
-describe('Ngulik Playwright API Cohort Page', () => {
+describe('Ngulik Playwright API Cohort Page (Indonesian-only)', () => {
   afterEach(() => {
     cleanup();
   });
 
-  describe('Bilingual i18n parity and locked cohort positioning', () => {
-    it('maintains matching key structures in en and id for workshops and common navigation', () => {
-      expect(collectKeys(workshopsEn)).toEqual(collectKeys(workshopsId));
+  describe('Indonesian-only locale gating and SEO', () => {
+    it('disables English workshop route and removes en/workshops.json while keeping common navigation parity', () => {
+      expect(
+        existsSync(
+          resolve(process.cwd(), 'src/lib/i18n/resources/en/workshops.json'),
+        ),
+      ).toBe(false);
       expect(collectKeys(commonEn)).toEqual(collectKeys(commonId));
+
+      expect(isWorkshopLocaleEnabled('id')).toBe(true);
+      expect(isWorkshopLocaleEnabled('en')).toBe(false);
     });
 
-    it('includes Ngulik Playwright API, Swagger, expect.poll, Rp 500k refundable deposit, $20 AI sub, and Webhook coverage without Lab 001 hero branding', () => {
-      const serializedEn = JSON.stringify(workshopsEn);
+    it('emits Indonesian-only canonical and alternate SEO links without /en hreflang or og:locale:alternate', () => {
+      const head = createSeoHead({
+        title: workshopsId.playwrightApi.seo.title,
+        description: workshopsId.playwrightApi.seo.description,
+        path: '/workshops/playwright-api',
+        locale: 'id',
+        supportedLocales: ['id'],
+      });
+
+      expect(head.meta).toContainEqual({
+        property: 'og:locale',
+        content: 'id_ID',
+      });
+      expect(
+        head.meta.some((item) => item['property'] === 'og:locale:alternate'),
+      ).toBe(false);
+      expect(head.links).toContainEqual({
+        rel: 'canonical',
+        href: `${BASE_URL}/id/workshops/playwright-api`,
+      });
+      expect(head.links).toContainEqual({
+        rel: 'alternate',
+        hrefLang: 'id',
+        href: `${BASE_URL}/id/workshops/playwright-api`,
+      });
+      expect(
+        head.links.some((link) => link['hrefLang'] === 'en'),
+      ).toBe(false);
+    });
+  });
+
+  describe('Indonesian i18n content and wording guards', () => {
+    it('includes Ngulik Playwright API, Swagger, expect.poll, Rp 500k refundable deposit, $20 AI sub, and Webhook without banned wording', () => {
       const serializedId = JSON.stringify(workshopsId);
 
       for (const marker of [
@@ -40,21 +83,20 @@ describe('Ngulik Playwright API Cohort Page', () => {
         '500',
         '$20',
       ]) {
-        expect(serializedEn).toContain(marker);
         expect(serializedId).toContain(marker);
       }
 
-      expect(serializedEn.toLowerCase()).toContain('webhook');
       expect(serializedId.toLowerCase()).toContain('webhook');
-      expect(workshopsEn.playwrightApi.hero.eyebrow).not.toContain('Lab 001');
       expect(workshopsId.playwrightApi.hero.eyebrow).not.toContain('Lab 001');
-      expect(workshopsEn.playwrightApi.seo.title).not.toContain('Lab 001');
       expect(workshopsId.playwrightApi.seo.title).not.toContain('Lab 001');
 
-      const lowerEn = serializedEn.toLowerCase();
       const lowerId = serializedId.toLowerCase();
-      for (const banned of ['codegen', 'zero-coding', 'zero coding', 'nol coding']) {
-        expect(lowerEn).not.toContain(banned);
+      for (const banned of [
+        'codegen',
+        'zero-coding',
+        'zero coding',
+        'nol coding',
+      ]) {
         expect(lowerId).not.toContain(banned);
       }
     });
