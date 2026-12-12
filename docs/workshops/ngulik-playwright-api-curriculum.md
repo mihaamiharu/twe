@@ -1,6 +1,6 @@
 # Ngulik Playwright API — Locked Cohort Blueprint (Batch 1)
 
-> **Program:** **Ngulik Playwright API** — *Dari QA Manual Nol Coding ke API Automation*  
+> **Program:** **Ngulik Playwright API** — *Dari QA Manual ke API Automation*  
 > **Series:** `Ngulik Playwright API` (8 Sesi) → `Ngulik Playwright Web` (6–8 Sesi) → `Ngulik Maestro` (4–6 Sesi)  
 > **Format:** Full Online Live Cohort · **8 Sesi (@90 menit)** + **Sesi 0 (30 menit Pre-Flight Setup)**  
 > **Batch 1 Capacity:** **5 Peserta** (Small-Group Mentoring)  
@@ -12,7 +12,7 @@
 
 ## 1. Transparent Policy, Deposit & Prerequisites
 
-1. **Tuition Fee = Rp 0 (Zero Profit):** Program ini gratis untuk membantu QA manual nol coding beralih ke API automation dengan standar industri. Penyelenggara tidak mengharapkan/mengambil keuntungan dari peserta.
+1. **Tuition Fee = Rp 0 (Zero Profit):** Program ini gratis untuk membantu QA manual dan junior QA beralih ke API automation dengan standar industri (didukung pre-work dasar JS/TS di TestingWithEkki). Penyelenggara tidak mengharapkan/mengambil keuntungan dari peserta.
 2. **Commitment Deposit = Rp 500.000 (100% Refundable):** Deposit dibayarkan sebelum kelas dimulai semata-mata sebagai bukti keseriusan peserta untuk hadir dan menuntaskan program. Deposit **dikembalikan 100% penuh** saat peserta menyelesaikan dan lolos penilaian **Final Project** di Sesi 8.
 3. **Mandatory AI Subscription (~$20/month):** Peserta wajib memiliki langganan AI aktif kisaran **$20/bulan** (misal Claude Pro / Claude Code, Cursor Pro, ChatGPT Plus / Codex, atau setara) selama program berjalan.
 
@@ -20,10 +20,10 @@
 
 ## 2. Pedagogy: Visual Bridge → Fundamentals First → AI for Speed-Up
 
-Tantangan terbesar langsung pakai Playwright API untuk **QA manual nol coding** adalah mereka belum terbayang bentuk HTTP request/response sebelum melihat kode. Karena itu, program ini memakai jembatan visual **Swagger UI (`/docs`)** di 30 menit pertama Sesi 1, lalu mengikuti 3 fase bertahap:
+Tantangan terbesar langsung pakai Playwright API untuk **QA manual yang baru transisi ke coding** adalah mereka belum terbayang bentuk HTTP request/response sebelum melihat kode. Karena itu, program ini memakai jembatan visual **Swagger UI (`/docs`)** di 30 menit pertama Sesi 1, lalu mengikuti 3 fase bertahap:
 
 ### 3-Phase AI Policy
-- **Fase 1 — Sesi 1 s.d. 3 (Zero AI Codegen):** AI hanya dipakai sebagai *kamus / penjelas konsep* ("Jelaskan arti status `409 Conflict` ini" atau "Kenapa `await` wajib di sini?"). Peserta menulis sendiri request Playwright (`request.get/post`), `expect()`, dan negative cases agar mental model HTTP + Playwright kokoh.
+- **Fase 1 — Sesi 1 s.d. 3 (Tulis Sendiri · Tanpa Generate Kode AI):** AI hanya dipakai sebagai *kamus / penjelas konsep* ("Jelaskan arti status `409 Conflict` ini" atau "Kenapa `await` wajib di sini?"). Peserta menulis sendiri request Playwright (`request.get/post`), `expect()`, dan negative cases agar mental model HTTP + Playwright kokoh.
 - **Fase 2 — Sesi 4 s.d. 5 (AI as Tutor · "Read Before Run"):** Saat masuk TypeScript helper dan custom fixtures multi-role (`memberApi`, `approverApi`), AI boleh membantu menjelaskan error atau men-draft potongan kode kecil, dengan syarat **Read Before Run** (peserta wajib menjelaskan fungsi tiap baris sebelum menjalankan `npx playwright test`).
 - **Fase 3 — Sesi 6 s.d. 7 (AI Speed-Up + Audit Diff):** Setelah fondasi matang, peserta memakai AI untuk mempercepat ekspansi negative/edge cases, matriks CSV/JSON, webhook polling assertions, dan triase failure log CI—lalu **mengaudit Git diff hasil AI** untuk membuang assertion yang dangkal.
 
@@ -61,10 +61,10 @@ Peserta mengerjakan pelajaran (`/learn`) dan latihan interaktif (`/practice`) ya
 
 ---
 
-### Minggu 1 — Visual API Bridge, Runner Pertama & Config *(Fase 1: Zero AI Codegen)*
+### Minggu 1 — Visual API Bridge, Runner Pertama & Config *(Fase 1: Tulis Sendiri · Tanpa Generate Kode AI)*
 
 #### Sesi 1: Mental Model API (Swagger UI `/docs`) → Test Playwright API Pertama *(Checkpoint: `sesi-1`)*
-- **Goal:** QA manual nol coding paham bentuk API secara visual dulu, lalu langsung menjalankan test Playwright API pertamanya.
+- **Goal:** QA manual yang baru transisi ke automation paham bentuk API secara visual dulu, lalu langsung menjalankan test Playwright API pertamanya.
 - **Topik:**
   1. Bedanya ngetes UI vs langsung di dapur data (API) + anatomi HTTP (`GET`, `POST`, `PATCH`, `DELETE`, Path vs Query Params, Headers, JSON Body, Status Code).
   2. **Visual Bridge (30 mnt pertama):** Klik *Try it out* di **Swagger UI (`/docs`)** untuk hit `GET /spaces` dan `POST /auth/login`.
@@ -172,7 +172,7 @@ Deposit komitmen Rp 500.000 dikembalikan 100% apabila peserta memenuhi 5 kriteri
 - **`ADMIN`:** Kelola master katalog ruang & add-on, buat voucher promo, konfigurasi Webhook endpoint, pantau delivery logs.
 
 ### 6 Modul Inti + Swagger UI & Isolasi Sandbox
-- **Swagger UI (`/docs`) + OpenAPI (`/openapi.json`):** Jembatan visual bagi QA manual nol coding di Sesi 1.
+- **Swagger UI (`/docs`) + OpenAPI (`/openapi.json`):** Jembatan visual bagi QA manual yang baru mulai transisi ke API automation di Sesi 1.
 - **Isolasi Peserta:** Header `X-Sandbox-Id: <participant-handle>` + `POST /testing/reset` agar data tiap peserta terpisah dan selalu bisa di-reset bersih.
 1. **Auth, Role & Profile:** Register, Login JWT + Refresh Token, Profile + Upload Avatar (`multipart`, validasi `413`/`415`), RBAC (`401`/`403`).
 2. **Booking & Jadwal:** Filter ruang (`?city=&capacity=&date=&sort=&page=`), validasi kapasitas & tanggal masa lalu (`422`), **anti double-booking (`409`)**.

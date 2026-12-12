@@ -2,12 +2,12 @@
   "playwrightApi": {
     "seo": {
       "title": "Ngulik Playwright API — Free 8-Session API Automation Cohort | TestingWithEkki",
-      "description": "From zero-coding manual QA to API automation in 8 live online sessions (5 seats). Visual Swagger UI bridge + TestingWithEkki pre-work, Playwright TypeScript, AI speed-up, Rp 0 tuition + Rp 500k 100% refundable deposit."
+      "description": "From manual QA to API automation in 8 live online sessions (5 seats). Visual Swagger UI bridge + TestingWithEkki JS/TS pre-work, Playwright TypeScript, AI speed-up, Rp 0 tuition + Rp 500k 100% refundable deposit."
     },
     "hero": {
       "eyebrow": "FREE LIVE COHORT · 8 SESSIONS · BATCH 1 (5 SEATS)",
-      "title": "Ngulik Playwright API: From zero-coding manual QA to API automation",
-      "description": "An 8-session online cohort designed for manual QA engineers with zero coding background. Start visually with Swagger UI, build strong TypeScript and Playwright fundamentals via TestingWithEkki lessons—then speed up real-world API testing with AI.",
+      "title": "Ngulik Playwright API: From manual QA to API automation",
+      "description": "An 8-session online cohort for manual QA engineers ready to transition into API automation. Start visually with Swagger UI, build TypeScript and Playwright fundamentals via TestingWithEkki pre-work—then speed up real-world API testing with AI.",
       "meta": {
         "free": "Rp 0 Tuition (Rp 500k Refundable Deposit)",
         "format": "8 Live Sessions · 5 Seats",
@@ -75,7 +75,7 @@
         "aiPhased": {
           "number": "02",
           "title": "Phased AI: Dictionary -> Tutor -> Speed-Up",
-          "description": "Sessions 1–3 ban AI codegen so you master Playwright APIRequestContext and assertions yourself. Sessions 4–5 enforce Read-Before-Run. Sessions 6–7 unlock AI speed-up with strict diff auditing."
+          "description": "Sessions 1–3 require writing Playwright APIRequestContext tests and assertions by hand (no AI-generated code). Sessions 4–5 enforce Read-Before-Run. Sessions 6–7 unlock AI speed-up with strict diff auditing."
         },
         "realApi": {
           "number": "03",
@@ -86,7 +86,7 @@
     },
     "curriculum": {
       "eyebrow": "8-SESSION COHORT SYLLABUS (@90 MIN)",
-      "title": "Four weeks from zero coding to CI & Bug Hunt",
+      "title": "Four weeks from fundamentals to CI & Bug Hunt",
       "description": "Includes an optional Session 0 install party plus a Git checkpoint branch after every session so all 5 participants stay in sync.",
       "checkpointLabel": "Checkpoint",
       "handsOnLabel": "Output",
@@ -100,7 +100,7 @@
           "topics": {
             "t1": "UI vs API testing in plain language + HTTP methods, headers, JSON & status codes",
             "t2": "30-minute visual bridge: click Try it out in Swagger UI (/docs) for GET/POST",
-            "t3": "Phase 1 (Zero AI Codegen): write test('...', ({ request }) => ...) & run via terminal"
+            "t3": "Phase 1 (Write by Hand · No AI-Generated Code): write test('...', ({ request }) => ...) & run via terminal"
           },
           "handsOn": "2 green Playwright API tests running via npx playwright test + 2 filtered GET queries."
         },
@@ -291,9 +291,9 @@
     },
     "prep": {
       "audienceEyebrow": "WHO THIS COHORT IS FOR",
-      "audienceTitle": "Built for zero-coding manual QAs",
+      "audienceTitle": "Built for manual QAs transitioning to automation",
       "audienceItems": {
-        "a1": "Manual QA engineers with zero coding background who want a direct, structured bridge into Playwright API automation.",
+        "a1": "Manual and junior QA engineers ready to start coding and transition cleanly into Playwright API automation.",
         "a2": "Postman users ready to graduate into a single TypeScript + Playwright stack with fixtures, Zod schemas, and HTML reports.",
         "a3": "Learners who want solid fundamentals and code-review judgment first, using AI strictly as a speed-up."
       },
@@ -316,7 +316,7 @@
           "tool": "Ngulik Playwright API",
           "domain": "API Automation · 8 Sessions · 5 Seats",
           "status": "Batch 1 Waitlist Open",
-          "description": "From Swagger UI visual bridge and zero-coding manual QA to Playwright fixtures, Zod schemas, expect.poll() webhooks, GitHub Actions CI, and AI speed-up."
+          "description": "From Swagger UI visual bridge and JS/TS pre-work to Playwright fixtures, Zod schemas, expect.poll() webhooks, GitHub Actions CI, and AI speed-up."
         },
         "playwrightWeb": {
           "number": "02",

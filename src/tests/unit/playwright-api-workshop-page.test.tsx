@@ -50,6 +50,13 @@ describe('Ngulik Playwright API Cohort Page', () => {
       expect(workshopsId.playwrightApi.hero.eyebrow).not.toContain('Lab 001');
       expect(workshopsEn.playwrightApi.seo.title).not.toContain('Lab 001');
       expect(workshopsId.playwrightApi.seo.title).not.toContain('Lab 001');
+
+      const lowerEn = serializedEn.toLowerCase();
+      const lowerId = serializedId.toLowerCase();
+      for (const banned of ['codegen', 'zero-coding', 'zero coding', 'nol coding']) {
+        expect(lowerEn).not.toContain(banned);
+        expect(lowerId).not.toContain(banned);
+      }
     });
   });
 

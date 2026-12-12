@@ -2,12 +2,12 @@
   "playwrightApi": {
     "seo": {
       "title": "Ngulik Playwright API — Kelas Live Gratis 8 Sesi API Automation | TestingWithEkki",
-      "description": "Kelas live online 8 sesi dari QA manual nol coding ke API automation (kuota 5 orang). Jembatan visual Swagger UI + pre-work TestingWithEkki, Playwright TypeScript, AI untuk speed-up, gratis dengan deposit komitmen Rp 500 rb kembali 100%."
+      "description": "Kelas live online 8 sesi dari QA manual ke API automation (kuota 5 orang). Jembatan visual Swagger UI + pre-work JS/TS TestingWithEkki, Playwright TypeScript, AI untuk speed-up, gratis dengan deposit komitmen Rp 500 rb kembali 100%."
     },
     "hero": {
       "eyebrow": "KELAS LIVE GRATIS · 8 SESI · BATCH 1 (5 KURSI)",
-      "title": "Ngulik Playwright API: Dari QA manual nol coding ke API automation",
-      "description": "Kelas live online 8 sesi khusus untuk QA manual yang belum pernah ngoding. Mulai secara visual lewat Swagger UI, bangun fondasi TypeScript & Playwright bersama materi TestingWithEkki—lalu pakai AI untuk mempercepat testing API nyata.",
+      "title": "Ngulik Playwright API: Dari QA manual ke API automation",
+      "description": "Kelas live online 8 sesi untuk QA manual yang siap mulai ngoding dan transisi ke API automation. Mulai secara visual lewat Swagger UI, bangun fondasi TypeScript & Playwright bersama pre-work TestingWithEkki—lalu pakai AI untuk mempercepat testing API nyata.",
       "meta": {
         "free": "Gratis (Deposit Komitmen Rp 500 rb — Kembali 100%)",
         "format": "8 Sesi Live · Kuota 5 Orang",
@@ -75,7 +75,7 @@
         "aiPhased": {
           "number": "02",
           "title": "AI bertahap: Kamus -> Tutor -> Speed-Up",
-          "description": "Sesi 1–3 tanpa AI codegen agar paham APIRequestContext & assertion sendiri. Sesi 4–5 wajib Read-Before-Run. Sesi 6–7 pakai AI untuk speed-up sambil audit Git diff."
+          "description": "Sesi 1–3 tulis kode sendiri tanpa generate kode AI agar paham APIRequestContext & assertion. Sesi 4–5 wajib Read-Before-Run. Sesi 6–7 pakai AI untuk speed-up sambil audit Git diff."
         },
         "realApi": {
           "number": "03",
@@ -86,7 +86,7 @@
     },
     "curriculum": {
       "eyebrow": "KURIKULUM 8 SESI (@90 MENIT)",
-      "title": "Empat minggu dari nol coding sampai CI & Bug Hunt",
+      "title": "Empat minggu dari fondasi sampai CI & Bug Hunt",
       "description": "Ditambah Sesi 0 (install party 30 menit) serta branch Git checkpoint di tiap sesi agar semua 5 peserta selalu kompak.",
       "checkpointLabel": "Checkpoint",
       "handsOnLabel": "Output",
@@ -100,7 +100,7 @@
           "topics": {
             "t1": "Bedanya UI vs API testing dengan bahasa sehari-hari + anatomi HTTP & JSON",
             "t2": "Jembatan visual 30 menit: klik Try it out di Swagger UI (/docs) untuk GET/POST",
-            "t3": "Fase 1 (Tanpa AI Codegen): tulis test('...', ({ request }) => ...) & jalankan di terminal"
+            "t3": "Fase 1 (Tulis Kode Sendiri): buat test('...', ({ request }) => ...) tanpa generate AI & jalankan di terminal"
           },
           "handsOn": "2 test Playwright API hijau via npx playwright test + PR 2 query filter GET."
         },
@@ -291,9 +291,9 @@
     },
     "prep": {
       "audienceEyebrow": "COCOK UNTUK SIAPA",
-      "audienceTitle": "Dirancang untuk QA manual nol coding",
+      "audienceTitle": "Untuk QA manual yang siap transisi ke automation",
       "audienceItems": {
-        "a1": "QA manual yang belum pernah ngoding dan ingin jalur terstruktur langsung masuk ke Playwright API automation.",
+        "a1": "QA manual maupun junior QA yang siap mulai ngoding dan butuh jalur terstruktur masuk ke Playwright API automation.",
         "a2": "Pengguna Postman yang siap naik ke satu stack TypeScript + Playwright dengan fixtures, Zod schema, dan HTML report.",
         "a3": "Peserta yang ingin menguasai fundamental dan code review dulu, menjadikan AI murni sebagai speed-up."
       },
@@ -316,7 +316,7 @@
           "tool": "Ngulik Playwright API",
           "domain": "API Automation · 8 Sesi · 5 Kursi",
           "status": "Waitlist Batch 1 Dibuka",
-          "description": "Dari jembatan visual Swagger UI dan QA manual nol coding ke Playwright fixtures, Zod schema, webhook expect.poll(), GitHub Actions CI, dan AI speed-up."
+          "description": "Dari jembatan visual Swagger UI dan pre-work JS/TS ke Playwright fixtures, Zod schema, webhook expect.poll(), GitHub Actions CI, dan AI speed-up."
         },
         "playwrightWeb": {
           "number": "02",
