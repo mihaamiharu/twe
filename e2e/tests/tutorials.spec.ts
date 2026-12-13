@@ -225,7 +225,11 @@ test.describe('Tutorials', () => {
     await context.addCookies(consentCookies);
     await page.goto('about:blank');
     await page.goto('/en/learn/dom-tree-hierarchy');
-    await page.waitForLoadState('networkidle');
+    await expect(page.locator('body')).toHaveAttribute(
+      'data-app-hydrated',
+      'true',
+      { timeout: 20_000 },
+    );
 
     await expect(page.getByTestId('lesson-status-value')).toHaveText(
       'Not completed',

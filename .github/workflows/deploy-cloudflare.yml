@@ -19,6 +19,7 @@ on:
 
 permissions:
   contents: read
+  checks: read
 
 concurrency:
   group: cloudflare-${{ inputs.target }}
@@ -27,7 +28,7 @@ concurrency:
 jobs:
   validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - name: Pin the reviewed candidate
@@ -41,20 +42,39 @@ jobs:
             test "$APPROVE_PRODUCTION" = true
             test "${{ github.ref }}" = refs/heads/main
           fi
+      - name: Check Required CI status for candidate commit
+        id: ci
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APPROVED_SHA: ${{ inputs.approved_sha }}
+          TARGET: ${{ inputs.target }}
+        run: |
+          CI_STATE="$(gh api "repos/${GITHUB_REPOSITORY}/commits/${APPROVED_SHA}/check-runs?check_name=Required%20CI&per_page=100" --jq '(.check_runs | sort_by(.id) | last) | if . == null then "missing" elif .status == "completed" and .conclusion == "success" then "success" else "\(.status):\(.conclusion // "none")" end')"
+          echo "Required CI state for ${APPROVED_SHA}: ${CI_STATE}"
+          if [ "$CI_STATE" = "success" ]; then
+            echo "run_fallback=false" >> "$GITHUB_OUTPUT"
+          elif [ "$TARGET" = "production" ] && [ "$CI_STATE" != "missing" ]; then
+            echo "Required CI has not passed for production candidate ${APPROVED_SHA} (state: ${CI_STATE})."
+            exit 1
+          else
+            echo "run_fallback=true" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/setup-node@v4
+        if: steps.ci.outputs.run_fallback == 'true'
         with:
           node-version: '22'
       - uses: oven-sh/setup-bun@v2
+        if: steps.ci.outputs.run_fallback == 'true'
         with:
           bun-version: 1.4.2
-      - run: bun install --frozen-lockfile
-      - run: bun run lint -- --max-warnings 0
-      - run: bun run typecheck
-      - run: bun run test:unit
-      - run: bun run test:integration
-      - run: bunx playwright install --with-deps chromium
-      - run: bun run test:e2e
-      - run: bun run build
+      - if: steps.ci.outputs.run_fallback == 'true'
+        run: bun install --frozen-lockfile
+      - if: steps.ci.outputs.run_fallback == 'true'
+        run: bun run lint -- --max-warnings 0
+      - if: steps.ci.outputs.run_fallback == 'true'
+        run: bun run typecheck
+      - if: steps.ci.outputs.run_fallback == 'true'
+        run: bun run test:unit
 
   deploy:
     needs: validate

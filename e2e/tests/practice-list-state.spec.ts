@@ -1,4 +1,13 @@
 import { expect, test } from '@playwright/test';
+import type { Page } from '@playwright/test';
+
+async function waitForPracticeHydration(page: Page) {
+  await expect(page.locator('body')).toHaveAttribute(
+    'data-app-hydrated',
+    'true',
+    { timeout: 20_000 },
+  );
+}
 
 test.describe('Practice list state', () => {
   for (const locale of ['en', 'id'] as const) {
@@ -23,7 +32,7 @@ test.describe('Practice list state', () => {
     }) => {
       await page.setViewportSize({ width: 390, height: 844 });
       await page.goto(`/${locale}/practice?view=grid`);
-      await page.waitForLoadState('networkidle');
+      await waitForPracticeHydration(page);
 
       await expect(page.getByRole('tab')).toHaveCount(5);
       await expect(
@@ -64,7 +73,7 @@ test.describe('Practice list state', () => {
 
   test('supports keyboard navigation across track tabs', async ({ page }) => {
     await page.goto('/en/practice');
-    await page.waitForLoadState('networkidle');
+    await waitForPracticeHydration(page);
     const firstTab = page.getByRole('tab').first();
     await firstTab.focus();
     await firstTab.press('End');
@@ -85,7 +94,7 @@ test.describe('Practice list state', () => {
     await loginViaApi(context, request, page);
 
     await page.goto('/en/practice');
-    await page.waitForLoadState('networkidle');
+    await waitForPracticeHydration(page);
 
     const search = page.getByRole('textbox', {
       name: /Search practice challenges/i,
@@ -142,7 +151,7 @@ test.describe('Practice list state', () => {
     await loginViaApi(context, request, page);
 
     await page.goto('/en/practice?hideCompleted=false');
-    await page.waitForLoadState('networkidle');
+    await waitForPracticeHydration(page);
 
     const completionToggle = page.getByRole('switch', {
       name: /Hide Completed|Show Completed/i,
@@ -164,19 +173,17 @@ test.describe('Practice list state', () => {
       await context.clearCookies();
 
       await page.goto(`/${locale}/practice?hideCompleted=true`);
-      await page.waitForLoadState('networkidle');
+      await waitForPracticeHydration(page);
 
       await expect(page.getByRole('switch')).toHaveCount(0);
       await expect(page.locator('#challenge-results')).toBeVisible();
     });
 
-    test(`${locale} preserves the tier URL parameter`, async ({
-      page,
-    }) => {
+    test(`${locale} preserves the tier URL parameter`, async ({ page }) => {
       await page.goto(
         `/${locale}/practice?track=selectors&tier=intermediate&difficulty=EASY`,
       );
-      await page.waitForLoadState('networkidle');
+      await waitForPracticeHydration(page);
 
       await expect(page.locator('[data-not-found-page]')).toHaveCount(0);
       await expect(
@@ -193,7 +200,7 @@ test.describe('Practice list state', () => {
     page,
   }) => {
     await page.goto('/en/practice');
-    await page.waitForLoadState('networkidle');
+    await waitForPracticeHydration(page);
     const firstChallenge = page.locator('a[href*="/en/practice/"]').first();
     await expect(firstChallenge).toBeVisible();
     await firstChallenge.click();
