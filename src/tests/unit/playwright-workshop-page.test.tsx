@@ -8,8 +8,8 @@ import workshopsId from '@/lib/i18n/resources/id/workshops.json';
 import { BASE_URL, createSeoHead } from '@/lib/seo';
 import {
   isWorkshopLocaleEnabled,
-  PlaywrightApiWorkshopPage,
-} from '@/routes/$locale/workshops/playwright-api';
+  PlaywrightWorkshopPage,
+} from '@/routes/$locale/kelas/playwright';
 
 function collectKeys(obj: Record<string, unknown>, prefix = ''): string[] {
   return Object.entries(obj)
@@ -23,7 +23,7 @@ function collectKeys(obj: Record<string, unknown>, prefix = ''): string[] {
     .sort();
 }
 
-describe('Ngulik Playwright API Cohort Page (Indonesian-only)', () => {
+describe('Ngulik Playwright (API + Web) Cohort Page (Indonesian-only)', () => {
   afterEach(() => {
     cleanup();
   });
@@ -36,6 +36,7 @@ describe('Ngulik Playwright API Cohort Page (Indonesian-only)', () => {
         ),
       ).toBe(false);
       expect(collectKeys(commonEn)).toEqual(collectKeys(commonId));
+      expect(commonId.navigation.workshops).toBe('Kelas');
 
       expect(isWorkshopLocaleEnabled('id')).toBe(true);
       expect(isWorkshopLocaleEnabled('en')).toBe(false);
@@ -43,9 +44,9 @@ describe('Ngulik Playwright API Cohort Page (Indonesian-only)', () => {
 
     it('emits Indonesian-only canonical and alternate SEO links without /en hreflang or og:locale:alternate', () => {
       const head = createSeoHead({
-        title: workshopsId.playwrightApi.seo.title,
-        description: workshopsId.playwrightApi.seo.description,
-        path: '/workshops/playwright-api',
+        title: workshopsId.playwright.seo.title,
+        description: workshopsId.playwright.seo.description,
+        path: '/kelas/playwright',
         locale: 'id',
         supportedLocales: ['id'],
       });
@@ -59,36 +60,42 @@ describe('Ngulik Playwright API Cohort Page (Indonesian-only)', () => {
       ).toBe(false);
       expect(head.links).toContainEqual({
         rel: 'canonical',
-        href: `${BASE_URL}/id/workshops/playwright-api`,
+        href: `${BASE_URL}/id/kelas/playwright`,
       });
       expect(head.links).toContainEqual({
         rel: 'alternate',
         hrefLang: 'id',
-        href: `${BASE_URL}/id/workshops/playwright-api`,
+        href: `${BASE_URL}/id/kelas/playwright`,
       });
-      expect(
-        head.links.some((link) => link['hrefLang'] === 'en'),
-      ).toBe(false);
+      expect(head.links.some((link) => link['hrefLang'] === 'en')).toBe(false);
     });
   });
 
   describe('Indonesian i18n content and wording guards', () => {
-    it('includes Ngulik Playwright API, Swagger, expect.poll, Rp 500k refundable deposit, $20 AI sub, and Webhook without banned wording', () => {
+    it('includes Ngulik Playwright hybrid markers, flexible deposit wording, and AI policy without banned wording', () => {
       const serializedId = JSON.stringify(workshopsId);
 
       for (const marker of [
-        'Ngulik Playwright API',
+        'Ngulik Playwright',
         'Swagger',
-        'expect.poll',
+        'API + Web',
+        'Trace Viewer',
+        'test.fail()',
+        'X-Sandbox-Id',
         '500',
         '$20',
       ]) {
         expect(serializedId).toContain(marker);
       }
 
-      expect(serializedId.toLowerCase()).toContain('webhook');
-      expect(workshopsId.playwrightApi.hero.eyebrow).not.toContain('Lab 001');
-      expect(workshopsId.playwrightApi.seo.title).not.toContain('Lab 001');
+      const commitmentText = JSON.stringify(
+        workshopsId.playwright.commitment,
+      ).toLowerCase();
+      expect(commitmentText).toContain('tidak wajib');
+      expect(commitmentText).toContain('tanpa deposit');
+
+      expect(workshopsId.playwright.hero.eyebrow).not.toContain('Lab 001');
+      expect(workshopsId.playwright.seo.title).not.toContain('Lab 001');
 
       const lowerId = serializedId.toLowerCase();
       for (const banned of [
@@ -96,27 +103,35 @@ describe('Ngulik Playwright API Cohort Page (Indonesian-only)', () => {
         'zero-coding',
         'zero coding',
         'nol coding',
+        'webhook',
+        '/users/me/avatar',
+        'idempotency',
       ]) {
         expect(lowerId).not.toContain(banned);
       }
     });
   });
 
-  describe('PlaywrightApiWorkshopPage rendering', () => {
-    it('renders hero, seat application form, commitment policy, all 8 curriculum sessions, 4 practice API groups, and trilogy roadmap', () => {
-      render(<PlaywrightApiWorkshopPage />);
+  describe('PlaywrightWorkshopPage rendering', () => {
+    it('renders hero CTAs, commitment policy, all 8 curriculum sessions, 4 practice app groups, curation steps, application form, and 2-step series roadmap', () => {
+      render(<PlaywrightWorkshopPage />);
 
       expect(screen.getByRole('heading', { level: 1 }).textContent).toContain(
-        'playwrightApi.hero.title',
+        'playwright.hero.title',
       );
-      expect(screen.getByTestId('playwright-api-workshop-signup')).toBeTruthy();
+      const heroCta = screen.getByRole('link', {
+        name: 'playwright.hero.primaryCta',
+      });
+      expect(heroCta.getAttribute('href')).toBe('#daftar-batch-1');
+
+      expect(screen.getByTestId('playwright-commitment-policy')).toBeTruthy();
       expect(
-        screen.getByTestId('playwright-api-commitment-policy'),
+        screen.getByTestId('playwright-workshop-application-form'),
       ).toBeTruthy();
 
       for (const cardKey of ['deposit', 'aiSub', 'refundRule']) {
         expect(
-          screen.getByText(`playwrightApi.commitment.cards.${cardKey}.title`),
+          screen.getByText(`playwright.commitment.cards.${cardKey}.title`),
         ).toBeTruthy();
       }
 
@@ -131,23 +146,30 @@ describe('Ngulik Playwright API Cohort Page (Indonesian-only)', () => {
         'block8',
       ]) {
         expect(
-          screen.getByText(
-            `playwrightApi.curriculum.blocks.${blockKey}.title`,
-          ),
+          screen.getByText(`playwright.curriculum.blocks.${blockKey}.title`),
         ).toBeTruthy();
       }
 
-      for (const groupKey of ['auth', 'catalog', 'orders', 'advanced']) {
+      for (const groupKey of [
+        'authSandbox',
+        'booking',
+        'approval',
+        'webAndBugs',
+      ]) {
         expect(
-          screen.getByText(
-            `playwrightApi.practiceApi.groups.${groupKey}.title`,
-          ),
+          screen.getByText(`playwright.practiceApp.groups.${groupKey}.title`),
         ).toBeTruthy();
       }
 
-      for (const toolKey of ['playwrightApi', 'playwrightWeb', 'maestro']) {
+      for (const stepKey of ['s1', 's2', 's3']) {
         expect(
-          screen.getByText(`playwrightApi.trilogy.items.${toolKey}.tool`),
+          screen.getByText(`playwright.application.steps.${stepKey}.title`),
+        ).toBeTruthy();
+      }
+
+      for (const toolKey of ['playwright', 'maestro']) {
+        expect(
+          screen.getByText(`playwright.series.items.${toolKey}.tool`),
         ).toBeTruthy();
       }
     });

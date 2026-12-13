@@ -99,7 +99,7 @@ export function Footer() {
               {locale === 'id' && (
                 <li>
                   <Link
-                    to={LocaleRoutes.playwrightApiWorkshop}
+                    to={LocaleRoutes.playwrightWorkshop}
                     params={localizedParams}
                     className={externalLinkClass}
                   >

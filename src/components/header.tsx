@@ -173,7 +173,7 @@ export function HeaderComponent({ session }: { session: AuthSession | null }) {
                 </Link>
                 {locale === 'id' && (
                   <Link
-                    to={LocaleRoutes.playwrightApiWorkshop}
+                    to={LocaleRoutes.playwrightWorkshop}
                     params={localeParams(locale)}
                     className="inline-flex min-h-11 items-center gap-2 text-[0.9rem] font-medium text-[var(--muted-graphite)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-orange)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--paper-surface)]"
                     activeProps={{
@@ -337,7 +337,7 @@ export function HeaderComponent({ session }: { session: AuthSession | null }) {
                 </Link>
                 {locale === 'id' && (
                   <Link
-                    to={LocaleRoutes.playwrightApiWorkshop}
+                    to={LocaleRoutes.playwrightWorkshop}
                     params={localeParams(locale)}
                     onClick={() => setIsMobileMenuOpen(false)}
                     className="flex min-h-12 items-center gap-2 px-1 text-[1rem] font-medium text-[var(--muted-graphite)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-orange)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--paper-surface)]"

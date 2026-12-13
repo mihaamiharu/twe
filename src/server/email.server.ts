@@ -544,3 +544,107 @@ export async function sendContactNotificationEmail(message: {
     // Don't throw - notification failing shouldn't break the user flow if possible
   }
 }
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+/**
+ * Send workshop application notification to admin
+ */
+export async function sendWorkshopApplicationNotificationEmail(application: {
+  id: string;
+  cohortSlug: string;
+  name: string;
+  email: string;
+  contactHandle: string;
+  qaExperience: string;
+  codingExperience: string;
+  motivation: string;
+  depositPreference: string;
+  depositWaiverReason?: string | null;
+  createdAt: Date;
+}): Promise<void> {
+  const adminEmail = getRuntimeEnv().ADMIN_EMAIL;
+
+  if (!adminEmail) {
+    logger.info(
+      '[Email] No ADMIN_EMAIL configured, skipping workshop application notification',
+    );
+    return;
+  }
+
+  const subject = `🎓 [Workshop] New Batch 1 application from ${application.name}`;
+  const baseUrl =
+    getRuntimeEnv().BETTER_AUTH_URL || 'https://testingwithekki.com';
+
+  const waiverBlock = application.depositWaiverReason
+    ? `<p><strong>Deposit Waiver Reason:</strong> ${escapeHtml(application.depositWaiverReason)}</p>`
+    : '';
+
+  const html = `
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; color: #333; }
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+        .header { background: #c2410c; padding: 20px; text-align: center; border-radius: 8px 8px 0 0; }
+        .header h1 { color: white; margin: 0; font-size: 20px; }
+        .content { background: #f9fafb; padding: 30px; border-radius: 0 0 8px 8px; }
+        .section { margin: 20px 0; padding: 15px; background: white; border-radius: 6px; border: 1px solid #e5e7eb; }
+        .footer { text-align: center; color: #6b7280; font-size: 12px; margin-top: 20px; }
+        .button { display: inline-block; background: #c2410c; color: white !important; padding: 10px 20px; text-decoration: none; border-radius: 6px; font-weight: 500; margin-top: 15px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎓 New Workshop Application</h1>
+        </div>
+        <div class="content">
+            <p>Cohort: <strong>${escapeHtml(application.cohortSlug)}</strong></p>
+            <div class="section">
+                <p><strong>Applicant:</strong> ${escapeHtml(application.name)} (${escapeHtml(application.email)})</p>
+                <p><strong>WhatsApp / Telegram:</strong> ${escapeHtml(application.contactHandle)}</p>
+                <p><strong>QA Experience:</strong> ${escapeHtml(application.qaExperience)}</p>
+                <p><strong>Coding Experience:</strong> ${escapeHtml(application.codingExperience)}</p>
+                <p><strong>Deposit Preference:</strong> ${escapeHtml(application.depositPreference)}</p>
+                ${waiverBlock}
+                <p><strong>Submitted:</strong> ${escapeHtml(application.createdAt.toISOString())}</p>
+                <hr style="border: 0; border-top: 1px solid #eee; margin: 15px 0;">
+                <p><strong>Motivation:</strong></p>
+                <p style="white-space: pre-wrap;">${escapeHtml(application.motivation)}</p>
+            </div>
+            <div style="text-align: center;">
+                <a href="${baseUrl}/admin/workshops" class="button">Review in Admin Dashboard</a>
+            </div>
+        </div>
+        <div class="footer">
+            <p>TestingWithEkki Workshop Curation</p>
+        </div>
+    </div>
+</body>
+</html>
+  `;
+
+  try {
+    await sendMail({
+      from: getFromAddress(),
+      to: adminEmail,
+      replyTo: application.email,
+      subject,
+      html,
+    });
+    logger.info(
+      `[Email] Workshop notification sent to admin for application: ${application.id}`,
+    );
+  } catch (error) {
+    logger.error('[Email] Failed to send workshop notification:', error);
+  }
+}

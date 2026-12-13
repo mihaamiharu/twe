@@ -35,6 +35,7 @@ export async function truncateTables() {
     'verification',
     'contact_messages',
     'newsletter_subscribers',
+    'workshop_applications',
     'users',
     'rate_limit_buckets',
   ];

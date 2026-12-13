@@ -53,7 +53,7 @@ export const LocaleRoutes = {
   practice: '/$locale/practice',
   practiceDetail: '/$locale/practice/$slug',
   labs: '/$locale/labs',
-  playwrightApiWorkshop: '/$locale/workshops/playwright-api',
+  playwrightWorkshop: '/$locale/kelas/playwright',
   leaderboard: '/$locale/leaderboard',
   profile: '/$locale/profile',
 

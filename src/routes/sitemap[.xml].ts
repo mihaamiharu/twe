@@ -26,7 +26,7 @@ const STATIC_PAGES = [
 ];
 
 const ID_ONLY_STATIC_PAGES = [
-  { path: '/workshops/playwright-api', changefreq: 'weekly', priority: '0.8' },
+  { path: '/kelas/playwright', changefreq: 'weekly', priority: '0.8' },
 ];
 
 export const Route = createFileRoute('/sitemap.xml')({

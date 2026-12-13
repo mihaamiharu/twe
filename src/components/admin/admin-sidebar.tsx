@@ -12,6 +12,7 @@ import {
     Mail,
     MessageSquare,
     RefreshCw,
+    CalendarDays,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -51,6 +52,7 @@ export function AdminSidebar() {
         {
             label: 'Communication',
             items: [
+                { label: 'Workshops', icon: CalendarDays, href: '/admin/workshops' },
                 { label: 'Newsletter', icon: Mail, href: '/admin/newsletter' },
                 { label: 'Messages', icon: MessageSquare, href: '/admin/messages' },
             ],

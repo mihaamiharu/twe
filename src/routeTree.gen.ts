@@ -21,6 +21,7 @@ import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as LocaleIndexRouteImport } from './routes/$locale/index'
 import { Route as DocsApiRouteImport } from './routes/docs/api'
 import { Route as ApiOgRouteImport } from './routes/api/og'
+import { Route as AdminWorkshopsRouteImport } from './routes/admin/workshops'
 import { Route as AdminTutorialsRouteImport } from './routes/admin/tutorials'
 import { Route as AdminSubmissionsRouteImport } from './routes/admin/submissions'
 import { Route as AdminSettingsRouteImport } from './routes/admin/settings'
@@ -51,9 +52,9 @@ import { Route as ApiTestSeedUserRouteImport } from './routes/api/test/seed-user
 import { Route as ApiTestResetProgressRouteImport } from './routes/api/test/reset-progress'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 import { Route as AdminUsersUserIdRouteImport } from './routes/admin/users.$userId'
-import { Route as LocaleWorkshopsPlaywrightApiRouteImport } from './routes/$locale/workshops/playwright-api'
 import { Route as LocalePracticeSlugRouteImport } from './routes/$locale/practice/$slug'
 import { Route as LocaleLearnSlugRouteImport } from './routes/$locale/learn/$slug'
+import { Route as LocaleKelasPlaywrightRouteImport } from './routes/$locale/kelas/playwright'
 import { Route as LocaleAuthenticatedProfileRouteImport } from './routes/$locale/_authenticated/profile'
 
 const TestSentryRoute = TestSentryRouteImport.update({
@@ -115,6 +116,11 @@ const ApiOgRoute = ApiOgRouteImport.update({
   id: '/api/og',
   path: '/api/og',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AdminWorkshopsRoute = AdminWorkshopsRouteImport.update({
+  id: '/workshops',
+  path: '/workshops',
+  getParentRoute: () => AdminRoute,
 } as any)
 const AdminTutorialsRoute = AdminTutorialsRouteImport.update({
   id: '/tutorials',
@@ -266,12 +272,6 @@ const AdminUsersUserIdRoute = AdminUsersUserIdRouteImport.update({
   path: '/users/$userId',
   getParentRoute: () => AdminRoute,
 } as any)
-const LocaleWorkshopsPlaywrightApiRoute =
-  LocaleWorkshopsPlaywrightApiRouteImport.update({
-    id: '/workshops/playwright-api',
-    path: '/workshops/playwright-api',
-    getParentRoute: () => LocaleRoute,
-  } as any)
 const LocalePracticeSlugRoute = LocalePracticeSlugRouteImport.update({
   id: '/practice/$slug',
   path: '/practice/$slug',
@@ -280,6 +280,11 @@ const LocalePracticeSlugRoute = LocalePracticeSlugRouteImport.update({
 const LocaleLearnSlugRoute = LocaleLearnSlugRouteImport.update({
   id: '/learn/$slug',
   path: '/learn/$slug',
+  getParentRoute: () => LocaleRoute,
+} as any)
+const LocaleKelasPlaywrightRoute = LocaleKelasPlaywrightRouteImport.update({
+  id: '/kelas/playwright',
+  path: '/kelas/playwright',
   getParentRoute: () => LocaleRoute,
 } as any)
 const LocaleAuthenticatedProfileRoute =
@@ -317,15 +322,16 @@ export interface FileRoutesByFullPath {
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/submissions': typeof AdminSubmissionsRoute
   '/admin/tutorials': typeof AdminTutorialsRoute
+  '/admin/workshops': typeof AdminWorkshopsRoute
   '/api/og': typeof ApiOgRoute
   '/docs/api': typeof DocsApiRoute
   '/$locale/': typeof LocaleIndexRoute
   '/admin/': typeof AdminIndexRoute
   '/docs': typeof DocsIndexRoute
   '/$locale/profile': typeof LocaleAuthenticatedProfileRoute
+  '/$locale/kelas/playwright': typeof LocaleKelasPlaywrightRoute
   '/$locale/learn/$slug': typeof LocaleLearnSlugRoute
   '/$locale/practice/$slug': typeof LocalePracticeSlugRoute
-  '/$locale/workshops/playwright-api': typeof LocaleWorkshopsPlaywrightApiRoute
   '/admin/users/$userId': typeof AdminUsersUserIdRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/test/reset-progress': typeof ApiTestResetProgressRoute
@@ -363,14 +369,15 @@ export interface FileRoutesByTo {
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/submissions': typeof AdminSubmissionsRoute
   '/admin/tutorials': typeof AdminTutorialsRoute
+  '/admin/workshops': typeof AdminWorkshopsRoute
   '/api/og': typeof ApiOgRoute
   '/docs/api': typeof DocsApiRoute
   '/admin': typeof AdminIndexRoute
   '/docs': typeof DocsIndexRoute
   '/$locale/profile': typeof LocaleAuthenticatedProfileRoute
+  '/$locale/kelas/playwright': typeof LocaleKelasPlaywrightRoute
   '/$locale/learn/$slug': typeof LocaleLearnSlugRoute
   '/$locale/practice/$slug': typeof LocalePracticeSlugRoute
-  '/$locale/workshops/playwright-api': typeof LocaleWorkshopsPlaywrightApiRoute
   '/admin/users/$userId': typeof AdminUsersUserIdRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/test/reset-progress': typeof ApiTestResetProgressRoute
@@ -411,15 +418,16 @@ export interface FileRoutesById {
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/submissions': typeof AdminSubmissionsRoute
   '/admin/tutorials': typeof AdminTutorialsRoute
+  '/admin/workshops': typeof AdminWorkshopsRoute
   '/api/og': typeof ApiOgRoute
   '/docs/api': typeof DocsApiRoute
   '/$locale/': typeof LocaleIndexRoute
   '/admin/': typeof AdminIndexRoute
   '/docs/': typeof DocsIndexRoute
   '/$locale/_authenticated/profile': typeof LocaleAuthenticatedProfileRoute
+  '/$locale/kelas/playwright': typeof LocaleKelasPlaywrightRoute
   '/$locale/learn/$slug': typeof LocaleLearnSlugRoute
   '/$locale/practice/$slug': typeof LocalePracticeSlugRoute
-  '/$locale/workshops/playwright-api': typeof LocaleWorkshopsPlaywrightApiRoute
   '/admin/users/$userId': typeof AdminUsersUserIdRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/test/reset-progress': typeof ApiTestResetProgressRoute
@@ -460,15 +468,16 @@ export interface FileRouteTypes {
     | '/admin/settings'
     | '/admin/submissions'
     | '/admin/tutorials'
+    | '/admin/workshops'
     | '/api/og'
     | '/docs/api'
     | '/$locale/'
     | '/admin/'
     | '/docs'
     | '/$locale/profile'
+    | '/$locale/kelas/playwright'
     | '/$locale/learn/$slug'
     | '/$locale/practice/$slug'
-    | '/$locale/workshops/playwright-api'
     | '/admin/users/$userId'
     | '/api/auth/$'
     | '/api/test/reset-progress'
@@ -506,14 +515,15 @@ export interface FileRouteTypes {
     | '/admin/settings'
     | '/admin/submissions'
     | '/admin/tutorials'
+    | '/admin/workshops'
     | '/api/og'
     | '/docs/api'
     | '/admin'
     | '/docs'
     | '/$locale/profile'
+    | '/$locale/kelas/playwright'
     | '/$locale/learn/$slug'
     | '/$locale/practice/$slug'
-    | '/$locale/workshops/playwright-api'
     | '/admin/users/$userId'
     | '/api/auth/$'
     | '/api/test/reset-progress'
@@ -553,15 +563,16 @@ export interface FileRouteTypes {
     | '/admin/settings'
     | '/admin/submissions'
     | '/admin/tutorials'
+    | '/admin/workshops'
     | '/api/og'
     | '/docs/api'
     | '/$locale/'
     | '/admin/'
     | '/docs/'
     | '/$locale/_authenticated/profile'
+    | '/$locale/kelas/playwright'
     | '/$locale/learn/$slug'
     | '/$locale/practice/$slug'
-    | '/$locale/workshops/playwright-api'
     | '/admin/users/$userId'
     | '/api/auth/$'
     | '/api/test/reset-progress'
@@ -676,6 +687,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/api/og'
       preLoaderRoute: typeof ApiOgRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/admin/workshops': {
+      id: '/admin/workshops'
+      path: '/workshops'
+      fullPath: '/admin/workshops'
+      preLoaderRoute: typeof AdminWorkshopsRouteImport
+      parentRoute: typeof AdminRoute
     }
     '/admin/tutorials': {
       id: '/admin/tutorials'
@@ -887,13 +905,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminUsersUserIdRouteImport
       parentRoute: typeof AdminRoute
     }
-    '/$locale/workshops/playwright-api': {
-      id: '/$locale/workshops/playwright-api'
-      path: '/workshops/playwright-api'
-      fullPath: '/$locale/workshops/playwright-api'
-      preLoaderRoute: typeof LocaleWorkshopsPlaywrightApiRouteImport
-      parentRoute: typeof LocaleRoute
-    }
     '/$locale/practice/$slug': {
       id: '/$locale/practice/$slug'
       path: '/practice/$slug'
@@ -906,6 +917,13 @@ declare module '@tanstack/react-router' {
       path: '/learn/$slug'
       fullPath: '/$locale/learn/$slug'
       preLoaderRoute: typeof LocaleLearnSlugRouteImport
+      parentRoute: typeof LocaleRoute
+    }
+    '/$locale/kelas/playwright': {
+      id: '/$locale/kelas/playwright'
+      path: '/kelas/playwright'
+      fullPath: '/$locale/kelas/playwright'
+      preLoaderRoute: typeof LocaleKelasPlaywrightRouteImport
       parentRoute: typeof LocaleRoute
     }
     '/$locale/_authenticated/profile': {
@@ -944,9 +962,9 @@ interface LocaleRouteChildren {
   LocaleResetPasswordRoute: typeof LocaleResetPasswordRoute
   LocaleTermsRoute: typeof LocaleTermsRoute
   LocaleIndexRoute: typeof LocaleIndexRoute
+  LocaleKelasPlaywrightRoute: typeof LocaleKelasPlaywrightRoute
   LocaleLearnSlugRoute: typeof LocaleLearnSlugRoute
   LocalePracticeSlugRoute: typeof LocalePracticeSlugRoute
-  LocaleWorkshopsPlaywrightApiRoute: typeof LocaleWorkshopsPlaywrightApiRoute
   LocaleLearnIndexRoute: typeof LocaleLearnIndexRoute
   LocalePracticeIndexRoute: typeof LocalePracticeIndexRoute
 }
@@ -966,9 +984,9 @@ const LocaleRouteChildren: LocaleRouteChildren = {
   LocaleResetPasswordRoute: LocaleResetPasswordRoute,
   LocaleTermsRoute: LocaleTermsRoute,
   LocaleIndexRoute: LocaleIndexRoute,
+  LocaleKelasPlaywrightRoute: LocaleKelasPlaywrightRoute,
   LocaleLearnSlugRoute: LocaleLearnSlugRoute,
   LocalePracticeSlugRoute: LocalePracticeSlugRoute,
-  LocaleWorkshopsPlaywrightApiRoute: LocaleWorkshopsPlaywrightApiRoute,
   LocaleLearnIndexRoute: LocaleLearnIndexRoute,
   LocalePracticeIndexRoute: LocalePracticeIndexRoute,
 }
@@ -985,6 +1003,7 @@ interface AdminRouteChildren {
   AdminSettingsRoute: typeof AdminSettingsRoute
   AdminSubmissionsRoute: typeof AdminSubmissionsRoute
   AdminTutorialsRoute: typeof AdminTutorialsRoute
+  AdminWorkshopsRoute: typeof AdminWorkshopsRoute
   AdminIndexRoute: typeof AdminIndexRoute
   AdminUsersUserIdRoute: typeof AdminUsersUserIdRoute
   AdminUsersIndexRoute: typeof AdminUsersIndexRoute
@@ -999,6 +1018,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminSettingsRoute: AdminSettingsRoute,
   AdminSubmissionsRoute: AdminSubmissionsRoute,
   AdminTutorialsRoute: AdminTutorialsRoute,
+  AdminWorkshopsRoute: AdminWorkshopsRoute,
   AdminIndexRoute: AdminIndexRoute,
   AdminUsersUserIdRoute: AdminUsersUserIdRoute,
   AdminUsersIndexRoute: AdminUsersIndexRoute,
