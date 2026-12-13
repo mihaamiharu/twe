@@ -32,6 +32,12 @@ export function LanguageSwitcher() {
       pathSegments.length > 1 &&
       supportedLngs.includes(pathSegments[1] as Locale)
     ) {
+      // Indonesian-only workshop routes have no English counterpart; fall back to locale home.
+      if (newLocale !== 'id' && pathSegments[2] === 'workshops') {
+        window.location.href = `/${newLocale}`;
+        return;
+      }
+
       pathSegments[1] = newLocale;
       const newPath = pathSegments.join('/');
       // Use window.location for clean navigation with dynamic paths

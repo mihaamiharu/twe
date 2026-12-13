@@ -1,0 +1,397 @@
+{
+  "playwright": {
+    "seo": {
+      "title": "Ngulik Playwright — Kelas Live Gratis 8 Sesi API + Web Automation | TestingWithEkki",
+      "description": "Kelas live cohort 8 sesi (1× seminggu) untuk QA manual yang siap masuk ke API + Web automation pakai Playwright TypeScript (kuota 5 orang). Belajar dasar HTTP & API, browser & Trace Viewer, hybrid seeding, dan AI workflow—gratis dengan deposit komitmen Rp 500.000 yang fleksibel."
+    },
+    "hero": {
+      "eyebrow": "KELAS LIVE COHORT · 8 SESI · BATCH 1 (5 KURSI)",
+      "title": "Ngulik Playwright: Dari QA manual ke API + Web automation",
+      "description": "Kelas live 8 sesi untuk QA manual yang siap mulai ngoding. Kamu belajar API + Web sekaligus pakai satu tool (Playwright TypeScript)—mulai dari dasar HTTP & browser automation, gabungkan keduanya dalam alur hybrid, sampai pakai AI untuk kerja lebih cepat.",
+      "meta": {
+        "free": "Gratis · Deposit Rp 500 rb (Fleksibel)",
+        "format": "8 Sesi · 1×/Minggu · 5 Kursi",
+        "duration": "90 Menit · Mulai Pertengahan Januari",
+        "hybridStack": "API + Web Hybrid",
+        "aiReady": "Subs AI Sendiri ~$20 (1 Bln)"
+      },
+      "primaryCta": "Daftar Batch 1 (5 Kursi)",
+      "secondaryCta": "Lihat syarat & deposit",
+      "ctaNote": "Gratis Rp 0 · 1× seminggu (target mulai pertengahan Januari) · Deposit fleksibel · Kurasi 5 orang"
+    },
+    "application": {
+      "eyebrow": "PENDAFTARAN & KURASI BATCH 1",
+      "title": "Ajukan pendaftaranmu untuk Batch 1 (5 kursi)",
+      "description": "Karena kuotanya cuma 5 orang biar bimbingan maksimal, isi data singkat ini untuk proses kurasi. Pengisian sekitar 2 menit.",
+      "steps": {
+        "s1": {
+          "number": "01",
+          "title": "Isi form aplikasi singkat",
+          "description": "Ceritakan pengalaman QA, kendala belajarmu, dan preferensi deposit (boleh tanpa deposit kalau memang terkendala)."
+        },
+        "s2": {
+          "number": "02",
+          "title": "Shortlist & Pre-Work Gate 48 jam",
+          "description": "Saya shortlist 8–10 kandidat dengan level paling pas lalu kirim 2 latihan ringan gratis di /practice TWE."
+        },
+        "s3": {
+          "number": "03",
+          "title": "Konfirmasi 5 kursi Batch 1",
+          "description": "5 peserta terpilih masuk grup kelas Batch 1; kandidat serius lain otomatis jadi prioritas Batch 2."
+        }
+      },
+      "formTitle": "Form Pendaftaran Batch 1",
+      "formSubtitle": "Semua data cuma dipakai untuk kurasi Batch 1 dan menghubungi kandidat terpilih.",
+      "nameLabel": "Nama lengkap",
+      "namePlaceholder": "Nama panggilan / lengkapmu",
+      "emailLabel": "Alamat email",
+      "emailPlaceholder": "kamu@contoh.com",
+      "contactLabel": "WhatsApp atau username Threads",
+      "contactPlaceholder": "Contoh: @username_threads atau 0812xxxx",
+      "qaExperienceLabel": "Pengalaman QA saat ini",
+      "qaExperiencePlaceholder": "Pilih pengalaman QA kamu",
+      "qaExperienceOptions": {
+        "manual_lt_1y": "QA Manual (< 1 tahun)",
+        "manual_1_3y": "QA Manual (1–3 tahun)",
+        "manual_3y_plus": "QA Manual (3+ tahun)",
+        "junior_automation": "Junior QA / sudah pernah sentuh automation",
+        "other": "Lainnya (baru pindah ke QA / fresh graduate)"
+      },
+      "codingExperienceLabel": "Pengalaman ngoding & API testing",
+      "codingExperiencePlaceholder": "Pilih level saat ini",
+      "codingExperienceOptions": {
+        "none": "Belum pernah ngoding sama sekali",
+        "postman_basic": "Biasa pakai Postman / test API manual",
+        "some_automation": "Pernah coba sedikit script automation"
+      },
+      "motivationLabel": "Kenapa ingin ikut Batch 1 & apa kendala terbesarmu saat ini?",
+      "motivationPlaceholder": "Ceritakan singkat (minimal 20 karakter): target belajarmu dan bagian yang paling sering bikin mentok.",
+      "depositLabel": "Pilihan deposit komitmen Rp 500.000 (kembali 100%)",
+      "willingLabel": "Siap deposit Rp 500.000 (dikembalikan 100% setelah lulus)",
+      "willingNote": "Dibayar hanya jika kamu lolos kurasi & resmi dikonfirmasi masuk 5 kursi.",
+      "waiverLabel": "Belum bisa deposit dulu (feel free, tidak wajib)",
+      "waiverNote": "Tidak mengurangi peluang kurasi—cukup ceritakan singkat alasannya di bawah.",
+      "waiverReasonLabel": "Alasan mengajukan tanpa deposit",
+      "waiverReasonPlaceholder": "Ceritakan sejujurnya kendalamu (minimal 10 karakter), misalnya sedang mencari kerja atau lagi ada prioritas keluarga.",
+      "commitsScheduleLabel": "Saya siap ikut kelas live 8 sesi (1× seminggu, target mulai pertengahan Januari; minimal hadir 6 dari 8 sesi) dan mengerjakan PR checkpoint.",
+      "commitsAiSubLabel": "Saya siap berlangganan AI ~$20 untuk 1 bulan ke akun sendiri sebelum Sesi 4 (provider ditentukan Ekki agar semua peserta pakai tool yang sama).",
+      "submit": "Kirim pendaftaran Batch 1",
+      "submitting": "Mengirim pendaftaran...",
+      "helper": "Data tersimpan aman di TestingWithEkki. Kandidat terpilih akan dihubungi langsung via WhatsApp, Threads, atau email.",
+      "errors": {
+        "name": "Masukkan nama minimal 2 karakter.",
+        "email": "Masukkan alamat email yang valid.",
+        "contactHandle": "Masukkan nomor WhatsApp atau username Threads yang bisa dihubungi.",
+        "qaExperience": "Pilih pengalaman QA kamu saat ini.",
+        "codingExperience": "Pilih pengalaman ngoding / API kamu saat ini.",
+        "motivation": "Ceritakan tujuan & kendalamu minimal 20 karakter.",
+        "depositWaiverReason": "Karena memilih tanpa deposit, ceritakan singkat alasannya minimal 10 karakter.",
+        "commitsSchedule": "Centang kesiapan mengikuti jadwal 8 sesi.",
+        "commitsAiSub": "Centang kesiapan menyiapkan langganan AI sebelum Sesi 4."
+      },
+      "successTitle": "Pendaftaran Batch 1 sudah diterima",
+      "successMessage": "Terima kasih sudah mendaftar! Datamu sudah masuk ke antrean kurasi. Kalau masuk shortlist, saya akan kirim info Pre-Work Gate lewat WhatsApp, Threads, atau email.",
+      "alreadyAppliedTitle": "Kamu sudah pernah mendaftar Batch 1",
+      "alreadyAppliedMessage": "Email ini sudah tercatat di daftar pendaftar Ngulik Playwright Batch 1 (status saat ini: {{status}}). Kalau mau ubah data atau kontak, hubungi saya langsung lewat halaman Contact.",
+      "rateLimitError": "Terlalu banyak percobaan pengiriman. Tunggu beberapa menit dulu, lalu coba lagi.",
+      "errorMessage": "Pendaftaran belum bisa disimpan saat ini. Coba lagi sebentar lagi ya.",
+      "reset": "Kirim pendaftaran lain",
+      "contactFallbackCta": "Ada pertanyaan dulu? Tanya Ekki langsung"
+    },
+    "preview": {
+      "fileLabel": "tests/hybrid-approval.spec.ts",
+      "badge": "PLAYWRIGHT API + WEB",
+      "footerLeft": "TYPESCRIPT · FIXTURES · TRACE VIEWER",
+      "footerRight": "npx playwright test",
+      "caption": "Siapkan data booking sekejap lewat API fixture, uji tombol Approve di browser Chromium, lalu pastikan hasilnya sinkron di API dan Trace Viewer."
+    },
+    "commitment": {
+      "eyebrow": "BIAYA, DEPOSIT & SYARAT",
+      "title": "Gratis Rp 0. Deposit fleksibel, tidak wajib kalau terkendala.",
+      "description": "Kelas ini gratis, saya tidak ambil biaya apa pun. Deposit Rp 500.000 cuma buat menjaga komitmen di kelas kecil 5 orang ini—tapi kalau kamu sedang terkendala, feel free ajukan tanpa deposit dan ceritakan alasannya di form.",
+      "cards": {
+        "deposit": {
+          "badge": "GRATIS · DEPOSIT FLEKSIBEL",
+          "title": "Biaya Rp 0 · Deposit Rp 500.000 (tidak wajib jika terkendala)",
+          "description": "Kalau ikut deposit dan lulus (min. hadir 6/8 sesi + Final Project; ada waktu revisi 72 jam), dana saya transfer balik 100% dalam 3 hari kerja. Jika mundur di tengah jalan atau tidak selesai, deposit dianggap hangus (tidak dikembalikan). Kalau sedang ada kendala finansial, bebas pilih tanpa deposit dan tetap ikut kurasi."
+        },
+        "aiSub": {
+          "badge": "LANGGANAN MANDIRI · TOOL SERAGAM",
+          "title": "Subs AI akun sendiri ~$20 untuk 1 bulan (aktif sebelum Sesi 4)",
+          "description": "Langganan langsung ke akun masing-masing—saya tidak ambil biaya atau komisi apa pun. Jangan beli dulu: 1 provider resminya akan saya tentukan sebelum Sesi 4 supaya semua peserta pakai tool yang sama. Karena kelas 1× seminggu, 1 bulan langganan pas cukup untuk Sesi 4–8."
+        },
+        "refundRule": {
+          "badge": "PENILAIAN FINAL PROJECT",
+          "title": "Demo di Sesi 8 sebagai syarat kelulusan",
+          "description": "Di Sesi 8, cukup demo repo Playwright buatanmu (test API + Web, alur hybrid, dan GitHub Actions CI hijau), lalu jelaskan alur kodenya supaya kelihatan benar-benar paham—bukan asal copy-paste AI."
+        }
+      }
+    },
+    "highlights": {
+      "eyebrow": "CARA BELAJARNYA",
+      "title": "Satu stack Playwright untuk API + Web, biar tidak nanggung",
+      "items": {
+        "hybridFoundation": {
+          "number": "01",
+          "title": "Satu tool untuk API & Web sekaligus",
+          "description": "Mulai dari dasar testing API dan otomatisasi browser dengan Playwright TypeScript, lalu gabungkan keduanya—siapkan data cepat lewat API dan verifikasi hasilnya di Web UI."
+        },
+        "aiPhased": {
+          "number": "02",
+          "title": "Paham fundamental dulu, baru ngebut pakai AI",
+          "description": "Di 3 sesi awal kamu tulis kode sendiri biar paham alur API, locator, dan assertion. Mulai Sesi 4 baru pakai AI dengan 1 tool yang sama sekelas—tetap dibiasakan baca dan cek hasil kodenya."
+        },
+        "realSystem": {
+          "number": "03",
+          "title": "Grup kecil 5 orang, full support & PR review",
+          "description": "Bukan kelas ramai satu arah. Karena cuma 5 orang, kamu dapat review PR kode langsung, dibantu debug kalau mentok di luar sesi, dan praktik di aplikasi booking multi-role beneran—1× seminggu biar tetap santai."
+        }
+      }
+    },
+    "curriculum": {
+      "eyebrow": "KURIKULUM 8 SESI · 1× SEMINGGU (@90 MENIT)",
+      "title": "Delapan minggu santai dari dasar API ke Web UI, Hybrid & CI",
+      "description": "Target mulai pertengahan Januari (1 sesi per minggu) agar ramah jadwal kerja full-time. Ada Sesi 0 (30 menit cek instalasi), pre-work bertahap di TestingWithEkki, dan branch checkpoint tiap sesi.",
+      "checkpointLabel": "Checkpoint",
+      "handsOnLabel": "Output",
+      "blocks": {
+        "block1": {
+          "number": "01",
+          "duration": "90 mnt",
+          "checkpoint": "sesi-1",
+          "title": "Dasar HTTP & Test Playwright API Pertama + .env",
+          "summary": "Pahami bentuk request dan response HTTP, cek endpoint di dokumentasi API, lalu tulis test Playwright API pertamamu.",
+          "topics": {
+            "t1": "Bedanya ngetes Web UI vs API pakai bahasa sehari-hari + anatomi HTTP & JSON",
+            "t2": "Eksplorasi singkat endpoint di dokumentasi Swagger (/docs) untuk daftar ruang & login",
+            "t3": "Fase 1 (Tulis Sendiri): test('...', ({ request }) => ...), baseURL, X-Sandbox-Id & .env"
+          },
+          "handsOn": "2 test Playwright API pertama hijau (--project=api) + simpan akun latihan di .env."
+        },
+        "block2": {
+          "number": "02",
+          "duration": "90 mnt",
+          "checkpoint": "sesi-2",
+          "title": "Auth Chaining, Negative API Cases & Dasar Git",
+          "summary": "Pakai token login untuk request berikutnya, uji skenario gagal yang realistis, dan push kode rapi ke GitHub.",
+          "topics": {
+            "t1": "Auth chaining: ambil JWT dari login lalu kirim lewat header Authorization: Bearer",
+            "t2": "Assertion bermakna, test.step() & negative cases: 401, 403 RBAC/IDOR, 404, 409, 422",
+            "t3": "Dasar Git secukupnya untuk QA: status, add, commit, push, dan cek git diff sebelum push"
+          },
+          "handsOn": "Minimal 5 test API (auth + positive + negative) ter-push rapi ke GitHub tanpa secret bocor."
+        },
+        "block3": {
+          "number": "03",
+          "duration": "90 mnt",
+          "checkpoint": "sesi-3",
+          "title": "Playwright Web Pertama: Semantic Locators & Auto-Waiting",
+          "summary": "Otomatiskan flow login dan pembuatan booking di browser Chromium tanpa selector rapuh atau sleep manual.",
+          "topics": {
+            "t1": "Auto-waiting & semantic locators: getByRole, getByLabel, getByText",
+            "t2": "Web-first assertions (toBeVisible, toHaveText, toHaveURL) tanpa waitForTimeout",
+            "t3": "Fase 1 (Tulis Sendiri): flow login Member sampai buat booking di browser"
+          },
+          "handsOn": "2 test Web UI di Chromium jalan stabil + PR cek pesan error form di UI."
+        },
+        "block4": {
+          "number": "04",
+          "duration": "90 mnt",
+          "checkpoint": "sesi-4",
+          "title": "JS/TS Secukupnya, POM Minimalis & Trace Viewer",
+          "summary": "Rapikan helper dan Page Object seperlunya tanpa ribet, lalu pelajari cara bedah error UI lewat Trace Viewer.",
+          "topics": {
+            "t1": "Dasar JS/TS yang paling kepakai: const/let, interface JSON, .find()/.some() & helper bersih",
+            "t2": "POM minimalis untuk halaman Booking & Approver + debugging pakai Trace Viewer",
+            "t3": "Mulai Fase 2 (AI sebagai tutor): biasakan baca & pahami tiap baris kode sebelum dijalankan"
+          },
+          "handsOn": "Helper auth/payload + 1 Page Object ringan + latihan baca rekaman di Trace Viewer."
+        },
+        "block5": {
+          "number": "05",
+          "duration": "90 mnt",
+          "checkpoint": "sesi-5",
+          "title": "Custom Fixtures & Hybrid E2E (API Seeding + Web UI)",
+          "summary": "Pakai test.extend() untuk menyiapkan data lewat API dalam sekejap, lalu uji aksi Approval & notifikasi di Web UI.",
+          "topics": {
+            "t1": "Custom fixtures memberApi & approverApi + bersihkan context otomatis setelah test selesai",
+            "t2": "Isolasi anti-flaky: workers: 1 vs X-Sandbox-Id per worker + POST /testing/reset",
+            "t3": "Hybrid E2E: seed booking lewat API → Approver klik Approve di UI → cek status & notifikasi"
+          },
+          "handsOn": "1 alur Hybrid E2E approval jalan paralel hijau + PR alur Reject & rollback kuota."
+        },
+        "block6": {
+          "number": "06",
+          "duration": "90 mnt",
+          "checkpoint": "sesi-6",
+          "title": "Network Interception, Data-Driven (JSON) & Audit AI",
+          "summary": "Pantau atau simulasikan respon API di browser, jalankan data-driven test pakai JSON, lalu percepat kerja pakai AI sambil audit diff.",
+          "topics": {
+            "t1": "page.waitForResponse() & page.route() untuk simulasi error 500 atau halaman kosong di UI",
+            "t2": "Data-driven test (JSON): jalankan minimal 5 kombinasi voucher & boundary sekaligus",
+            "t3": "Fase 3 (AI Speed-Up): tambah negative/IDOR cases cepat lalu audit Git diff dari locator rapuh"
+          },
+          "handsOn": "Test network interception + suite data-driven JSON + catatan hasil audit kode AI."
+        },
+        "block7": {
+          "number": "07",
+          "duration": "90 mnt",
+          "checkpoint": "sesi-7",
+          "title": "GitHub Actions CI, Report/Trace & Bedah Error",
+          "summary": "Jalankan seluruh test API + Chromium otomatis di GitHub Actions, baca laporan Trace, dan rapikan suite untuk Final Project.",
+          "topics": {
+            "t1": "Pasang workflow CI dari template starter repo: API + Chromium, Secrets, HTML Report & Trace",
+            "t2": "Bedah error CI pakai AI: membedakan bug aplikasi vs bug script test dari Trace artifact",
+            "t3": "Cek stabilitas suite di CI & review checklist Final Project supaya siap demo di Sesi 8"
+          },
+          "handsOn": "GitHub Actions CI hijau dengan HTML Report & Trace artifact + struktur repo siap Demo Day."
+        },
+        "block8": {
+          "number": "08",
+          "duration": "90 mnt",
+          "checkpoint": "sesi-8",
+          "title": "Final Project Demo Day & Kelulusan",
+          "summary": "Tiap peserta punya slot 15 menit untuk demo hasil project, menjelaskan alur kodenya, dan konfirmasi kelulusan (plus refund deposit jika menyetor).",
+          "topics": {
+            "t1": "7 menit: Demo repo GitHub, alur test API + Web + Hybrid, dan GitHub Actions CI + HTML Report hijau",
+            "t2": "5 menit: Cek pemahaman—jelaskan fixture, POM, assertion & 2–3 perbaikan atas draft AI",
+            "t3": "3 menit: Feedback langsung dari Ekki & konfirmasi kelulusan + refund 100% Rp 500.000 (maks. 3 hari kerja)"
+          },
+          "handsOn": "Portofolio repo Playwright API + Web + kelulusan cohort (dan deposit kembali 100% jika menyetor)."
+        }
+      }
+    },
+    "practiceApp": {
+      "eyebrow": "APLIKASI LATIHAN API + WEB",
+      "title": "Satu aplikasi latihan full-stack dengan aturan bisnis nyata",
+      "description": "Kamu menguji alur booking multi-role yang utuh—bukan demo statis—lengkap dengan dokumentasi API, 4 halaman web bersih, dan data terpisah per peserta.",
+      "isolationNote": "Tiap peserta punya ruang data sendiri lewat header X-Sandbox-Id dan bisa reset instan via POST /testing/reset biar latihan paralel tidak pernah tabrakan.",
+      "groups": {
+        "authSandbox": {
+          "title": "Auth, Hak Akses & Ruang Data Terpisah",
+          "description": "Cek endpoint lewat dokumentasi API, uji hak akses dua role, dan jaga test paralel tetap bersih.",
+          "items": {
+            "i1": {
+              "badge": "API",
+              "name": "Dokumentasi API (/docs) & Health Check",
+              "note": "Referensi endpoint Swagger (/docs) dan cek kesiapan server latihan"
+            },
+            "i2": {
+              "badge": "API",
+              "name": "Auth & RBAC (Member & Approver)",
+              "note": "Register, login JWT, dan pembatasan akses 401 & 403 antar role"
+            },
+            "i3": {
+              "badge": "SANDBOX",
+              "name": "X-Sandbox-Id & POST /testing/reset",
+              "note": "Data terpisah per peserta/worker & reset bersih kapan saja"
+            }
+          }
+        },
+        "booking": {
+          "title": "Katalog Ruang, Booking & Voucher",
+          "description": "Uji filter pencarian, aturan bentrok jadwal, serta diskon voucher dan saldo.",
+          "items": {
+            "i1": {
+              "badge": "API",
+              "name": "Filter Katalog & Kapasitas Ruang",
+              "note": "Filter kota, tanggal, kapasitas, plus validasi input 422"
+            },
+            "i2": {
+              "badge": "API",
+              "name": "Anti Double-Booking & Proteksi IDOR",
+              "note": "Tolak jam bentrok (409) dan akses/pembatalan booking orang lain (403)"
+            },
+            "i3": {
+              "badge": "API",
+              "name": "Voucher & Wallet",
+              "note": "Cek masa berlaku, minimal belanja, kuota promo & kecukupan saldo"
+            }
+          }
+        },
+        "approval": {
+          "title": "Alur Approval & Notifikasi Antar Role",
+          "description": "Gabungkan setup data via API dengan aksi Approver di browser, lalu cek efek sampingnya.",
+          "items": {
+            "i1": {
+              "badge": "HYBRID",
+              "name": "Booking Bernilai Tinggi (PENDING_APPROVAL)",
+              "note": "Seed booking via memberApi dalam <100ms supaya langsung siap diuji di UI"
+            },
+            "i2": {
+              "badge": "HYBRID",
+              "name": "Approve / Reject + Rollback Otomatis",
+              "note": "Wajib alasan saat Reject (422) & pengembalian saldo serta kuota"
+            },
+            "i3": {
+              "badge": "HYBRID",
+              "name": "Notifikasi & Status Terbaca",
+              "note": "Cek notifikasi status booking & tandai terbaca di UI maupun API"
+            }
+          }
+        },
+        "webAndBugs": {
+          "title": "Halaman Web UI untuk Latihan Playwright",
+          "description": "Empat halaman web dengan struktur HTML rapi yang enak dipakai latihan locator, form, dan error state.",
+          "items": {
+            "i1": {
+              "badge": "WEB",
+              "name": "Portal Member (Login, Katalog, Booking Saya)",
+              "note": "Semantic HTML untuk getByRole/getByLabel & simulasi error via page.route()"
+            },
+            "i2": {
+              "badge": "WEB",
+              "name": "Dashboard Approver",
+              "note": "Antrean booking PENDING_APPROVAL dengan tombol Approve/Reject di browser"
+            },
+            "i3": {
+              "badge": "WEB",
+              "name": "Validasi Form & Error State",
+              "note": "Uji pesan error input, status tombol, serta simulasi API error 500 via page.route()"
+            }
+          }
+        }
+      }
+    },
+    "prep": {
+      "audienceEyebrow": "COCOK UNTUK SIAPA",
+      "audienceTitle": "Untuk QA manual yang siap masuk ke API & Web automation",
+      "audienceItems": {
+        "a1": "QA manual atau junior QA yang siap mulai ngoding dan ingin punya portofolio API + Web automation dalam satu stack.",
+        "a2": "Pengguna Postman yang ingin naik kelas ke Playwright TypeScript lengkap dengan custom fixtures, Trace Viewer, dan GitHub Actions CI.",
+        "a3": "Peserta yang ingin paham dulu fundamental HTTP, locator, dan code review sebelum pakai AI sebagai speed-up."
+      },
+      "checklistEyebrow": "CHECKLIST SESI 0",
+      "checklistTitle": "Biar siap sebelum Sesi 1 dimulai",
+      "checklistItems": {
+        "c1": "Ikut Sesi 0 (30 menit cek instalasi bareng)—boleh skip kalau sudah kirim bukti self-check lancar.",
+        "c2": "Install Node.js 22+, VS Code, Git, dan clone starter repo Playwright (API + Chromium) sebelum Sesi 0.",
+        "c3": "Buat akun TestingWithEkki untuk pre-work /learn & /practice; untuk subs AI ~$20 (1 bulan), tunggu pengumuman 1 provider resmi sebelum Sesi 4.",
+        "c4": "Tes akses GET /health, dokumentasi API (/docs), dan halaman web latihan saat Sesi 0."
+      }
+    },
+    "series": {
+      "eyebrow": "SERI KELAS NGULIK",
+      "title": "Dari API & Web sampai Mobile automation",
+      "description": "Karena kamu langsung kuasai API dan Web UI di batch pertama ini, nanti lanjut ke Mobile automation tinggal pakai pola yang sama.",
+      "items": {
+        "playwright": {
+          "number": "01",
+          "tool": "Ngulik Playwright",
+          "domain": "API + Web Hybrid Automation · 8 Sesi · 5 Kursi",
+          "status": "Pendaftaran Batch 1 Dibuka",
+          "description": "Bangun suite Playwright TypeScript dari nol—mulai dari dasar API dan browser Chromium sampai hybrid seeding, CI hijau, dan audit kode AI."
+        },
+        "maestro": {
+          "number": "02",
+          "tool": "Ngulik Maestro",
+          "domain": "Mobile Automation · Aplikasi Latihan Sama",
+          "status": "Coming Soon",
+          "description": "Otomatiskan flow mobile UI berbasis YAML pakai Maestro Studio, reusable subflows, seeding data dari backend yang sama, dan laporan CI mobile. Pendaftarannya akan dibuka terpisah."
+        }
+      },
+      "playwrightLearnCta": "Jelajahi Materi Playwright",
+      "playwrightPracticeCta": "Buka Practice Playground"
+    }
+  }
+}

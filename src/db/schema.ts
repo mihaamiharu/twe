@@ -68,6 +68,24 @@ const contactMessageStatusEnumValues = [
 export const contactMessageStatusEnum = (name: string) =>
   text(name, { enum: contactMessageStatusEnumValues });
 
+const workshopApplicationStatusEnumValues = [
+  'APPLIED',
+  'SHORTLISTED',
+  'INVITED',
+  'CONFIRMED',
+  'WAITLISTED',
+  'DECLINED',
+] as const;
+export const workshopApplicationStatusEnum = (name: string) =>
+  text(name, { enum: workshopApplicationStatusEnumValues });
+
+const workshopDepositPreferenceEnumValues = [
+  'WILLING',
+  'WAIVER_REQUESTED',
+] as const;
+export const workshopDepositPreferenceEnum = (name: string) =>
+  text(name, { enum: workshopDepositPreferenceEnumValues });
+
 // ============================================================================
 // AUTHENTICATION TABLES (BetterAuth Integration)
 // ============================================================================
@@ -746,6 +764,70 @@ export const contactMessages = sqliteTable(
       'contactMessages_status_enum',
       sql`${table.status} IN (${sql.join(
         contactMessageStatusEnumValues.map((value) =>
+          sql.raw("'" + value + "'"),
+        ),
+        sql`, `,
+      )})`,
+    ),
+  }),
+);
+export const workshopApplications = sqliteTable(
+  'workshop_applications',
+  {
+    id: text('id')
+      .$defaultFn(() => crypto.randomUUID())
+      .primaryKey(),
+    cohortSlug: text('cohort_slug')
+      .notNull()
+      .default('ngulik-playwright-batch-1'),
+    name: text('name').notNull(),
+    email: text('email').notNull(),
+    contactHandle: text('contact_handle').notNull(),
+    qaExperience: text('qa_experience').notNull(),
+    codingExperience: text('coding_experience').notNull(),
+    motivation: text('motivation').notNull(),
+    depositPreference:
+      workshopDepositPreferenceEnum('deposit_preference').notNull(),
+    depositWaiverReason: text('deposit_waiver_reason'),
+    commitsSchedule: integer('commits_schedule', { mode: 'boolean' })
+      .notNull()
+      .default(false),
+    commitsAiSub: integer('commits_ai_sub', { mode: 'boolean' })
+      .notNull()
+      .default(false),
+    status: workshopApplicationStatusEnum('status')
+      .notNull()
+      .default('APPLIED'),
+    adminNotes: text('admin_notes'),
+    createdAt: integer('created_at', { mode: 'timestamp_ms' })
+      .notNull()
+      .default(sql`(CAST(unixepoch('subsec') * 1000 AS INTEGER))`),
+    updatedAt: integer('updated_at', { mode: 'timestamp_ms' })
+      .notNull()
+      .default(sql`(CAST(unixepoch('subsec') * 1000 AS INTEGER))`),
+  },
+  (table) => ({
+    cohortEmailUnique: uniqueIndex('uq_workshop_applications_cohort_email').on(
+      table.cohortSlug,
+      table.email,
+    ),
+    cohortStatusIdx: index('idx_workshop_applications_cohort_status').on(
+      table.cohortSlug,
+      table.status,
+    ),
+    statusCheck: check(
+      'workshopApplications_status_enum',
+      sql`${table.status} IN (${sql.join(
+        workshopApplicationStatusEnumValues.map((value) =>
+          sql.raw("'" + value + "'"),
+        ),
+        sql`, `,
+      )})`,
+    ),
+    depositPreferenceCheck: check(
+      'workshopApplications_deposit_preference_enum',
+      sql`${table.depositPreference} IN (${sql.join(
+        workshopDepositPreferenceEnumValues.map((value) =>
           sql.raw("'" + value + "'"),
         ),
         sql`, `,

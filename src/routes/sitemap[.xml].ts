@@ -25,6 +25,10 @@ const STATIC_PAGES = [
   { path: '/privacy', changefreq: 'yearly', priority: '0.3' },
 ];
 
+const ID_ONLY_STATIC_PAGES = [
+  { path: '/kelas/playwright', changefreq: 'weekly', priority: '0.8' },
+];
+
 export const Route = createFileRoute('/sitemap.xml')({
   server: {
     handlers: {
@@ -71,6 +75,16 @@ export const Route = createFileRoute('/sitemap.xml')({
                 ),
               );
             }
+          }
+
+          // Indonesian-only pages (no /en version)
+          for (const page of ID_ONLY_STATIC_PAGES) {
+            const loc = `${BASE_URL}/id${page.path}`;
+            urlEntries.push(
+              buildUrlEntry(loc, page.changefreq, page.priority, undefined, [
+                { locale: 'id', href: loc },
+              ]),
+            );
           }
 
           // Challenge detail pages
