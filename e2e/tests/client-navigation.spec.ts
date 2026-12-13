@@ -77,9 +77,10 @@ test.describe('Consecutive client-side navigations (Issue #263)', () => {
     await expect(page.locator('.workspace-shell')).toBeVisible({
       timeout: 20_000,
     });
-    await expect(
-      page.locator('.workspace-shell .animate-pulse'),
-    ).toHaveCount(0, { timeout: 20_000 });
+    await expect(page.locator('.workspace-shell .animate-pulse')).toHaveCount(
+      0,
+      { timeout: 20_000 },
+    );
 
     expect(serverErrors).toEqual([]);
     expect(pageErrors).toEqual([]);
@@ -94,8 +95,13 @@ test.describe('Consecutive client-side navigations (Issue #263)', () => {
     });
 
     for (const path of ['/id', '/id/learn']) {
-      const response = await page.goto(path, { waitUntil: 'networkidle' });
+      const response = await page.goto(path);
       expect(response?.status()).toBe(200);
+      await expect(page.locator('body')).toHaveAttribute(
+        'data-app-hydrated',
+        'true',
+        { timeout: 20_000 },
+      );
       await expect(
         page.getByRole('navigation', { name: 'Primary' }).getByRole('link', {
           name: 'Belajar',

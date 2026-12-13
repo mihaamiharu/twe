@@ -5,7 +5,11 @@ test.describe('Challenge smoke', () => {
     page,
   }) => {
     await page.goto('/en/practice/css-selector-101-id-class');
-    await page.waitForLoadState('networkidle');
+    await expect(page.locator('body')).toHaveAttribute(
+      'data-app-hydrated',
+      'true',
+      { timeout: 20_000 },
+    );
 
     const xpathButton = page.getByRole('button', {
       name: 'XPath',
@@ -113,9 +117,7 @@ test('customer can open the cart', async ({ page }) => {
       });
     });
 
-    await expect(editor.locator('.view-lines')).toContainText(
-      'RESET_SENTINEL',
-    );
+    await expect(editor.locator('.view-lines')).toContainText('RESET_SENTINEL');
 
     await page.getByRole('button', { name: 'Reset Code' }).click();
     const dialog = page.getByRole('dialog', { name: 'Reset Challenge?' });

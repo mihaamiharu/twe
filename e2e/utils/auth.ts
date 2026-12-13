@@ -68,7 +68,7 @@ export async function loginViaApi(
 
   if (page) {
     await page.goto(`${baseURL}/en/login`);
-    await page.waitForLoadState('networkidle');
+    await page.waitForLoadState('domcontentloaded');
   }
 
   const response = await requester.post(`${baseURL}/api/auth/sign-in/email`, {

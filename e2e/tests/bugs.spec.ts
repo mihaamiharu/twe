@@ -20,7 +20,11 @@ test.describe.skip('Bug Reporting Flow', () => {
 
   test('should submit a bug report successfully', async ({ page }) => {
     await dashboardPage.goto();
-    await page.waitForLoadState('networkidle');
+    await expect(page.locator('body')).toHaveAttribute(
+      'data-app-hydrated',
+      'true',
+      { timeout: 20_000 },
+    );
 
     // Open the bug report dialog
     // Try footer first
@@ -64,7 +68,11 @@ test.describe.skip('Bug Reporting Flow', () => {
     await loginViaApi(context, request, page, email, password);
 
     await dashboardPage.goto();
-    await page.waitForLoadState('networkidle');
+    await expect(page.locator('body')).toHaveAttribute(
+      'data-app-hydrated',
+      'true',
+      { timeout: 20_000 },
+    );
 
     const footerBugButton = page
       .locator('footer')

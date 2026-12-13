@@ -24,21 +24,12 @@ export class LeaderboardPage extends BasePage {
     await this.waitForHydration();
   }
 
-  async waitForHydration() {
-    // Start's globals can exist while the server-rendered tabs are still inert.
-    await expect(this.page.locator('body')).toHaveAttribute(
-      'data-app-hydrated',
-      'true',
-      { timeout: 20_000 },
-    );
-  }
-
   async verifyLeaderboardVisible() {
     await expect(this.leaderboardTable).toBeVisible();
     await expect(this.illustration).toBeVisible();
-    await expect(
-      this.page.getByTestId('leaderboard-podium-item'),
-    ).toHaveCount(0);
+    await expect(this.page.getByTestId('leaderboard-podium-item')).toHaveCount(
+      0,
+    );
 
     const listCount = await this.page.getByTestId('leaderboard-item').count();
     const emptyStateCount = await this.page
@@ -57,8 +48,9 @@ export class LeaderboardPage extends BasePage {
   async verifySignedOutRowsAreReadable() {
     const blurredRows = await this.page
       .getByTestId('leaderboard-item')
-      .evaluateAll((rows: HTMLElement[]) =>
-        rows.filter((row) => row.className.includes('blur')).length,
+      .evaluateAll(
+        (rows: HTMLElement[]) =>
+          rows.filter((row) => row.className.includes('blur')).length,
       );
 
     expect(blurredRows).toBe(0);

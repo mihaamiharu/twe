@@ -57,7 +57,7 @@ export class ChallengesPage extends BasePage {
 
   async gotoList(locale: string = 'en') {
     await this.goto(`/${locale}/practice`);
-    await this.page.waitForLoadState('networkidle');
+    await this.waitForHydration();
   }
 
   async gotoChallenge(slug: string, locale: string = 'en') {
@@ -91,7 +91,7 @@ export class ChallengesPage extends BasePage {
     }
 
     if (isSelectorChallenge) {
-      await this.page.waitForLoadState('networkidle');
+      await this.waitForHydration();
       const isXPath =
         codeOrSelector.startsWith('//') || Boolean(slug?.includes('xpath'));
       const selectorInput = this.page.getByPlaceholder(

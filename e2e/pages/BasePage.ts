@@ -1,3 +1,4 @@
+import { expect } from '@playwright/test';
 import type { Page } from '@playwright/test';
 
 export abstract class BasePage {
@@ -13,5 +14,14 @@ export abstract class BasePage {
 
   async waitForUrl(url: string | RegExp) {
     await this.page.waitForURL(url);
+  }
+
+  async waitForHydration(timeout = 20_000) {
+    await this.page.waitForLoadState('domcontentloaded');
+    await expect(this.page.locator('body')).toHaveAttribute(
+      'data-app-hydrated',
+      'true',
+      { timeout },
+    );
   }
 }
