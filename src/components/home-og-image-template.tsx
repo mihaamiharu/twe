@@ -132,13 +132,32 @@ export function HomeOgImageTemplate({
             fontSize: 13,
           }}
         >
-          <span style={{ color: '#d65a43', fontSize: 19 }}>●</span>
-          <span style={{ marginLeft: 7, color: '#b78327', fontSize: 19 }}>
-            ●
-          </span>
-          <span style={{ marginLeft: 7, color: '#23856d', fontSize: 19 }}>
-            ●
-          </span>
+          <div
+            style={{
+              width: 10,
+              height: 10,
+              borderRadius: 999,
+              backgroundColor: '#d65a43',
+            }}
+          />
+          <div
+            style={{
+              marginLeft: 7,
+              width: 10,
+              height: 10,
+              borderRadius: 999,
+              backgroundColor: '#b78327',
+            }}
+          />
+          <div
+            style={{
+              marginLeft: 7,
+              width: 10,
+              height: 10,
+              borderRadius: 999,
+              backgroundColor: '#23856d',
+            }}
+          />
           <span style={{ marginLeft: 18 }}>example.test / sign-in</span>
         </div>
         <div
@@ -249,7 +268,20 @@ export function HomeOgImageTemplate({
           }}
         >
           <span style={{ color: '#a5a69f' }}>TWE PRACTICE</span>
-          <span style={{ color: '#e65f3a' }}>02 / ▶ RUN</span>
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 5,
+              color: '#e65f3a',
+            }}
+          >
+            <span>02 /</span>
+            <svg width="9" height="10" viewBox="0 0 10 10">
+              <polygon points="1,1 9,5 1,9" fill="#e65f3a" />
+            </svg>
+            <span>RUN</span>
+          </div>
         </div>
         <div
           style={{
@@ -262,9 +294,31 @@ export function HomeOgImageTemplate({
         >
           <span style={{ color: '#a5a69f' }}>tests/login.spec.ts</span>
           <span style={{ marginTop: 13, color: '#e6b35a' }}>
-            await page.getByRole('button').click()
+            await page.getByRole(&apos;button&apos;).click()
           </span>
-          <span style={{ marginTop: 11, color: '#23856d' }}>✓ test passed</span>
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 6,
+              marginTop: 11,
+              color: '#23856d',
+            }}
+          >
+            <svg
+              width="13"
+              height="13"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#23856d"
+              strokeWidth="3"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+            <span>test passed</span>
+          </div>
         </div>
       </div>
 
@@ -306,9 +360,30 @@ export function HomeOgImageTemplate({
         >
           Expected = Actual
         </span>
-        <span style={{ marginTop: 9, color: '#23856d', fontSize: 15 }}>
-          ✓ PASSED
-        </span>
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 6,
+            marginTop: 9,
+            color: '#23856d',
+            fontSize: 15,
+          }}
+        >
+          <svg
+            width="13"
+            height="13"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#23856d"
+            strokeWidth="3"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+          <span>PASSED</span>
+        </div>
       </div>
 
       <img
@@ -339,9 +414,35 @@ export function HomeOgImageTemplate({
         }}
       >
         <span style={{ color: '#e65f3a' }}>01 INSPECT</span>
-        <span style={{ margin: '0 13px', color: '#d9d3c8' }}>→</span>
+        <svg
+          width="14"
+          height="12"
+          viewBox="0 0 14 12"
+          fill="none"
+          stroke="#d9d3c8"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          style={{ margin: '0 13px' }}
+        >
+          <line x1="1" y1="6" x2="12" y2="6" />
+          <polyline points="8 2 12 6 8 10" />
+        </svg>
         <span style={{ color: '#e65f3a' }}>02 RUN</span>
-        <span style={{ margin: '0 13px', color: '#d9d3c8' }}>→</span>
+        <svg
+          width="14"
+          height="12"
+          viewBox="0 0 14 12"
+          fill="none"
+          stroke="#d9d3c8"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          style={{ margin: '0 13px' }}
+        >
+          <line x1="1" y1="6" x2="12" y2="6" />
+          <polyline points="8 2 12 6 8 10" />
+        </svg>
         <span style={{ color: '#e65f3a' }}>03 VERIFY</span>
       </div>
     </div>

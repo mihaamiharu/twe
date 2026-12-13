@@ -9,6 +9,7 @@ import {
   createSeoHead,
   createWebsiteSchema,
 } from '@/lib/seo';
+import { getOgImagePath } from '@/lib/og-image';
 
 describe('SEO head and entity schemas', () => {
   test('localizes social metadata and pairs canonical/hreflang URLs', () => {
@@ -93,5 +94,25 @@ describe('SEO head and entity schemas', () => {
       publisher: { '@id': ORGANIZATION_ID },
     });
     expect('potentialAction' in website).toBe(false);
+  });
+
+  test('defaults social images to the rebrand Home OG card instead of the legacy banner', () => {
+    const head = createSeoHead({
+      title: 'Learn Web Automation — TestingWithEkki',
+      description: 'Structured web automation lessons.',
+      path: '/learn',
+      locale: 'en',
+    });
+    const expectedOgImage = `${BASE_URL}${getOgImagePath({ type: 'Home' })}`;
+
+    expect(expectedOgImage).not.toContain('twe-banner.png');
+    expect(head.meta).toContainEqual({
+      property: 'og:image',
+      content: expectedOgImage,
+    });
+    expect(head.meta).toContainEqual({
+      name: 'twitter:image',
+      content: expectedOgImage,
+    });
   });
 });
