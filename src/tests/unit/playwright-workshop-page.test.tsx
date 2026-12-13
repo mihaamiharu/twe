@@ -80,13 +80,17 @@ describe('Ngulik Playwright (API + Web) Cohort Page (Indonesian-only)', () => {
         'Swagger',
         'API + Web',
         'Trace Viewer',
-        'test.fail()',
         'X-Sandbox-Id',
         '500',
         '$20',
+        'Threads',
+        'Coming Soon',
       ]) {
         expect(serializedId).toContain(marker);
       }
+
+      const swaggerMatches = serializedId.match(/swagger/gi) ?? [];
+      expect(swaggerMatches.length).toBeLessThanOrEqual(3);
 
       const commitmentText = JSON.stringify(
         workshopsId.playwright.commitment,
@@ -106,6 +110,8 @@ describe('Ngulik Playwright (API + Web) Cohort Page (Indonesian-only)', () => {
         'webhook',
         '/users/me/avatar',
         'idempotency',
+        'donasi',
+        'telegram',
       ]) {
         expect(lowerId).not.toContain(banned);
       }

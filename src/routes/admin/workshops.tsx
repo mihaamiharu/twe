@@ -501,7 +501,7 @@ function WorkshopApplicationsManager() {
                   </div>
                   <div className="space-y-1">
                     <Label className="text-xs text-muted-foreground">
-                      WhatsApp / Telegram
+                      WhatsApp / Threads
                     </Label>
                     <div className="flex items-center gap-1.5 text-sm font-medium">
                       <MessageSquare className="h-3.5 w-3.5 text-muted-foreground" />

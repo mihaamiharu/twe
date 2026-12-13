@@ -2,12 +2,10 @@
 
 > **Program:** **Ngulik Playwright** — _Dari QA Manual ke API & Web Automation (Hybrid)_  
 > **Bahasa & URL:** **Khusus Bahasa Indonesia** (`/id/kelas/playwright`; route `/en` dinonaktifkan)  
-> **Series:** `Ngulik Playwright (API + Web)` (8 Sesi) → `Ngulik Maestro (Mobile)` (4–6 Sesi)  
+> **Series:** `Ngulik Playwright (API + Web)` (8 Sesi) → `Ngulik Maestro (Mobile)` _(Coming Soon · Pendaftaran terpisah)_  
 > **Format:** Full Online Live Cohort · **8 Sesi (@90 menit, 1× seminggu / 8 minggu)** + **Sesi 0 (30 menit Pre-Flight Setup)** · **Target Mulai: Pertengahan Januari**  
-> **Batch 1 Capacity:** **5 Peserta** (Small-Group Mentoring)  
+> **Batch 1 Capacity:** **5 Peserta** (Small-Group Mentoring · full support & PR review langsung)  
 > **Tuition:** **Rp 0 (Gratis)** — _Deposit komitmen Rp 500.000 bersifat fleksibel/tidak wajib (kembali 100% setelah lulus Final Project; boleh ajukan tanpa deposit beserta alasannya)_
-
-_(Catatan: Bruno / Postman tetap dapat dihadirkan sebagai video bonus 15 menit untuk exploratory testing harian agar inti 8 sesi fokus penuh pada satu standar framework: **Playwright TypeScript (API + Web)**. Topik API lanjutan seperti Webhook HMAC `X-TWE-Signature`, CSV data-driven testing, dan Zod contract deep-dive dijadikan materi bonus/opsional supaya beban 8 sesi tetap fokus dan tidak overload.)_
 
 ---
 
@@ -19,7 +17,7 @@ _(Catatan: Bruno / Postman tetap dapat dihadirkan sebagai video bonus 15 menit u
    - **Syarat Kehadiran:** Minimal hadir di **6 dari 8 sesi live** (konfirmasi sebelumnya jika berhalangan + tetap mengerjakan PR checkpoint sesi tersebut).
    - **Grace Period Revisi:** Jika pada Demo Day Sesi 8 masih ada 1 kriteria minor yang kurang, tersedia **72 jam (3 hari)** masa revisi untuk melengkapinya.
    - **SLA Pengembalian Dana:** Deposit ditransfer kembali **100% penuh maksimal 3 hari kerja** setelah peserta dinyatakan lulus Final Project.
-   - **Transparansi Dana Hangus:** Apabila peserta yang menyetor deposit mengundurkan diri di tengah jalan atau tidak lulus melewati masa grace period, dana tidak diambil sebagai profit penyelenggara melainkan **didonasikan secara transparan** (bukti transfer dibagikan ke grup batch).
+   - **Aturan Dana Hangus:** Apabila peserta yang menyetor deposit mengundurkan diri di tengah jalan atau tidak lulus melewati masa grace period, deposit dianggap **hangus (tidak dikembalikan)**.
 3. **Mandatory AI Subscription (~$20 · Langganan Mandiri & Tool Seragam):** Peserta berlangganan langsung ke akun masing-masing (penyelenggara tidak mengambil biaya atau komisi apa pun). **Jangan berlangganan sebelum pengumuman resmi**—Ekki akan menentukan **1 provider AI yang sama** sebelum Sesi 4 agar semua 5 peserta memakai workflow & tool seragam di kelas. Karena jadwal **1× seminggu** dan Sesi 1–3 belum menggunakan AI code generation, **cukup 1 bulan langganan aktif (~$20)** menjelang **Minggu 4 / Sesi 4** untuk mencakup Sesi 4 hingga Sesi 8.
 4. **Alur Pendaftaran & Kurasi 5 Kursi (`/admin/workshops`):**
    - Pendaftar mengisi form aplikasi di `/id/kelas/playwright` (tersimpan di tabel `workshop_applications`: kontak, pengalaman QA/coding, motivasi, preferensi deposit + alasan jika mengajukan bebas deposit, dan komitmen jadwal/AI).
@@ -27,9 +25,9 @@ _(Catatan: Bruno / Postman tetap dapat dihadirkan sebagai video bonus 15 menit u
 
 ---
 
-## 2. Pedagogy: Visual Bridge → API & Web Fundamentals → Hybrid Superpower → AI Speed-Up
+## 2. Pedagogy: API & Web Fundamentals → Hybrid Superpower → AI Speed-Up
 
-Tantangan terbesar QA manual yang baru transisi ke coding saat belajar Playwright adalah dua hal sekaligus: belum terbayang bentuk HTTP request/response di balik layar, dan sering mengandalkan `waitForTimeout` atau selector rapuh di UI. Program ini menggabungkan jembatan visual **Swagger UI (`/docs`)** di Sesi 1, penguasaan locator & auto-waiting di Web UI, **Hybrid Superpower (API seeding + Web verification)**, serta kebijakan AI 3 fase bertahap:
+Tantangan terbesar QA manual yang baru transisi ke coding saat belajar Playwright adalah dua hal sekaligus: belum terbayang bentuk HTTP request/response di balik layar, dan sering mengandalkan `waitForTimeout` atau selector rapuh di UI. Program ini membiasakan pemahaman HTTP & REST API (dengan referensi dokumentasi `/docs` di Sesi 1), penguasaan locator & auto-waiting di Web UI, **Hybrid Superpower (API seeding + Web verification)**, serta kebijakan AI 3 fase bertahap:
 
 ### 3-Phase AI Policy
 
@@ -71,20 +69,20 @@ Peserta mengerjakan pelajaran (`/learn`) dan latihan interaktif (`/practice`) ya
 ### Sesi 0 — Pre-Flight Setup _(30 menit Live Install Check — Wajib kecuali lulus self-check mandiri)_
 
 - Install Node.js 22+, VS Code, Git, lalu clone **starter repo Playwright khusus API + Chromium** (bukan `npm init playwright@latest` mentah yang mengunduh 3 browser dan menjalankan setiap API test 3×).
-- Verifikasi akses repo GitHub pribadi, akun TestingWithEkki, dan cek konektivitas ke `GET /health`, **Swagger UI (`/docs`)**, serta **Web UI SUT**.
+- Verifikasi akses repo GitHub pribadi, akun TestingWithEkki, dan cek konektivitas ke `GET /health`, dokumentasi API (`/docs`), serta **Web UI SUT**.
 - Peserta yang sudah lolos checklist self-check mandiri sebelum hari-H cukup kirim screenshot bukti verifikasi; peserta lain wajib hadir di sesi 30 menit ini agar Sesi 1 tidak tersita troubleshooting environment.
 
 ---
 
 ### Minggu 1–2 — Fondasi API, Auth Chaining & Negative Cases _(Fase 1 AI: Tulis Sendiri)_
 
-#### Sesi 1: Visual Bridge Swagger UI (`/docs`) → Test Playwright API Pertama & `.env` Config _(Checkpoint: `sesi-1`)_
+#### Sesi 1: Dasar HTTP & Test Playwright API Pertama + `.env` Config _(Checkpoint: `sesi-1`)_
 
-- **Goal:** QA manual paham bentuk HTTP request/response secara visual terlebih dahulu, lalu menjalankan test Playwright API pertamanya dengan config bersih.
+- **Goal:** QA manual paham bentuk HTTP request/response, mengecek endpoint di dokumentasi API, dan menjalankan test Playwright API pertamanya dengan config bersih.
 - **Topik:**
   1. Bedanya ngetes UI vs langsung di layer API + anatomi HTTP (`GET`, `POST`, `PATCH`, `DELETE`, Path/Query Params, Headers, JSON Body, Status Code).
-  2. **Visual Bridge (30 mnt pertama):** Klik _Try it out_ di **Swagger UI (`/docs`)** untuk hit `GET /spaces` dan `POST /auth/login`.
-  3. **Playwright API Pertama & Starter Config:** Ubah request Swagger menjadi `test('...', async ({ request }) => { ... })`, pakai `baseURL`, `extraHTTPHeaders` (`X-Sandbox-Id`), dan amankan URL/credential di `.env` + `.gitignore` lewat starter repo.
+  2. **Eksplorasi Dokumentasi API:** Cek singkat endpoint di `/docs` (Swagger) untuk daftar ruang (`GET /spaces`) dan login (`POST /auth/login`).
+  3. **Playwright API Pertama & Starter Config:** Ubah request tersebut menjadi `test('...', async ({ request }) => { ... })`, pakai `baseURL`, `extraHTTPHeaders` (`X-Sandbox-Id`), dan amankan URL/credential di `.env` + `.gitignore` lewat starter repo.
 - **Output Live:** 2 test Playwright API pertama hijau lewat terminal (`npx playwright test --project=api`).
 - **PR (15–20 mnt):** Simpan akun `MEMBER` & `APPROVER` di `.env` dan tambah 2 test filter `GET /spaces` + login check.
 
@@ -119,7 +117,7 @@ Peserta mengerjakan pelajaran (`/learn`) dan latihan interaktif (`/practice`) ya
   1. **JS/TS Secukupnya:** `const/let`, interface JSON, array methods (`.find()`, `.some()`), dan `async/await` untuk membuat helper bersih (`loginAs()`, `createBookingPayload()`).
   2. **POM Minimalis:** Membungkus locator & aksi berulang (halaman Booking & Dashboard Approver) tanpa menyembunyikan assertion bisnis di dalam Page Object.
   3. **Debugging dengan Trace Viewer & UI Mode:** Menganalisis DOM snapshot, network tab, dan action log saat test UI gagal.
-  4. **Mulai Fase 2 (AI Tutor · Read-Before-Run):** Gunakan AI untuk menjelaskan error TypeScript atau men-draft helper/POM kecil, lalu wajib bedah baris demi baris sebelum di-run.
+  4. **Mulai Fase 2 (AI sebagai Tutor):** Gunakan AI untuk menjelaskan error TypeScript atau men-draft helper/POM kecil, sambil dibiasakan membaca dan memahami tiap baris sebelum menjalankan test.
 - **Output Live:** Helper auth/payload + 1 Page Object minimalis + bukti inspeksi gagal/lulus di Trace Viewer.
 - **PR (25 mnt):** Refactor flow login & booking Sesi 3 memakai POM minimalis dengan assertion tetap eksplisit di file `.spec.ts`.
 
@@ -149,31 +147,30 @@ Peserta mengerjakan pelajaran (`/learn`) dan latihan interaktif (`/practice`) ya
 
 ---
 
-### Minggu 7–8 — CI/CD, Bug Hunt & Final Project Demo Day
+### Minggu 7–8 — CI/CD, Review Proyek & Final Project Demo Day
 
-#### Sesi 7: GitHub Actions CI, Report/Trace, AI Triage & Live Bug Hunt _(Checkpoint: `sesi-7`)_
+#### Sesi 7: GitHub Actions CI, Report/Trace & Bedah Error _(Checkpoint: `sesi-7`)_
 
-- **Goal:** Menjalankan seluruh Playwright suite (API + Chromium) otomatis di GitHub Actions dan berburu bug realistis dengan insting QA + AI.
+- **Goal:** Menjalankan seluruh Playwright suite (API + Chromium) otomatis di GitHub Actions, membaca Trace artifact saat error, dan merapikan proyek untuk Demo Day.
 - **Topik:**
   1. **GitHub Actions CI (berbasis template starter repo):** Setup workflow `api` + `chromium` (tanpa install Firefox/WebKit agar cepat), inject `.env` lewat GitHub Secrets, serta upload **Playwright HTML Report** & **Trace on failure** artifact.
   2. **AI Triage Failure Logs:** Memakai AI untuk membaca trace & error diff CI guna membedakan bug aplikasi vs bug script test.
-  3. **Live Mini Bug Hunt (25 mnt):** Aktifkan mode seeded bugs di sandbox peserta; buktikan bug API/UI dengan test Playwright menggunakan pola **`test.fail()`** untuk _known-bug tracking_ (agar CI tetap hijau selama bug tercatat, dan langsung memberi sinyal jika bug berubah/diperbaiki).
-  4. **Briefing Final Project:** Review 5 kriteria rubrik penilaian & aturan refund 100% deposit Rp 500.000.
-- **Output Live:** GitHub Actions hijau dengan HTML Report & Trace artifact + minimal 1 bukti bug report dengan reproduksi Playwright.
+  3. **Stabilitas Suite & Briefing Final Project:** Cek flakiness di CI serta review 4 kriteria rubrik penilaian & aturan refund 100% deposit Rp 500.000.
+- **Output Live:** GitHub Actions hijau dengan HTML Report & Trace artifact + struktur repo siap Demo Day Sesi 8.
 
 #### Sesi 8: Final Project Demo Day & Penilaian Refund Deposit _(5 Peserta × 15 Menit · Checkpoint: `sesi-8`)_
 
 - **Format Slot per Peserta (15 Menit):**
-  1. **7 menit:** Demo repo GitHub, tunjukkan GitHub Actions + HTML Report hijau (API + Web + Hybrid), dan paparkan temuan bug dari Bug Hunt.
-  2. **5 menit:** Cek pemahaman (_comprehension check_ — peserta menjelaskan alur fixture `ctx.dispose()`, POM, assertion API/UI, serta 2–3 perbaikan nyata atas draft buatan AI).
+  1. **7 menit:** Demo repo GitHub, alur test API + Web + Hybrid, serta GitHub Actions + HTML Report hijau.
+  2. **5 menit:** Cek pemahaman (_comprehension check_ — peserta menjelaskan fixture `ctx.dispose()`, POM, assertion API/UI, serta 2–3 perbaikan nyata atas draft buatan AI).
   3. **3 menit:** Feedback langsung dari Ekki & konfirmasi kelulusan + **refund 100% deposit komitmen Rp 500.000** (maks. 3 hari kerja).
-- **Bridge ke Batch Berikutnya:** Preview singkat cara melanjutkan pola automation ke **Ngulik Maestro** (Mobile UI YAML + API seeding di backend SUT yang sama).
+- **Bridge ke Batch Berikutnya:** Preview singkat seri berikutnya **Ngulik Maestro (Mobile Automation)** _(Coming Soon — pendaftaran dibuka terpisah)_ menggunakan backend SUT yang sama.
 
 ---
 
 ## 5. Final Project Evaluation Rubric (Syarat Refund 100% Rp 500.000)
 
-Deposit komitmen Rp 500.000 dikembalikan 100% apabila peserta memenuhi 5 kriteria objektif berikut (dengan syarat kehadiran min. 6/8 sesi dan grace period revisi 72 jam jika ada 1 kekurangan minor saat Demo Day):
+Deposit komitmen Rp 500.000 dikembalikan 100% apabila peserta memenuhi 4 kriteria objektif berikut (dengan syarat kehadiran min. 6/8 sesi dan grace period revisi 72 jam jika ada 1 kekurangan minor saat Demo Day):
 
 1. **Kebersihan & Struktur Repo:** Project Playwright TypeScript rapi (`tests/api/`, `tests/web/`, `fixtures/`, `pages/`, `data/`, `playwright.config.ts`), memakai `.env`, dan **nol secret/token bocor ke Git**.
 2. **Cakupan Test Suite Hybrid Minimal:**
@@ -181,9 +178,8 @@ Deposit komitmen Rp 500.000 dikembalikan 100% apabila peserta memenuhi 5 kriteri
    - Minimal **1 Network Interception Test** memakai `page.route()` atau `page.waitForResponse()`.
    - Minimal **1 Data-Driven Suite (JSON)** dengan minimal 5 kombinasi skenario.
    - Minimal **5 Negative / Security Cases (API & UI)** mencakup `401`, RBAC `403`, double-booking `409`, validasi `422`, dan IDOR `403`.
-3. **Bug Hunt Evidence (Tanpa Memecah CI):** Menemukan dan mendokumentasikan minimal **3 dari 5 seeded bugs** lengkap dengan test reproduksi Playwright memakai `test.fail()` (atau tag `@known-bug` terpisah) + catatan expected vs actual.
-4. **CI, HTML Report & Trace Hijau:** Workflow GitHub Actions aktif menjalankan project `api` dan `chromium`, berstatus **hijau**, serta mengunggah artifact Playwright HTML Report (dan Trace saat gagal).
-5. **Pemahaman Nyata (Anti Blind Copy-Paste AI):** Saat Demo Day Sesi 8, peserta mampu menjelaskan fixture, POM, dan assertion miliknya sendiri serta menunjukkan minimal **2–3 perbaikan nyata** terhadap kode draft buatan AI.
+3. **CI, HTML Report & Trace Hijau:** Workflow GitHub Actions aktif menjalankan project `api` dan `chromium`, berstatus **hijau**, serta mengunggah artifact Playwright HTML Report (dan Trace saat gagal).
+4. **Pemahaman Nyata (Anti Blind Copy-Paste AI):** Saat Demo Day Sesi 8, peserta mampu menjelaskan fixture, POM, dan assertion miliknya sendiri serta menunjukkan minimal **2–3 perbaikan nyata** terhadap kode draft buatan AI.
 
 ---
 
@@ -199,9 +195,8 @@ _Catatan internal: Lean SUT ini sengaja dirampingkan agar API + Web UI stabil 10
 
 ### Testing Hooks & Isolasi Sandbox
 
-- **Swagger UI (`/docs`) + OpenAPI (`/openapi.json`) + `GET /health`:** Jembatan visual di Sesi 1 dan health check di Sesi 0/CI.
+- **Dokumentasi API (`/docs`), OpenAPI (`/openapi.json`) & `GET /health`:** Referensi endpoint di Sesi 1 dan health check di Sesi 0/CI.
 - **Isolasi Per Worker/Peserta:** Header `X-Sandbox-Id: <sandbox-id>` + `POST /testing/reset` agar setiap peserta dan worker paralel tidak pernah saling menimpa data.
-- **Per-Sandbox Bug Toggle:** Flag/header per sandbox (misal `X-Bug-Mode: on` atau endpoint toggle bug per sandbox) agar peserta bisa melakukan Bug Hunt tanpa mengganggu sandbox peserta lain.
 
 ### 4 Modul Inti (API + Web)
 
@@ -217,16 +212,9 @@ _Catatan internal: Lean SUT ini sengaja dirampingkan agar API + Web UI stabil 10
 3. **Daftar Booking Saya & Panel Notifikasi:** Lihat riwayat & status booking (`PENDING_APPROVAL`, `CONFIRMED`, `REJECTED`), batalkan booking, serta baca/tandai notifikasi.
 4. **Dashboard Approver:** Daftar antrean `PENDING_APPROVAL` dengan tombol aksi `Approve` dan `Reject` (beserta input alasan).
 
-### 5 Seeded Realistic Bugs (API + UI, Aktif saat Bug Mode)
-
-1. **Voucher Kedaluwarsa Lolos:** Kode voucher tetap memotong harga meski sudah melewati `expiresAt`.
-2. **Bocor IDOR (`403`):** `MEMBER` A dapat melihat atau membatalkan booking milik `MEMBER` B.
-3. **Rollback Tidak Lengkap saat Reject:** Saat `APPROVER` me-`REJECT` booking, saldo member kembali tetapi kuota voucher / slot tidak ikut dikembalikan.
-4. **Boundary Overlap 1 Menit:** Jadwal booking yang bersinggungan tepat 1 menit di batas `endTime` masih lolos sebagai booking valid (`409` bocor).
-5. **UI State / Kalkulasi Diskon Tidak Sinkron:** Status booking di halaman "Booking Saya" atau badge notifikasi / ringkasan harga setelah approval tidak ter-update atau salah menampilkan total diskon di UI tanpa reload penuh.
-
 ### Explicitly Deferred (Bukan Scope Batch 1)
 
+- Mode Bug Hunt / Per-Sandbox Bug Toggle (`X-Bug-Mode`) & 5 seeded bugs opsional
 - Webhook delivery sink + verifikasi HMAC `X-TWE-Signature`
 - Upload avatar multipart (`413`/`415`)
 - Refresh token rotation & `Idempotency-Key`

@@ -611,7 +611,7 @@ export async function sendWorkshopApplicationNotificationEmail(application: {
             <p>Cohort: <strong>${escapeHtml(application.cohortSlug)}</strong></p>
             <div class="section">
                 <p><strong>Applicant:</strong> ${escapeHtml(application.name)} (${escapeHtml(application.email)})</p>
-                <p><strong>WhatsApp / Telegram:</strong> ${escapeHtml(application.contactHandle)}</p>
+                <p><strong>WhatsApp / Threads:</strong> ${escapeHtml(application.contactHandle)}</p>
                 <p><strong>QA Experience:</strong> ${escapeHtml(application.qaExperience)}</p>
                 <p><strong>Coding Experience:</strong> ${escapeHtml(application.codingExperience)}</p>
                 <p><strong>Deposit Preference:</strong> ${escapeHtml(application.depositPreference)}</p>
