@@ -41,6 +41,7 @@ import {
 } from '@/lib/completion-card';
 import type { TutorialListCatalogResponse } from '@/lib/catalog.types';
 import { localeParams, LocaleRoutes } from '@/lib/navigation';
+import { BASE_URL } from '@/lib/seo';
 import {
   createCompletionCardShare,
   type CompletionCardShareData,
@@ -167,7 +168,7 @@ export function CompletionCardsSection({
 
   const handleCopyLink = async () => {
     if (!activeShare || typeof window === 'undefined') return;
-    const absoluteUrl = `${window.location.origin}${activeShare.imagePath}`;
+    const absoluteUrl = `${window.location.origin}${activeShare.sharePath}`;
     try {
       await navigator.clipboard.writeText(absoluteUrl);
       setCopied(true);
@@ -177,13 +178,16 @@ export function CompletionCardsSection({
     }
   };
 
-  const learnPageUrl = `https://testingwithekki.com/${normalizedLocale}/learn`;
-  const linkedInShareUrl = activeShare
-    ? `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(learnPageUrl)}`
+  const sharePageUrl = activeShare
+    ? `${BASE_URL}${activeShare.sharePath}`
     : null;
-  const xShareUrl = activeShare
-    ? `https://x.com/intent/tweet?text=${encodeURIComponent(activeShare.shareText)}&url=${encodeURIComponent(learnPageUrl)}`
+  const linkedInShareUrl = sharePageUrl
+    ? `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(sharePageUrl)}`
     : null;
+  const xShareUrl =
+    activeShare && sharePageUrl
+      ? `https://x.com/intent/tweet?text=${encodeURIComponent(activeShare.shareText)}&url=${encodeURIComponent(sharePageUrl)}`
+      : null;
 
   return (
     <Card className="rounded-xl border-[var(--soft-border)] bg-[var(--paper-surface)] shadow-none">

@@ -38,6 +38,12 @@ export function LanguageSwitcher() {
         return;
       }
 
+      // Signed completion share links are bound to their original locale; fall back to Learn catalog.
+      if (pathSegments[2] === 'share') {
+        window.location.href = `/${newLocale}/learn`;
+        return;
+      }
+
       pathSegments[1] = newLocale;
       const newPath = pathSegments.join('/');
       // Use window.location for clean navigation with dynamic paths

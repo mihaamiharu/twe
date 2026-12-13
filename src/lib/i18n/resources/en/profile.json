@@ -61,7 +61,7 @@
     "emptyCta": "Go to Learn",
     "dialog": {
       "title": "Share Completion Card",
-      "description": "Preview your milestone card, download the PNG, or copy a shareable image link.",
+      "description": "Preview your milestone card, download the PNG, or copy a link that shows your card preview when shared.",
       "includeNameLabel": "Show my display name on the card",
       "includeNameDescription": "Opt-in only. Your email address is never shown or included in card links.",
       "includeNameUnavailable": "Set a non-email display name to include your name on shared cards.",
@@ -70,12 +70,26 @@
       "errorPreview": "Could not generate the completion card right now. Please try again.",
       "retry": "Try again",
       "downloadPng": "Download PNG",
-      "copyLink": "Copy image link",
+      "copyLink": "Copy share link",
       "copied": "Link copied",
       "shareLinkedIn": "Share on LinkedIn",
       "shareX": "Share on X",
-      "socialTip": "Tip: Download the PNG and attach it directly to your LinkedIn or X post for the sharpest preview.",
+      "socialTip": "Tip: Sharing on LinkedIn or X automatically previews your completion card, or you can download the PNG to attach directly.",
       "privacyNote": "Sharing is always opt-in. Card URLs never expose your email address or account ID."
+    },
+    "sharePage": {
+      "invalidSeoTitle": "Completion Card Unavailable | TestingWithEkki",
+      "invalidSeoDescription": "This completion card link is invalid or incomplete. Explore practical web automation lessons and challenges on TestingWithEkki.",
+      "invalidEyebrow": "INVALID SHARE LINK",
+      "invalidTitle": "This completion card link isn’t valid",
+      "invalidDescription": "The signature is missing or doesn’t match a verified milestone card. You can still explore the Web Automation curriculum and practice challenges.",
+      "cardAlt": "Verified completion card for {{title}}",
+      "verifiedNote": "Verified completion milestone card from TestingWithEkki. Shared URLs never expose email addresses or account IDs.",
+      "aboutCurriculumEyebrow": "PRACTICAL WEB AUTOMATION",
+      "aboutCurriculumTitle": "Grow beyond test execution",
+      "aboutCurriculumDescription": "Learn how to inspect UI, choose reliable locators, handle synchronization, and prove product behavior with Playwright and hands-on challenges.",
+      "exploreLearnCta": "Explore Web Automation Curriculum",
+      "explorePracticeCta": "Try Hands-on Practice"
     }
   },
   "danger": {

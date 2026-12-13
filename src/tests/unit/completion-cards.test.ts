@@ -4,6 +4,7 @@ import { generateOgFonts } from '../../../scripts/generate-og-fonts';
 import {
   buildCompletionCardFilename,
   buildCompletionCardPath,
+  buildCompletionSharePagePath,
   buildCompletionShareText,
   getEligibleCompletionCards,
   getSafeLearnerDisplayName,
@@ -15,13 +16,21 @@ import {
   WEB_AUTOMATION_TRACK_SLUG,
   type CompletionCardPayload,
 } from '@/lib/completion-card';
+import {
+  createCompletionShareFallbackSeoHead,
+  createCompletionShareSeoHead,
+} from '@/lib/completion-share-seo';
+import { BASE_URL } from '@/lib/seo';
 import type { TutorialListCatalogResponse } from '@/lib/catalog.types';
 import {
   resolveCompletionCardFromCatalog,
   signCompletionCardPayload,
   verifyCompletionCardSignature,
 } from '@/server/completion-card.server';
-import { createCompletionCardShareHandler } from '@/server/completion-card-share.server';
+import {
+  createCompletionCardShareHandler,
+  resolvePublicCompletionShareHandler,
+} from '@/server/completion-card-share.server';
 import { OgRenderError } from '@/server/og-errors.server';
 import { renderCompletionOg } from '@/server/og-renderer.server';
 import {
@@ -29,6 +38,7 @@ import {
   getCompletionOgRenderOptions,
 } from '@/server/og-template.server';
 import resources from '@/server/generated/og-resources.json';
+import registry from '../../../tutorials/registry.json';
 import enProfile from '@/lib/i18n/resources/en/profile.json';
 import idProfile from '@/lib/i18n/resources/id/profile.json';
 
@@ -143,6 +153,33 @@ describe('Completion card validation and privacy guardrails', () => {
     expect(anonPath).toContain('type=completion');
     expect(anonPath).toContain('kind=module');
     expect(anonPath).toContain('slug=read-the-ui');
+
+    const anonSharePath = buildCompletionSharePagePath(
+      {
+        kind: 'module',
+        slug: 'read-the-ui',
+        locale: 'en',
+        learner: null,
+      },
+      'sig_token_123456789012345678901234',
+    );
+    expect(anonSharePath.startsWith('/en/share/completion?')).toBe(true);
+    expect(anonSharePath).not.toContain('learner=');
+    expect(anonSharePath).toContain('kind=module');
+    expect(anonSharePath).toContain('slug=read-the-ui');
+    expect(anonSharePath).toContain('sig=sig_token_123456789012345678901234');
+
+    const namedSharePath = buildCompletionSharePagePath(
+      {
+        kind: 'track',
+        slug: WEB_AUTOMATION_TRACK_SLUG,
+        locale: 'id',
+        learner: 'Siti Rahma',
+      },
+      'sig_token_123456789012345678901234',
+    );
+    expect(namedSharePath.startsWith('/id/share/completion?')).toBe(true);
+    expect(namedSharePath).toContain('learner=Siti+Rahma');
 
     expect(
       buildCompletionShareText({
@@ -498,6 +535,13 @@ describe('Completion card signing, authorization, and catalog resolution', () =>
       expect(anonResult.data.learner).toBeNull();
       expect(anonResult.data.imagePath).not.toContain('learner=');
       expect(anonResult.data.imagePath).not.toContain('user-1');
+      expect(anonResult.data.sharePath.startsWith('/en/share/completion?')).toBe(
+        true,
+      );
+      expect(anonResult.data.sharePath).not.toContain('learner=');
+      expect(anonResult.data.sharePath).toContain('kind=module');
+      expect(anonResult.data.sharePath).toContain('slug=automation-judgment');
+      expect(anonResult.data.sharePath).toContain('sig=');
     }
 
     // Completed module with email-like user.name strips it cleanly even if includeName=true
@@ -556,6 +600,9 @@ describe('Completion card signing, authorization, and catalog resolution', () =>
     expect(namedResult.success).toBe(true);
     if (namedResult.success) {
       expect(namedResult.data.learner).toBe('Budi Santoso');
+      expect(
+        namedResult.data.sharePath.startsWith('/en/share/completion?'),
+      ).toBe(true);
       const parsed = new URL(`https://testingwithekki.com${namedResult.data.imagePath}`);
       const resolved = await resolveCompletionCardFromCatalog(
         {
@@ -569,7 +616,183 @@ describe('Completion card signing, authorization, and catalog resolution', () =>
       );
       expect(resolved.learner).toBe('Budi Santoso');
       expect(resolved.title).toBe('Automation Foundations & Judgment');
+
+      const parsedShare = new URL(
+        `https://testingwithekki.com${namedResult.data.sharePath}`,
+      );
+      const publicResolved = await resolvePublicCompletionShareHandler(
+        {
+          data: {
+            kind: parsedShare.searchParams.get('kind') ?? undefined,
+            slug: parsedShare.searchParams.get('slug') ?? undefined,
+            locale: 'en',
+            learner: parsedShare.searchParams.get('learner') ?? undefined,
+            sig: parsedShare.searchParams.get('sig') ?? undefined,
+          },
+        },
+        {
+          resolveCard: (input) =>
+            resolveCompletionCardFromCatalog(input, TEST_SECRET),
+        },
+      );
+      expect(publicResolved.valid).toBe(true);
+      if (publicResolved.valid) {
+        expect(publicResolved.imagePath).toBe(namedResult.data.imagePath);
+        expect(publicResolved.sharePath).toBe(namedResult.data.sharePath);
+        expect(publicResolved.card.learner).toBe('Budi Santoso');
+      }
     }
+  });
+
+  test('public completion share handler resolves valid cards, rejects invalid queries, and emits full OG metadata', async () => {
+    const modulePayload: CompletionCardPayload = {
+      kind: 'module',
+      slug: 'automation-judgment',
+      locale: 'en',
+      learner: 'Siti Rahma',
+    };
+    const moduleSig = await signCompletionCardPayload(
+      modulePayload,
+      TEST_SECRET,
+    );
+    const moduleQuery = {
+      kind: modulePayload.kind,
+      slug: modulePayload.slug,
+      locale: modulePayload.locale,
+      learner: modulePayload.learner ?? undefined,
+    };
+    const resolveCard = (
+      input: Parameters<typeof resolveCompletionCardFromCatalog>[0],
+    ) => resolveCompletionCardFromCatalog(input, TEST_SECRET);
+
+    const validModule = await resolvePublicCompletionShareHandler(
+      { data: { ...moduleQuery, sig: moduleSig } },
+      { resolveCard },
+    );
+    expect(validModule.valid).toBe(true);
+    if (validModule.valid) {
+      expect(validModule.card.title).toBe('Automation Foundations & Judgment');
+      expect(validModule.sharePath).toContain('/en/share/completion?');
+      expect(validModule.imagePath).toContain('/api/og?type=completion');
+
+      const head = createCompletionShareSeoHead({
+        card: validModule.card,
+        imagePath: validModule.imagePath,
+        sharePath: validModule.sharePath,
+      });
+      const expectedImageUrl = `${BASE_URL}${validModule.imagePath}`;
+      const expectedShareUrl = `${BASE_URL}${validModule.sharePath}`;
+
+      expect(head.meta).toContainEqual({
+        property: 'og:image',
+        content: expectedImageUrl,
+      });
+      expect(head.meta).toContainEqual({
+        name: 'twitter:image',
+        content: expectedImageUrl,
+      });
+      expect(head.meta).toContainEqual({
+        property: 'og:image:width',
+        content: '1200',
+      });
+      expect(head.meta).toContainEqual({
+        property: 'og:image:height',
+        content: '630',
+      });
+      expect(head.meta).toContainEqual({
+        name: 'twitter:card',
+        content: 'summary_large_image',
+      });
+      expect(head.meta).toContainEqual({
+        property: 'og:url',
+        content: expectedShareUrl,
+      });
+      expect(head.meta).toContainEqual({
+        name: 'robots',
+        content: 'noindex, nofollow',
+      });
+      expect(head.links).toContainEqual({
+        rel: 'canonical',
+        href: expectedShareUrl,
+      });
+    }
+
+    const trackPayload: CompletionCardPayload = {
+      kind: 'track',
+      slug: WEB_AUTOMATION_TRACK_SLUG,
+      locale: 'id',
+      learner: null,
+    };
+    const trackSig = await signCompletionCardPayload(trackPayload, TEST_SECRET);
+    const validTrack = await resolvePublicCompletionShareHandler(
+      { data: { ...trackPayload, learner: undefined, sig: trackSig } },
+      { resolveCard },
+    );
+    expect(validTrack.valid).toBe(true);
+
+    // Tampered signature -> 403
+    expect(
+      await resolvePublicCompletionShareHandler(
+        {
+          data: {
+            ...moduleQuery,
+            sig: 'tampered-signature-value-0123456789ab',
+          },
+        },
+        { resolveCard },
+      ),
+    ).toEqual({ valid: false, status: 403 });
+
+    // Locale mismatch -> 403
+    expect(
+      await resolvePublicCompletionShareHandler(
+        { data: { ...moduleQuery, locale: 'id', sig: moduleSig } },
+        { resolveCard },
+      ),
+    ).toEqual({ valid: false, status: 403 });
+
+    // Email in learner -> 422
+    expect(
+      await resolvePublicCompletionShareHandler(
+        {
+          data: {
+            ...modulePayload,
+            learner: 'private@user.com',
+            sig: moduleSig,
+          },
+        },
+        { resolveCard },
+      ),
+    ).toEqual({ valid: false, status: 422 });
+
+    // Unknown slug with valid signature -> 404
+    const fakePayload: CompletionCardPayload = {
+      kind: 'module',
+      slug: 'non-existent-module',
+      locale: 'en',
+      learner: null,
+    };
+    const fakeSig = await signCompletionCardPayload(fakePayload, TEST_SECRET);
+    expect(
+      await resolvePublicCompletionShareHandler(
+        { data: { ...fakePayload, learner: undefined, sig: fakeSig } },
+        { resolveCard },
+      ),
+    ).toEqual({ valid: false, status: 404 });
+
+    // Missing params -> 400
+    expect(
+      await resolvePublicCompletionShareHandler({ data: {} }, { resolveCard }),
+    ).toEqual({ valid: false, status: 400 });
+
+    const fallbackHead = createCompletionShareFallbackSeoHead({ locale: 'id' });
+    expect(fallbackHead.meta).toContainEqual({
+      name: 'robots',
+      content: 'noindex, nofollow',
+    });
+    expect(fallbackHead.meta).toContainEqual({
+      title: idProfile.completionCards.sharePage.invalidSeoTitle,
+    });
   });
 });
 
@@ -665,6 +888,86 @@ describe('Completion card Satori + Resvg rendering and i18n parity', () => {
 
     // Verify OgRenderError status union preserves 400/403/404/422/503
     expect(new OgRenderError(403, 'forbidden').status).toBe(403);
+  });
+
+  test('renders every EN and ID module completion card without clipping multi-line titles or subtitles', async () => {
+    for (const locale of ['en', 'id'] as const) {
+      for (const moduleDefinition of registry.modules) {
+        const titleText = moduleDefinition.title[locale];
+        const subtitleText =
+          moduleDefinition.outcome[locale] ||
+          moduleDefinition.description[locale];
+        const props = {
+          kind: 'module' as const,
+          locale,
+          slug: moduleDefinition.slug,
+          moduleOrder: moduleDefinition.order,
+          title: titleText,
+          subtitle: subtitleText,
+          learner: null,
+          coreLessons: 2,
+          corePractice: 1,
+        };
+
+        const nodes: Array<{
+          text?: string;
+          left: number;
+          width: number;
+          top: number;
+          height: number;
+        }> = [];
+        await satori(getCompletionOgElement(props), {
+          ...(await getCompletionOgRenderOptions(resources, props)),
+          onNodeDetected: (node) => {
+            if (node.textContent) {
+              nodes.push({
+                text: node.textContent,
+                left: node.left,
+                width: node.width,
+                top: node.top,
+                height: node.height,
+              });
+            }
+          },
+        });
+
+        const badgeNode = nodes.find((node) =>
+          node.text?.includes(String(moduleDefinition.order).padStart(2, '0')),
+        );
+        const titleNode = nodes.find((node) => node.text === titleText);
+        const subtitleNode = nodes.find((node) => node.text === subtitleText);
+        const domainNode = nodes.find(
+          (node) => node.text === 'testingwithekki.com',
+        );
+
+        expect(badgeNode).toBeDefined();
+        expect(titleNode).toBeDefined();
+        expect(subtitleNode).toBeDefined();
+        expect(domainNode).toBeDefined();
+
+        expect(titleNode!.top).toBeGreaterThan(
+          badgeNode!.top + badgeNode!.height,
+        );
+        expect(subtitleNode!.top).toBeGreaterThan(
+          titleNode!.top + titleNode!.height,
+        );
+        expect(domainNode!.top).toBeGreaterThan(
+          subtitleNode!.top + subtitleNode!.height,
+        );
+
+        if (locale === 'en' && moduleDefinition.slug === 'automation-judgment') {
+          expect(titleNode!.height).toBeGreaterThanOrEqual(110);
+          expect(subtitleNode!.height).toBeGreaterThanOrEqual(50);
+        }
+
+        for (const node of nodes) {
+          expect(node.left).toBeGreaterThanOrEqual(40);
+          expect(node.left + node.width).toBeLessThanOrEqual(1160);
+          expect(node.top).toBeGreaterThanOrEqual(40);
+          expect(node.top + node.height).toBeLessThanOrEqual(590);
+        }
+      }
+    }
   });
 
   test('en and id profile.json maintain exact key parity', () => {

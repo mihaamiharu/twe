@@ -273,6 +273,21 @@ export function buildCompletionCardPath(
   return `/api/og?${params.toString()}`;
 }
 
+export function buildCompletionSharePagePath(
+  payload: CompletionCardPayload,
+  signature: string,
+): string {
+  const params = new URLSearchParams({
+    kind: payload.kind,
+    slug: payload.slug,
+  });
+  if (payload.learner) {
+    params.set('learner', payload.learner);
+  }
+  params.set('sig', signature);
+  return `/${payload.locale}/share/completion?${params.toString()}`;
+}
+
 export function buildCompletionCardFilename(
   kind: CompletionCardKind,
   slug: string,

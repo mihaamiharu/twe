@@ -61,7 +61,7 @@
     "emptyCta": "Buka Learn",
     "dialog": {
       "title": "Bagikan Kartu Penyelesaian",
-      "description": "Lihat pratinjau kartu pencapaianmu, unduh PNG, atau salin tautan gambar untuk dibagikan.",
+      "description": "Lihat pratinjau kartu pencapaianmu, unduh PNG, atau salin tautan yang menampilkan pratinjau kartu saat dibagikan.",
       "includeNameLabel": "Tampilkan nama tampilan saya di kartu",
       "includeNameDescription": "Hanya jika diaktifkan. Alamat email kamu tidak pernah ditampilkan atau dimasukkan ke tautan kartu.",
       "includeNameUnavailable": "Atur nama tampilan non-email untuk menampilkannya di kartu yang dibagikan.",
@@ -70,12 +70,26 @@
       "errorPreview": "Kartu penyelesaian belum bisa dibuat saat ini. Silakan coba lagi.",
       "retry": "Coba lagi",
       "downloadPng": "Unduh PNG",
-      "copyLink": "Salin tautan gambar",
+      "copyLink": "Salin tautan berbagi",
       "copied": "Tautan disalin",
       "shareLinkedIn": "Bagikan ke LinkedIn",
       "shareX": "Bagikan ke X",
-      "socialTip": "Tips: Unduh file PNG lalu lampirkan langsung ke postingan LinkedIn atau X agar tampil paling tajam.",
+      "socialTip": "Tips: Membagikan ke LinkedIn atau X otomatis menampilkan pratinjau kartu penyelesaianmu, atau unduh PNG untuk dilampirkan langsung.",
       "privacyNote": "Berbagi selalu bersifat opsional (opt-in). URL kartu tidak pernah menampilkan email atau ID akunmu."
+    },
+    "sharePage": {
+      "invalidSeoTitle": "Kartu Penyelesaian Tidak Tersedia | TestingWithEkki",
+      "invalidSeoDescription": "Tautan kartu penyelesaian ini tidak valid atau tidak lengkap. Jelajahi pelajaran dan tantangan otomasi web praktis di TestingWithEkki.",
+      "invalidEyebrow": "TAUTAN BERBAGI TIDAK VALID",
+      "invalidTitle": "Tautan kartu penyelesaian ini tidak valid",
+      "invalidDescription": "Tanda tangan verifikasi tidak ada atau tidak cocok dengan kartu pencapaian yang terverifikasi. Kamu tetap bisa menjelajahi kurikulum dan tantangan latihan.",
+      "cardAlt": "Kartu penyelesaian terverifikasi untuk {{title}}",
+      "verifiedNote": "Kartu pencapaian penyelesaian terverifikasi dari TestingWithEkki. URL berbagi tidak pernah menampilkan alamat email atau ID akun.",
+      "aboutCurriculumEyebrow": "OTOMASI WEB PRAKTIS",
+      "aboutCurriculumTitle": "Berkembang melampaui eksekusi test",
+      "aboutCurriculumDescription": "Pelajari cara menginspeksi UI, memilih locator yang andal, menangani sinkronisasi, dan membuktikan perilaku produk dengan Playwright serta tantangan praktis.",
+      "exploreLearnCta": "Jelajahi Kurikulum Otomasi Web",
+      "explorePracticeCta": "Coba Latihan Praktis"
     }
   },
   "danger": {

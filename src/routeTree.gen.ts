@@ -52,6 +52,7 @@ import { Route as ApiTestSeedUserRouteImport } from './routes/api/test/seed-user
 import { Route as ApiTestResetProgressRouteImport } from './routes/api/test/reset-progress'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 import { Route as AdminUsersUserIdRouteImport } from './routes/admin/users.$userId'
+import { Route as LocaleShareCompletionRouteImport } from './routes/$locale/share/completion'
 import { Route as LocalePracticeSlugRouteImport } from './routes/$locale/practice/$slug'
 import { Route as LocaleLearnSlugRouteImport } from './routes/$locale/learn/$slug'
 import { Route as LocaleKelasPlaywrightRouteImport } from './routes/$locale/kelas/playwright'
@@ -272,6 +273,11 @@ const AdminUsersUserIdRoute = AdminUsersUserIdRouteImport.update({
   path: '/users/$userId',
   getParentRoute: () => AdminRoute,
 } as any)
+const LocaleShareCompletionRoute = LocaleShareCompletionRouteImport.update({
+  id: '/share/completion',
+  path: '/share/completion',
+  getParentRoute: () => LocaleRoute,
+} as any)
 const LocalePracticeSlugRoute = LocalePracticeSlugRouteImport.update({
   id: '/practice/$slug',
   path: '/practice/$slug',
@@ -332,6 +338,7 @@ export interface FileRoutesByFullPath {
   '/$locale/kelas/playwright': typeof LocaleKelasPlaywrightRoute
   '/$locale/learn/$slug': typeof LocaleLearnSlugRoute
   '/$locale/practice/$slug': typeof LocalePracticeSlugRoute
+  '/$locale/share/completion': typeof LocaleShareCompletionRoute
   '/admin/users/$userId': typeof AdminUsersUserIdRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/test/reset-progress': typeof ApiTestResetProgressRoute
@@ -378,6 +385,7 @@ export interface FileRoutesByTo {
   '/$locale/kelas/playwright': typeof LocaleKelasPlaywrightRoute
   '/$locale/learn/$slug': typeof LocaleLearnSlugRoute
   '/$locale/practice/$slug': typeof LocalePracticeSlugRoute
+  '/$locale/share/completion': typeof LocaleShareCompletionRoute
   '/admin/users/$userId': typeof AdminUsersUserIdRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/test/reset-progress': typeof ApiTestResetProgressRoute
@@ -428,6 +436,7 @@ export interface FileRoutesById {
   '/$locale/kelas/playwright': typeof LocaleKelasPlaywrightRoute
   '/$locale/learn/$slug': typeof LocaleLearnSlugRoute
   '/$locale/practice/$slug': typeof LocalePracticeSlugRoute
+  '/$locale/share/completion': typeof LocaleShareCompletionRoute
   '/admin/users/$userId': typeof AdminUsersUserIdRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/test/reset-progress': typeof ApiTestResetProgressRoute
@@ -478,6 +487,7 @@ export interface FileRouteTypes {
     | '/$locale/kelas/playwright'
     | '/$locale/learn/$slug'
     | '/$locale/practice/$slug'
+    | '/$locale/share/completion'
     | '/admin/users/$userId'
     | '/api/auth/$'
     | '/api/test/reset-progress'
@@ -524,6 +534,7 @@ export interface FileRouteTypes {
     | '/$locale/kelas/playwright'
     | '/$locale/learn/$slug'
     | '/$locale/practice/$slug'
+    | '/$locale/share/completion'
     | '/admin/users/$userId'
     | '/api/auth/$'
     | '/api/test/reset-progress'
@@ -573,6 +584,7 @@ export interface FileRouteTypes {
     | '/$locale/kelas/playwright'
     | '/$locale/learn/$slug'
     | '/$locale/practice/$slug'
+    | '/$locale/share/completion'
     | '/admin/users/$userId'
     | '/api/auth/$'
     | '/api/test/reset-progress'
@@ -905,6 +917,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminUsersUserIdRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/$locale/share/completion': {
+      id: '/$locale/share/completion'
+      path: '/share/completion'
+      fullPath: '/$locale/share/completion'
+      preLoaderRoute: typeof LocaleShareCompletionRouteImport
+      parentRoute: typeof LocaleRoute
+    }
     '/$locale/practice/$slug': {
       id: '/$locale/practice/$slug'
       path: '/practice/$slug'
@@ -965,6 +984,7 @@ interface LocaleRouteChildren {
   LocaleKelasPlaywrightRoute: typeof LocaleKelasPlaywrightRoute
   LocaleLearnSlugRoute: typeof LocaleLearnSlugRoute
   LocalePracticeSlugRoute: typeof LocalePracticeSlugRoute
+  LocaleShareCompletionRoute: typeof LocaleShareCompletionRoute
   LocaleLearnIndexRoute: typeof LocaleLearnIndexRoute
   LocalePracticeIndexRoute: typeof LocalePracticeIndexRoute
 }
@@ -987,6 +1007,7 @@ const LocaleRouteChildren: LocaleRouteChildren = {
   LocaleKelasPlaywrightRoute: LocaleKelasPlaywrightRoute,
   LocaleLearnSlugRoute: LocaleLearnSlugRoute,
   LocalePracticeSlugRoute: LocalePracticeSlugRoute,
+  LocaleShareCompletionRoute: LocaleShareCompletionRoute,
   LocaleLearnIndexRoute: LocaleLearnIndexRoute,
   LocalePracticeIndexRoute: LocalePracticeIndexRoute,
 }

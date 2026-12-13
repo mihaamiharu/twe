@@ -215,7 +215,9 @@ export function CompletionOgImageTemplate(props: CompletionCardRenderProps) {
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'center',
+              width: 960,
               maxWidth: 960,
+              flexShrink: 0,
               gap: 18,
             }}
           >
@@ -223,6 +225,7 @@ export function CompletionOgImageTemplate(props: CompletionCardRenderProps) {
               style={{
                 display: 'flex',
                 alignItems: 'center',
+                flexShrink: 0,
                 gap: 14,
                 color: PALETTE.brandOrangeDeep,
                 fontSize: 15,
@@ -236,6 +239,8 @@ export function CompletionOgImageTemplate(props: CompletionCardRenderProps) {
             <div
               style={{
                 display: 'block',
+                width: 960,
+                flexShrink: 0,
                 fontSize: titleSize,
                 fontWeight: 700,
                 letterSpacing: -1.8,
@@ -255,6 +260,8 @@ export function CompletionOgImageTemplate(props: CompletionCardRenderProps) {
                 style={{
                   display: 'flex',
                   alignItems: 'center',
+                  maxWidth: 960,
+                  flexShrink: 0,
                   gap: 12,
                   marginTop: 4,
                   fontSize: 24,
@@ -275,10 +282,12 @@ export function CompletionOgImageTemplate(props: CompletionCardRenderProps) {
               <div
                 style={{
                   display: 'block',
+                  width: 860,
+                  maxWidth: 860,
+                  flexShrink: 0,
                   fontSize: 21,
                   lineHeight: 1.4,
                   color: PALETTE.mutedGraphite,
-                  maxWidth: 860,
                   maxHeight: 62,
                   lineClamp: 2,
                   textOverflow: 'ellipsis',

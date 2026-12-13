@@ -4,13 +4,17 @@ import { isValidCompletionSlugFormat } from '@/lib/completion-card';
 import { authMiddleware } from './auth.mw';
 import {
   createCompletionCardShareHandler,
+  resolvePublicCompletionShareHandler,
   type CreateCompletionCardShareInput,
+  type PublicCompletionCardShareInput,
 } from './completion-card-share.server';
 
 export type {
   CompletionCardShareData,
   CompletionCardShareResponse,
   CreateCompletionCardShareInput,
+  PublicCompletionCardShareInput,
+  PublicCompletionCardShareResult,
 } from './completion-card-share.server';
 
 const CreateCompletionCardShareSchema = z.object({
@@ -24,6 +28,15 @@ const CreateCompletionCardShareSchema = z.object({
   locale: z.enum(['en', 'id']).default('en'),
   includeName: z.boolean().default(false),
 });
+
+const ResolvePublicCompletionShareSchema = z.object({
+  kind: z.string().optional().catch(undefined),
+  slug: z.string().optional().catch(undefined),
+  locale: z.string().optional().catch(undefined),
+  learner: z.string().optional().catch(undefined),
+  sig: z.string().optional().catch(undefined),
+});
+
 export const createCompletionCardShare = createServerFn({ method: 'POST' })
   .middleware([authMiddleware])
   .inputValidator((data: unknown) =>
@@ -32,3 +45,9 @@ export const createCompletionCardShare = createServerFn({ method: 'POST' })
   .handler(async ({ data, context }) =>
     createCompletionCardShareHandler({ data, context }),
   );
+
+export const resolvePublicCompletionShare = createServerFn({ method: 'GET' })
+  .inputValidator((data: unknown) =>
+    ResolvePublicCompletionShareSchema.parse(data) satisfies PublicCompletionCardShareInput,
+  )
+  .handler(async ({ data }) => resolvePublicCompletionShareHandler({ data }));

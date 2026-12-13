@@ -1,3 +1,5 @@
+import { getOgImagePath } from './og-image';
+
 export const BASE_URL = 'https://testingwithekki.com';
 
 export const ORGANIZATION_ID = `${BASE_URL}/#organization`;
@@ -46,7 +48,7 @@ export function createSeoHead(params: SeoParams) {
     description,
     path,
     locale = 'en',
-    ogImage = `${BASE_URL}/twe-banner.png`,
+    ogImage = `${BASE_URL}${getOgImagePath({ type: 'Home' })}`,
     ogType = 'website',
     jsonLd,
     noIndex = false,
