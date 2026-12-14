@@ -1,0 +1,33 @@
+[
+  {
+    "name": "Voucher aktif HEMAT20 (diskon 20%)",
+    "voucherCode": "HEMAT20",
+    "expectedStatus": 201,
+    "expectedDiscount": 60000,
+    "expectedTotal": 240000
+  },
+  {
+    "name": "Voucher kedaluwarsa EXPIRED10",
+    "voucherCode": "EXPIRED10",
+    "expectedStatus": 422,
+    "expectedErrorSubstring": "kedaluwarsa"
+  },
+  {
+    "name": "Voucher kuota habis HABIS50",
+    "voucherCode": "HABIS50",
+    "expectedStatus": 422,
+    "expectedErrorSubstring": "habis"
+  },
+  {
+    "name": "Voucher minSpend tidak terpenuhi MIN1JT",
+    "voucherCode": "MIN1JT",
+    "expectedStatus": 422,
+    "expectedErrorSubstring": "Minimal transaksi"
+  },
+  {
+    "name": "Voucher tidak dikenal TIDAKADA",
+    "voucherCode": "TIDAKADA",
+    "expectedStatus": 422,
+    "expectedErrorSubstring": "tidak ditemukan"
+  }
+]

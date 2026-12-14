@@ -1,0 +1,17 @@
+[Unit]
+Description=Cloudflare Tunnel for TWE Labs — Space Booking SUT
+After=network-online.target twe-labs-sut.service
+Wants=network-online.target twe-labs-sut.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/cloudflared tunnel --no-autoupdate --config %h/.cloudflared/config.yml run
+Restart=always
+RestartSec=5
+MemoryHigh=96M
+MemoryMax=128M
+StandardOutput=append:%h/.local/state/twe-labs/tunnel.log
+StandardError=append:%h/.local/state/twe-labs/tunnel.log
+
+[Install]
+WantedBy=default.target

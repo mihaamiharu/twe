@@ -1,0 +1,20 @@
+[Unit]
+Description=TWE Labs — Space Booking SUT (API + Web UI)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/dev/deployments/twe-labs-sut
+Environment=NODE_ENV=production
+EnvironmentFile=%h/.config/twe-labs/sut.env
+ExecStart=/home/dev/.bun/bin/bun src/server/index.ts
+Restart=always
+RestartSec=3
+MemoryHigh=200M
+MemoryMax=256M
+StandardOutput=append:%h/.local/state/twe-labs/sut.log
+StandardError=append:%h/.local/state/twe-labs/sut.log
+
+[Install]
+WantedBy=default.target
