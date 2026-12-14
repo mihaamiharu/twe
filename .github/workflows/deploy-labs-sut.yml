@@ -1,0 +1,93 @@
+name: Deploy Labs SUT
+
+on:
+  push:
+    branches: [main]
+    paths: ['apps/space-booking-sut/**']
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-labs-sut
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy to VPS
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: labs-production
+      url: https://labs.testingwithekki.com
+
+    steps:
+      - name: Checkout Space Booking SUT
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            apps/space-booking-sut
+
+      - name: Deploy to VPS via SSH and rsync
+        env:
+          VPS_HOST: ${{ secrets.LABS_VPS_HOST }}
+          VPS_USER: ${{ secrets.LABS_VPS_USER }}
+          VPS_SSH_KEY: ${{ secrets.LABS_VPS_SSH_KEY }}
+          VPS_KNOWN_HOSTS: ${{ secrets.LABS_VPS_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          SSH_DIR="$RUNNER_TEMP/deploy_ssh"
+          mkdir -p "$SSH_DIR"
+          chmod 700 "$SSH_DIR"
+
+          KEY_FILE="$SSH_DIR/id_ed25519"
+          KNOWN_HOSTS_FILE="$SSH_DIR/known_hosts"
+          printf '%s\n' "$VPS_SSH_KEY" > "$KEY_FILE"
+          printf '%s\n' "$VPS_KNOWN_HOSTS" > "$KNOWN_HOSTS_FILE"
+          chmod 600 "$KEY_FILE" "$KNOWN_HOSTS_FILE"
+
+          SSH_CMD="ssh -i $KEY_FILE -o UserKnownHostsFile=$KNOWN_HOSTS_FILE -o StrictHostKeyChecking=yes -o BatchMode=yes"
+
+          $SSH_CMD "$VPS_USER@$VPS_HOST" "mkdir -p /home/dev/deployments/twe-labs-sut"
+
+          rsync -az --delete \
+            --exclude='node_modules/' \
+            --exclude='dist/' \
+            --exclude='data/' \
+            --exclude='playwright-report/' \
+            --exclude='test-results/' \
+            --exclude='.env' \
+            --exclude='starter-playwright/node_modules/' \
+            -e "$SSH_CMD" \
+            apps/space-booking-sut/ \
+            "$VPS_USER@$VPS_HOST:/home/dev/deployments/twe-labs-sut/"
+
+          $SSH_CMD "$VPS_USER@$VPS_HOST" bash -s <<'REMOTE_EOF'
+          set -euo pipefail
+          export PATH="$HOME/.bun/bin:$PATH"
+          export XDG_RUNTIME_DIR="/run/user/$(id -u)"
+          export DBUS_SESSION_BUS_ADDRESS="unix:path=${XDG_RUNTIME_DIR}/bus"
+          cd /home/dev/deployments/twe-labs-sut
+          chmod +x deploy/deploy.sh
+          ./deploy/deploy.sh
+          REMOTE_EOF
+
+      - name: Verify public health endpoint
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3 4 5; do
+            if curl --fail --silent --show-error https://labs.testingwithekki.com/health; then
+              echo ""
+              exit 0
+            fi
+            echo "Attempt ${attempt}/5 failed, retrying in 3s..."
+            sleep 3
+          done
+          echo "Public health check failed after 5 attempts." >&2
+          exit 1
+
+      - name: Clean up temporary SSH files
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/deploy_ssh"

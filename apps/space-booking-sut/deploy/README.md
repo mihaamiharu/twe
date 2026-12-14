@@ -107,3 +107,13 @@ Karena `labs.testingwithekki.com` dipakai sebagai target live test Playwright he
    - **When incoming requests match:** `Hostname` `equals` `labs.testingwithekki.com`
    - **Then take action:** `Skip` (lewati *All remaining custom rules*, *Security Level*, dan *Browser Integrity Check* bila tersedia).
 3. Pastikan fitur **Bot Fight Mode** tidak menantang request headless Chromium atau `request` API Playwright (`/openapi.json`, `/testing/reset`, `/auth/*`) dengan halaman challenge / Turnstile.
+
+---
+
+## 6. Continuous Deployment (CD) via GitHub Actions
+
+Repository memiliki workflow CD murni (tanpa CI test) di `.github/workflows/deploy-labs-sut.yml` yang berjalan otomatis setiap ada perubahan di `apps/space-booking-sut/**` pada branch `main` (atau manual lewat **Actions → Deploy Labs SUT → Run workflow**).
+
+- **Direktori rilis produksi:** `/home/dev/deployments/twe-labs-sut` (terpisah dari checkout pengembangan di `/home/dev/projects/twe`).
+- **GitHub Environment:** `labs-production` (menyimpan secret `LABS_VPS_HOST`, `LABS_VPS_USER`, `LABS_VPS_SSH_KEY`, dan `LABS_VPS_KNOWN_HOSTS`).
+- **Alur deploy:** Checkout `apps/space-booking-sut` → sinkronisasi kode via `rsync --delete` over SSH (menjaga `node_modules/`, `dist/`, dan `data/` tidak tertimpa/hilang) → jalankan `./deploy/deploy.sh` (`bun install --frozen-lockfile`, build Web UI, restart `twe-labs-sut.service`, reset sandbox `default`) → verifikasi endpoint publik `https://labs.testingwithekki.com/health`.

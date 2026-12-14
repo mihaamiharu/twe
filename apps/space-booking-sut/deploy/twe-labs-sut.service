@@ -5,7 +5,7 @@ Wants=network-online.target
 
 [Service]
 Type=simple
-WorkingDirectory=/home/dev/projects/twe/apps/space-booking-sut
+WorkingDirectory=/home/dev/deployments/twe-labs-sut
 Environment=NODE_ENV=production
 EnvironmentFile=%h/.config/twe-labs/sut.env
 ExecStart=/home/dev/.bun/bin/bun src/server/index.ts

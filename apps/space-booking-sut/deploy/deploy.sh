@@ -3,6 +3,7 @@ set -euo pipefail
 
 export PATH="${HOME}/.bun/bin:${PATH}"
 export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+export DBUS_SESSION_BUS_ADDRESS="${DBUS_SESSION_BUS_ADDRESS:-unix:path=${XDG_RUNTIME_DIR}/bus}"
 
 APP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 CONFIG_DIR="${HOME}/.config/twe-labs"
@@ -36,12 +37,13 @@ chmod 600 "$ENV_FILE"
 SUT_PORT="$(grep -E '^PORT=' "$ENV_FILE" | tail -n1 | cut -d'=' -f2- | tr -d '[:space:]' || true)"
 SUT_PORT="${SUT_PORT:-4000}"
 
-echo "[deploy] Membangun Web UI produksi..."
+echo "[deploy] Memasang dependensi & membangun Web UI produksi..."
 cd "$APP_DIR"
+bun install --frozen-lockfile
 bun run build:client
 
 echo "[deploy] Memasang systemd user units ke ${SYSTEMD_USER_DIR}..."
-cp "$APP_DIR/deploy/twe-labs-sut.service" "${SYSTEMD_USER_DIR}/twe-labs-sut.service"
+sed "s|^WorkingDirectory=.*|WorkingDirectory=${APP_DIR}|" "$APP_DIR/deploy/twe-labs-sut.service" > "${SYSTEMD_USER_DIR}/twe-labs-sut.service"
 cp "$APP_DIR/deploy/twe-labs-tunnel.service" "${SYSTEMD_USER_DIR}/twe-labs-tunnel.service"
 
 systemctl --user daemon-reload
