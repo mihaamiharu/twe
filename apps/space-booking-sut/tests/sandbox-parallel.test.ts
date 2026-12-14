@@ -152,9 +152,13 @@ describe('Parallel Sandbox Isolation (sb-1 vs sb-2)', () => {
     const staleNotifications = db
       .query<{ count: number }, [string]>('SELECT COUNT(*) as count FROM notifications WHERE sandbox_id = ?')
       .get(staleId);
+    const staleWalletTx = db
+      .query<{ count: number }, [string]>('SELECT COUNT(*) as count FROM wallet_transactions WHERE sandbox_id = ?')
+      .get(staleId);
 
     expect(staleUsers?.count).toBe(0);
     expect(staleBookings?.count).toBe(0);
     expect(staleNotifications?.count).toBe(0);
+    expect(staleWalletTx?.count).toBe(0);
   });
 });

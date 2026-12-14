@@ -1,10 +1,11 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import React, { useCallback, useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   AlertCircle,
   Calendar,
-  CheckCircle2,
-  Clock,
+  ChevronLeft,
+  ChevronRight,
+  Layers,
   MapPin,
   Search,
   Users,
@@ -14,217 +15,209 @@ import {
   apiFetch,
   formatApiErrorMessage,
   formatRupiah,
-  type BookingItem,
   type SpaceItem,
+  type SpaceSortOption,
+  type SpacesListResponse,
 } from '../api';
-import { useAuth } from '../auth-context';
-import { Modal } from '../components/Modal';
+import { BookingDrawer } from '../components/BookingDrawer';
 import { SpaceThumbnail } from '../components/SpaceThumbnail';
+
+const PAGE_LIMIT = 6;
 
 const CITY_OPTIONS = [
   { label: 'Semua Kota', value: '' },
   { label: 'Jakarta', value: 'Jakarta' },
   { label: 'Bandung', value: 'Bandung' },
   { label: 'Yogyakarta', value: 'Yogyakarta' },
+  { label: 'Surabaya', value: 'Surabaya' },
 ] as const;
 
-const DURATION_CHIPS = [1, 2, 3, 4] as const;
+const CATEGORY_OPTIONS = [
+  { label: 'Semua Kategori', value: '' },
+  { label: 'Meeting Room', value: 'Meeting Room' },
+  { label: 'Creative Studio', value: 'Creative Studio' },
+  { label: 'Boardroom', value: 'Boardroom' },
+  { label: 'Focus Pod', value: 'Focus Pod' },
+  { label: 'Auditorium', value: 'Auditorium' },
+] as const;
 
-function getDefaultBookingDate(): string {
-  const tomorrow = new Date();
-  tomorrow.setDate(tomorrow.getDate() + 1);
-  const y = tomorrow.getFullYear();
-  const m = String(tomorrow.getMonth() + 1).padStart(2, '0');
-  const d = String(tomorrow.getDate()).padStart(2, '0');
-  return `${y}-${m}-${d}`;
+const SORT_OPTIONS: readonly { label: string; value: SpaceSortOption }[] = [
+  { label: 'Rekomendasi', value: 'featured' },
+  { label: 'Harga Terendah', value: 'price_asc' },
+  { label: 'Harga Tertinggi', value: 'price_desc' },
+  { label: 'Kapasitas Terbesar', value: 'capacity_desc' },
+  { label: 'Rating Tertinggi', value: 'rating_desc' },
+];
+
+const FACILITY_OPTIONS = [
+  'Projector',
+  'Video Conference',
+  'Whiteboard',
+  'Coffee Corner',
+  'Soundproof',
+  'Smart TV',
+] as const;
+
+interface SpaceFilters {
+  city: string;
+  category: string;
+  minCapacity: string;
+  date: string;
+  q: string;
+  sort: SpaceSortOption;
+  facilities: string[];
+  page: number;
 }
 
-function estimateHours(startTime: string, endTime: string): number {
-  const [sh, sm] = startTime.split(':').map(Number);
-  const [eh, em] = endTime.split(':').map(Number);
-  if (
-    sh === undefined ||
-    sm === undefined ||
-    eh === undefined ||
-    em === undefined ||
-    Number.isNaN(sh) ||
-    Number.isNaN(sm) ||
-    Number.isNaN(eh) ||
-    Number.isNaN(em)
-  ) {
-    return 0;
-  }
-  const diff = eh * 60 + em - (sh * 60 + sm);
-  return diff > 0 ? diff / 60 : 0;
-}
-
-function addHoursToTime(startTime: string, hours: number): string {
-  const [sh, sm] = startTime.split(':').map(Number);
-  const baseMinutes =
-    sh !== undefined && sm !== undefined && !Number.isNaN(sh) && !Number.isNaN(sm)
-      ? sh * 60 + sm
-      : 9 * 60;
-  const target = Math.min(23 * 60 + 59, baseMinutes + hours * 60);
-  const hh = String(Math.floor(target / 60)).padStart(2, '0');
-  const mm = String(target % 60).padStart(2, '0');
-  return `${hh}:${mm}`;
-}
+const DEFAULT_FILTERS: SpaceFilters = {
+  city: '',
+  category: '',
+  minCapacity: '',
+  date: '',
+  q: '',
+  sort: 'featured',
+  facilities: [],
+  page: 1,
+};
 
 export function SpacesPage() {
-  const { user, refreshUser, refreshNotifications } = useAuth();
-  const navigate = useNavigate();
-
   // Filter state
   const [city, setCity] = useState('');
+  const [category, setCategory] = useState('');
   const [minCapacity, setMinCapacity] = useState('');
   const [filterDate, setFilterDate] = useState('');
   const [query, setQuery] = useState('');
+  const [sort, setSort] = useState<SpaceSortOption>('featured');
+  const [selectedFacilities, setSelectedFacilities] = useState<string[]>([]);
 
-  // Spaces list state
+  // Pagination & list state
   const [spaces, setSpaces] = useState<SpaceItem[]>([]);
+  const [page, setPage] = useState(1);
+  const [total, setTotal] = useState(0);
+  const [totalPages, setTotalPages] = useState(1);
   const [loadingSpaces, setLoadingSpaces] = useState(true);
   const [spacesError, setSpacesError] = useState<string | null>(null);
 
   // Booking drawer state
   const [activeSpace, setActiveSpace] = useState<SpaceItem | null>(null);
-  const [bookingDate, setBookingDate] = useState(() => getDefaultBookingDate());
-  const [startTime, setStartTime] = useState('09:00');
-  const [endTime, setEndTime] = useState('11:00');
-  const [attendees, setAttendees] = useState('2');
-  const [voucherCode, setVoucherCode] = useState('');
-  const [submitting, setSubmitting] = useState(false);
-  const [bookingError, setBookingError] = useState<string | null>(null);
-  const [createdBooking, setCreatedBooking] = useState<BookingItem | null>(null);
 
-  const loadSpaces = useCallback(
-    async (filters: { city: string; minCapacity: string; date: string; q: string }) => {
-      setLoadingSpaces(true);
-      setSpacesError(null);
+  const loadSpaces = useCallback(async (filters: SpaceFilters) => {
+    setLoadingSpaces(true);
+    setSpacesError(null);
 
-      const params = new URLSearchParams();
-      if (filters.city.trim()) params.set('city', filters.city.trim());
-      if (filters.minCapacity.trim()) params.set('minCapacity', filters.minCapacity.trim());
-      if (filters.date.trim()) params.set('date', filters.date.trim());
-      if (filters.q.trim()) params.set('q', filters.q.trim());
+    const params = new URLSearchParams();
+    if (filters.city.trim()) params.set('city', filters.city.trim());
+    if (filters.category.trim()) params.set('category', filters.category.trim());
+    if (filters.minCapacity.trim()) params.set('minCapacity', filters.minCapacity.trim());
+    if (filters.date.trim()) params.set('date', filters.date.trim());
+    if (filters.q.trim()) params.set('q', filters.q.trim());
+    if (filters.facilities.length > 0) params.set('facility', filters.facilities.join(','));
+    if (filters.sort && filters.sort !== 'featured') params.set('sort', filters.sort);
+    params.set('page', String(filters.page));
+    params.set('limit', String(PAGE_LIMIT));
 
-      const qs = params.toString();
-      const url = qs ? `/spaces?${qs}` : '/spaces';
+    const qs = params.toString();
+    const url = qs ? `/spaces?${qs}` : '/spaces';
 
-      try {
-        const data = await apiFetch<{ items: SpaceItem[] }>(url);
-        const items = Array.isArray(data?.items) ? data.items : [];
-        setSpaces(items);
-      } catch (err) {
-        setSpaces([]);
-        if (err instanceof ApiError && err.status >= 500) {
-          setSpacesError('Gagal memuat daftar ruang. Coba muat ulang sebentar lagi ya.');
-        } else {
-          setSpacesError(
-            formatApiErrorMessage(
-              err,
-              'Gagal memuat daftar ruang. Coba muat ulang sebentar lagi ya.',
-            ),
-          );
-        }
-      } finally {
-        setLoadingSpaces(false);
+    try {
+      const data = await apiFetch<Partial<SpacesListResponse>>(url);
+      const items = Array.isArray(data?.items) ? data.items : [];
+      const totalCount = typeof data?.total === 'number' ? data.total : items.length;
+      const currentPage = typeof data?.page === 'number' ? data.page : filters.page;
+      const limitCount = typeof data?.limit === 'number' ? data.limit : PAGE_LIMIT;
+      const pagesCount =
+        typeof data?.totalPages === 'number'
+          ? Math.max(1, data.totalPages)
+          : Math.max(1, Math.ceil(totalCount / limitCount));
+
+      setSpaces(items);
+      setTotal(totalCount);
+      setPage(currentPage);
+      setTotalPages(pagesCount);
+    } catch (err) {
+      setSpaces([]);
+      setTotal(0);
+      setTotalPages(1);
+      if (err instanceof ApiError && err.status >= 500) {
+        setSpacesError('Gagal memuat daftar ruang. Coba muat ulang sebentar lagi ya.');
+      } else {
+        setSpacesError(
+          formatApiErrorMessage(
+            err,
+            'Gagal memuat daftar ruang. Coba muat ulang sebentar lagi ya.',
+          ),
+        );
       }
-    },
-    [],
-  );
+    } finally {
+      setLoadingSpaces(false);
+    }
+  }, []);
 
   useEffect(() => {
-    void loadSpaces({ city: '', minCapacity: '', date: '', q: '' });
+    void loadSpaces(DEFAULT_FILTERS);
   }, [loadSpaces]);
+
+  const currentFilters = (overrides: Partial<SpaceFilters> = {}): SpaceFilters => ({
+    city,
+    category,
+    minCapacity,
+    date: filterDate,
+    q: query,
+    sort,
+    facilities: selectedFacilities,
+    page,
+    ...overrides,
+  });
 
   const handleCityChip = (selectedCity: string) => {
     setCity(selectedCity);
-    void loadSpaces({ city: selectedCity, minCapacity, date: filterDate, q: query });
+    void loadSpaces(currentFilters({ city: selectedCity, page: 1 }));
+  };
+
+  const handleFacilityToggle = (facility: string) => {
+    const nextFacilities = selectedFacilities.includes(facility)
+      ? selectedFacilities.filter((f) => f !== facility)
+      : [...selectedFacilities, facility];
+    setSelectedFacilities(nextFacilities);
+    void loadSpaces(currentFilters({ facilities: nextFacilities, page: 1 }));
+  };
+
+  const handleSortChange = (nextSort: SpaceSortOption) => {
+    setSort(nextSort);
+    void loadSpaces(currentFilters({ sort: nextSort, page: 1 }));
   };
 
   const handleFilterSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    void loadSpaces({ city, minCapacity, date: filterDate, q: query });
+    void loadSpaces(currentFilters({ page: 1 }));
   };
 
   const handleResetFilters = () => {
     setCity('');
+    setCategory('');
     setMinCapacity('');
     setFilterDate('');
     setQuery('');
-    void loadSpaces({ city: '', minCapacity: '', date: '', q: '' });
+    setSort('featured');
+    setSelectedFacilities([]);
+    void loadSpaces(DEFAULT_FILTERS);
   };
 
-  const openBookingDrawer = (space: SpaceItem) => {
-    setActiveSpace(space);
-    setBookingDate(filterDate || getDefaultBookingDate());
-    setStartTime('09:00');
-    setEndTime('11:00');
-    setAttendees(String(Math.min(2, space.capacity)));
-    setVoucherCode('');
-    setBookingError(null);
-    setCreatedBooking(null);
+  const handlePageChange = (nextPage: number) => {
+    if (nextPage < 1 || nextPage > totalPages || nextPage === page) return;
+    void loadSpaces(currentFilters({ page: nextPage }));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const closeBookingDrawer = () => {
-    setActiveSpace(null);
-    setBookingError(null);
-    setCreatedBooking(null);
-  };
-
-  const estimatedHours = useMemo(() => estimateHours(startTime, endTime), [startTime, endTime]);
-
-  const estimatedSubtotal = useMemo(() => {
-    if (!activeSpace) return 0;
-    return Math.round(estimatedHours * activeSpace.hourlyRate);
-  }, [activeSpace, estimatedHours]);
-
-  const handleBookingSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!activeSpace) return;
-
-    setBookingError(null);
-    setCreatedBooking(null);
-
-    if (!user) {
-      setBookingError('Masuk dulu pakai akun Member sebelum booking ruang ya.');
-      return;
-    }
-
-    setSubmitting(true);
-    try {
-      const payload: Record<string, unknown> = {
-        spaceId: activeSpace.id,
-        date: bookingDate,
-        startTime,
-        endTime,
-        attendees: Number(attendees),
-      };
-      if (voucherCode.trim()) {
-        payload.voucherCode = voucherCode.trim();
-      }
-
-      const booking = await apiFetch<BookingItem>('/bookings', {
-        method: 'POST',
-        body: payload,
-      });
-
-      setCreatedBooking(booking);
-      setVoucherCode('');
-      await Promise.all([refreshUser(), refreshNotifications()]);
-      if (filterDate) {
-        void loadSpaces({ city, minCapacity, date: filterDate, q: query });
-      }
-    } catch (err) {
-      if (err instanceof ApiError && err.status >= 500) {
-        setBookingError('Booking belum bisa diproses karena server sedang bermasalah. Coba lagi ya.');
-      } else {
-        setBookingError(formatApiErrorMessage(err, 'Gagal membuat booking.'));
-      }
-    } finally {
-      setSubmitting(false);
+  const handleBookingCreated = async () => {
+    if (filterDate) {
+      await loadSpaces(currentFilters());
     }
   };
+
+  const startIndex = total > 0 ? (page - 1) * PAGE_LIMIT + 1 : 0;
+  const endIndex = total > 0 ? Math.min(total, startIndex + spaces.length - 1) : 0;
+  const pageNumbers = Array.from({ length: totalPages }, (_, idx) => idx + 1);
 
   return (
     <div>
@@ -255,6 +248,21 @@ export function SpacesPage() {
               <label htmlFor="filter-city">Kota</label>
               <select id="filter-city" value={city} onChange={(e) => setCity(e.target.value)}>
                 {CITY_OPTIONS.map((opt) => (
+                  <option key={opt.label} value={opt.value}>
+                    {opt.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="form-group" style={{ marginBottom: 0 }}>
+              <label htmlFor="filter-category">Kategori</label>
+              <select
+                id="filter-category"
+                value={category}
+                onChange={(e) => setCategory(e.target.value)}
+              >
+                {CATEGORY_OPTIONS.map((opt) => (
                   <option key={opt.label} value={opt.value}>
                     {opt.label}
                   </option>
@@ -295,6 +303,41 @@ export function SpacesPage() {
               />
             </div>
 
+            <div className="form-group" style={{ marginBottom: 0 }}>
+              <label htmlFor="filter-sort">Urutkan</label>
+              <select
+                id="filter-sort"
+                value={sort}
+                onChange={(e) => handleSortChange(e.target.value as SpaceSortOption)}
+              >
+                {SORT_OPTIONS.map((opt) => (
+                  <option key={opt.value} value={opt.value}>
+                    {opt.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <div className="filter-secondary-row">
+            <div className="facility-filter-group" role="group" aria-label="Filter fasilitas">
+              <span className="facility-filter-label">Fasilitas:</span>
+              {FACILITY_OPTIONS.map((facility) => {
+                const active = selectedFacilities.includes(facility);
+                return (
+                  <button
+                    key={facility}
+                    type="button"
+                    aria-pressed={active}
+                    className={`chip chip-sm${active ? ' active' : ''}`}
+                    onClick={() => handleFacilityToggle(facility)}
+                  >
+                    {facility}
+                  </button>
+                );
+              })}
+            </div>
+
             <div className="btn-row">
               <button type="submit" className="btn btn-primary">
                 <Search size={15} aria-hidden="true" />
@@ -309,11 +352,22 @@ export function SpacesPage() {
       </section>
 
       <section aria-label="Daftar ruang">
-        <div className="space-header" style={{ marginBottom: 14, alignItems: 'center' }}>
-          <h2 style={{ margin: 0 }}>Daftar Ruang ({spaces.length})</h2>
+        <div className="space-header catalog-header">
+          <div>
+            <h2 style={{ margin: 0 }}>Daftar Ruang ({total})</h2>
+            {!loadingSpaces && !spacesError && total > 0 ? (
+              <p className="muted catalog-summary">
+                Menampilkan {startIndex}–{endIndex} dari {total} ruang
+              </p>
+            ) : null}
+          </div>
           {filterDate ? (
             <span className="sandbox-pill">
-              <Calendar size={12} aria-hidden="true" style={{ verticalAlign: '-1px', marginRight: 4 }} />
+              <Calendar
+                size={12}
+                aria-hidden="true"
+                style={{ verticalAlign: '-1px', marginRight: 4 }}
+              />
               Slot · {filterDate}
             </span>
           ) : null}
@@ -321,9 +375,9 @@ export function SpacesPage() {
 
         {loadingSpaces ? (
           <div className="spaces-grid" aria-busy="true">
-            {[1, 2, 3].map((idx) => (
+            {[1, 2, 3, 4, 5, 6].map((idx) => (
               <div key={idx} className="skeleton-card">
-                <div className="skeleton" style={{ height: 152, borderRadius: 0 }} />
+                <div className="skeleton" style={{ height: 164, borderRadius: 0 }} />
                 <div style={{ padding: '16px 18px 0' }}>
                   <div className="skeleton" style={{ height: 20, width: '65%', marginBottom: 10 }} />
                   <div className="skeleton" style={{ height: 14, width: '85%', marginBottom: 8 }} />
@@ -342,7 +396,7 @@ export function SpacesPage() {
             <button
               type="button"
               className="btn btn-secondary"
-              onClick={() => void loadSpaces({ city, minCapacity, date: filterDate, q: query })}
+              onClick={() => void loadSpaces(currentFilters())}
             >
               Coba Lagi
             </button>
@@ -360,302 +414,148 @@ export function SpacesPage() {
             </button>
           </div>
         ) : (
-          <div className="spaces-grid">
-            {spaces.map((space) => (
-              <article key={space.id} className="space-card">
-                <SpaceThumbnail spaceId={space.id} city={space.city} />
+          <>
+            <div className="spaces-grid">
+              {spaces.map((space) => (
+                <article key={space.id} className="space-card">
+                  <SpaceThumbnail space={space} />
 
-                <div className="space-card-body">
-                  <div>
-                    <h3>{space.name}</h3>
-                    <div className="muted" style={{ fontSize: 13 }}>
-                      <MapPin
-                        size={13}
-                        aria-hidden="true"
-                        style={{ verticalAlign: '-2px', marginRight: 4 }}
-                      />
-                      {space.address}
-                    </div>
-                    <div className="muted" style={{ fontSize: 13, marginTop: 3 }}>
-                      <Users
-                        size={13}
-                        aria-hidden="true"
-                        style={{ verticalAlign: '-2px', marginRight: 4 }}
-                      />
-                      Maks. {space.capacity} orang
-                    </div>
-                  </div>
-
-                  <p className="muted" style={{ margin: 0, fontSize: 13 }}>
-                    {space.description}
-                  </p>
-
-                  <ul className="tag-list">
-                    {space.facilities.map((facility) => (
-                      <li key={facility} className="tag">
-                        {facility}
-                      </li>
-                    ))}
-                  </ul>
-
-                  {space.bookedSlots && space.bookedSlots.length > 0 ? (
-                    <div className="slot-chips">
-                      <span className="muted" style={{ fontSize: 12 }}>
-                        Sudah terisi:
-                      </span>
-                      {space.bookedSlots.map((slot) => (
-                        <span key={`${slot.startTime}-${slot.endTime}`} className="slot-chip">
-                          {slot.startTime}–{slot.endTime}
-                        </span>
-                      ))}
-                    </div>
-                  ) : null}
-
-                  <div className="space-card-footer">
+                  <div className="space-card-body">
                     <div>
-                      <div className="price">{formatRupiah(space.hourlyRate)}</div>
-                      <div className="muted" style={{ fontSize: 11 }}>
-                        per jam
+                      <div className="space-meta-row">
+                        {space.floor || space.category ? (
+                          <span className="space-floor-cat">
+                            <Layers size={12} aria-hidden="true" />
+                            {[space.floor, space.category].filter(Boolean).join(' · ')}
+                          </span>
+                        ) : null}
+                        {typeof space.rating === 'number' ? (
+                          <span className="space-rating-inline">
+                            <span className="rating-star-char">★</span>{' '}
+                            {space.rating.toFixed(1)} ({space.reviewCount ?? 0} ulasan)
+                          </span>
+                        ) : null}
+                      </div>
+
+                      <h3>{space.name}</h3>
+
+                      <div className="muted" style={{ fontSize: 13 }}>
+                        <MapPin
+                          size={13}
+                          aria-hidden="true"
+                          style={{ verticalAlign: '-2px', marginRight: 4 }}
+                        />
+                        {space.address}
+                      </div>
+                      <div className="muted" style={{ fontSize: 13, marginTop: 3 }}>
+                        <Users
+                          size={13}
+                          aria-hidden="true"
+                          style={{ verticalAlign: '-2px', marginRight: 4 }}
+                        />
+                        Maks. {space.capacity} orang
                       </div>
                     </div>
-                    <button
-                      type="button"
-                      className="btn btn-primary"
-                      onClick={() => openBookingDrawer(space)}
-                    >
-                      Pesan Ruang
-                    </button>
+
+                    <p className="muted" style={{ margin: 0, fontSize: 13 }}>
+                      {space.description}
+                    </p>
+
+                    <ul className="tag-list">
+                      {space.facilities.map((facility) => (
+                        <li key={facility} className="tag">
+                          {facility}
+                        </li>
+                      ))}
+                    </ul>
+
+                    {space.bookedSlots && space.bookedSlots.length > 0 ? (
+                      <div className="slot-chips">
+                        <span className="muted" style={{ fontSize: 12 }}>
+                          Sudah terisi:
+                        </span>
+                        {space.bookedSlots.map((slot) => (
+                          <span key={`${slot.startTime}-${slot.endTime}`} className="slot-chip">
+                            {slot.startTime}–{slot.endTime}
+                          </span>
+                        ))}
+                      </div>
+                    ) : null}
+
+                    <div className="space-card-footer">
+                      <div>
+                        <div className="price">{formatRupiah(space.hourlyRate)}</div>
+                        <div className="muted" style={{ fontSize: 11 }}>
+                          per jam
+                        </div>
+                      </div>
+                      <div className="btn-row">
+                        <Link to={`/spaces/${space.id}`} className="btn btn-secondary">
+                          Lihat Detail
+                        </Link>
+                        <button
+                          type="button"
+                          className="btn btn-primary"
+                          onClick={() => setActiveSpace(space)}
+                        >
+                          Pesan Ruang
+                        </button>
+                      </div>
+                    </div>
                   </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        )}
-      </section>
+                </article>
+              ))}
+            </div>
 
-      <Modal
-        open={Boolean(activeSpace)}
-        onClose={closeBookingDrawer}
-        variant="drawer"
-        title={createdBooking ? 'Booking Berhasil!' : activeSpace?.name ?? 'Buat Booking'}
-        subtitle={
-          activeSpace ? `${activeSpace.city} · Maks. ${activeSpace.capacity} orang` : undefined
-        }
-      >
-        {activeSpace ? (
-          createdBooking ? (
-            <div className="receipt-box">
-              <CheckCircle2
-                size={44}
-                color="#0f766e"
-                aria-hidden="true"
-                style={{ marginBottom: 10 }}
-              />
-              <div role="status" className="status-banner" style={{ textAlign: 'left' }}>
-                <div>
-                  <strong>Booking berhasil dibuat!</strong> Status:{' '}
-                  <span className={`badge badge-${createdBooking.status}`}>
-                    {createdBooking.status}
-                  </span>
-                </div>
-              </div>
-
-              <div className="receipt-details">
-                <div className="summary-row">
-                  <span className="muted">Ruang</span>
-                  <strong>{createdBooking.spaceName}</strong>
-                </div>
-                <div className="summary-row">
-                  <span className="muted">Jadwal</span>
-                  <span className="tabular">
-                    {createdBooking.date} · {createdBooking.startTime}–{createdBooking.endTime}
-                  </span>
-                </div>
-                <div className="summary-row">
-                  <span className="muted">Peserta</span>
-                  <span>{createdBooking.attendees} orang</span>
-                </div>
-                <div className="summary-row">
-                  <span className="muted">Subtotal</span>
-                  <span className="tabular">{formatRupiah(createdBooking.subtotal)}</span>
-                </div>
-                {createdBooking.discount > 0 ? (
-                  <div className="summary-row">
-                    <span className="muted">Diskon ({createdBooking.voucherCode})</span>
-                    <span className="tabular" style={{ color: 'var(--success)' }}>
-                      -{formatRupiah(createdBooking.discount)}
-                    </span>
-                  </div>
-                ) : null}
-                <div
-                  className="summary-row"
-                  style={{ borderTop: '1px solid var(--border)', paddingTop: 8, marginTop: 8 }}
-                >
-                  <strong>Total Bayar</strong>
-                  <strong className="price">{formatRupiah(createdBooking.totalAmount)}</strong>
-                </div>
-              </div>
-
-              <div className="btn-row" style={{ justifyContent: 'center' }}>
+            {totalPages > 1 ? (
+              <nav className="pagination-bar" aria-label="Paginasi daftar ruang">
                 <button
                   type="button"
-                  className="btn btn-primary"
-                  onClick={() => {
-                    closeBookingDrawer();
-                    navigate('/bookings');
-                  }}
+                  className="btn btn-secondary btn-sm"
+                  disabled={page <= 1}
+                  onClick={() => handlePageChange(page - 1)}
                 >
-                  Lihat Booking Saya
+                  <ChevronLeft size={15} aria-hidden="true" />
+                  Sebelumnya
                 </button>
-                <button type="button" className="btn btn-secondary" onClick={closeBookingDrawer}>
-                  Tutup
-                </button>
-              </div>
-            </div>
-          ) : (
-            <div>
-              <div
-                style={{
-                  display: 'flex',
-                  gap: 12,
-                  alignItems: 'center',
-                  marginBottom: 16,
-                  paddingBottom: 14,
-                  borderBottom: '1px solid var(--border)',
-                }}
-              >
-                <SpaceThumbnail spaceId={activeSpace.id} city={activeSpace.city} compact />
-                <div>
-                  <div style={{ fontWeight: 700 }}>{activeSpace.name}</div>
-                  <div className="muted" style={{ fontSize: 12 }}>
-                    {activeSpace.address}
-                  </div>
-                  <div className="price" style={{ fontSize: 13, marginTop: 4 }}>
-                    {formatRupiah(activeSpace.hourlyRate)} / jam
-                  </div>
-                </div>
-              </div>
 
-              {!user ? (
-                <div className="notice-amber" style={{ marginBottom: 14 }}>
-                  Kamu belum masuk. <Link to="/login">Masuk</Link> pakai akun Member dulu ya buat
-                  booking ruang ini.
-                </div>
-              ) : null}
-
-              {bookingError ? (
-                <div role="alert" className="alert">
-                  <AlertCircle size={17} aria-hidden="true" style={{ flexShrink: 0, marginTop: 2 }} />
-                  <span>{bookingError}</span>
-                </div>
-              ) : null}
-
-              <form onSubmit={handleBookingSubmit} noValidate>
-                <div className="form-group">
-                  <label htmlFor="booking-date">Tanggal</label>
-                  <input
-                    id="booking-date"
-                    type="date"
-                    value={bookingDate}
-                    onChange={(e) => setBookingDate(e.target.value)}
-                  />
-                </div>
-
-                <div className="filter-grid" style={{ marginBottom: 10 }}>
-                  <div className="form-group" style={{ marginBottom: 0 }}>
-                    <label htmlFor="booking-start">Jam Mulai</label>
-                    <input
-                      id="booking-start"
-                      type="time"
-                      value={startTime}
-                      onChange={(e) => setStartTime(e.target.value)}
-                    />
-                  </div>
-
-                  <div className="form-group" style={{ marginBottom: 0 }}>
-                    <label htmlFor="booking-end">Jam Selesai</label>
-                    <input
-                      id="booking-end"
-                      type="time"
-                      value={endTime}
-                      onChange={(e) => setEndTime(e.target.value)}
-                    />
-                  </div>
-                </div>
-
-                <div className="duration-chips" role="group" aria-label="Pilih durasi cepat">
-                  {DURATION_CHIPS.map((hours) => (
+                <div className="pagination-pages">
+                  {pageNumbers.map((pageNum) => (
                     <button
-                      key={hours}
+                      key={pageNum}
                       type="button"
-                      className={`chip${estimatedHours === hours ? ' active' : ''}`}
-                      onClick={() => setEndTime(addHoursToTime(startTime, hours))}
+                      className={`btn btn-sm ${
+                        pageNum === page ? 'btn-primary' : 'btn-secondary'
+                      }`}
+                      aria-current={pageNum === page ? 'page' : undefined}
+                      onClick={() => handlePageChange(pageNum)}
                     >
-                      <Clock size={12} aria-hidden="true" style={{ marginRight: 4, verticalAlign: '-1px' }} />
-                      {hours} Jam
+                      {pageNum}
                     </button>
                   ))}
                 </div>
 
-                <div className="form-group">
-                  <label htmlFor="booking-attendees">Jumlah Peserta</label>
-                  <input
-                    id="booking-attendees"
-                    type="number"
-                    min={1}
-                    max={activeSpace.capacity}
-                    value={attendees}
-                    onChange={(e) => setAttendees(e.target.value)}
-                  />
-                </div>
-
-                <div className="form-group">
-                  <label htmlFor="booking-voucher">Kode Voucher</label>
-                  <input
-                    id="booking-voucher"
-                    type="text"
-                    value={voucherCode}
-                    onChange={(e) => setVoucherCode(e.target.value)}
-                    placeholder="Punya kode voucher? Misal: HEMAT20"
-                  />
-                </div>
-
-                <div className="summary-box">
-                  <div className="summary-row">
-                    <span>Durasi</span>
-                    <strong className="tabular">{estimatedHours} jam</strong>
-                  </div>
-                  <div className="summary-row">
-                    <span>Subtotal</span>
-                    <strong className="price">{formatRupiah(estimatedSubtotal)}</strong>
-                  </div>
-                  {user && user.role === 'MEMBER' ? (
-                    <div className="summary-row">
-                      <span className="muted">Saldo kamu</span>
-                      <span className="tabular">{formatRupiah(user.walletBalance)}</span>
-                    </div>
-                  ) : null}
-
-                  {estimatedSubtotal >= 500_000 ? (
-                    <div className="notice-amber">
-                      Booking mulai Rp 500.000 butuh persetujuan Approver dulu (
-                      <strong>PENDING_APPROVAL</strong>).
-                    </div>
-                  ) : null}
-                </div>
-
                 <button
-                  type="submit"
-                  className="btn btn-primary btn-full"
-                  disabled={submitting}
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  disabled={page >= totalPages}
+                  onClick={() => handlePageChange(page + 1)}
                 >
-                  {submitting ? 'Memproses...' : 'Buat Booking'}
+                  Berikutnya
+                  <ChevronRight size={15} aria-hidden="true" />
                 </button>
-              </form>
-            </div>
-          )
-        ) : null}
-      </Modal>
+              </nav>
+            ) : null}
+          </>
+        )}
+      </section>
+
+      <BookingDrawer
+        space={activeSpace}
+        initialDate={filterDate}
+        onClose={() => setActiveSpace(null)}
+        onBookingCreated={handleBookingCreated}
+      />
     </div>
   );
 }

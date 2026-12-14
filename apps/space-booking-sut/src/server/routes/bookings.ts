@@ -1,9 +1,10 @@
 import type { Database } from 'bun:sqlite';
 import { Hono, type Context } from 'hono';
 import type { ContentfulStatusCode } from 'hono/utils/http-status';
+import { insertWalletTransaction } from '../db';
 import { createRequireAuth, getAuthUserOrFail, requireRole, wantsHtml } from '../middleware';
 import { APPROVAL_THRESHOLD } from '../seed';
-import type { AppEnv, BookingItem, BookingStatus, NotificationType, VoucherType } from '../types';
+import type { AppEnv, BookingItem, BookingStatus, NotificationType } from '../types';
 import {
   formatRupiah,
   isPastDate,
@@ -13,6 +14,7 @@ import {
   parseTimeToMinutes,
   type FieldErrors,
 } from '../validation';
+import { validateAndCalculateVoucher } from '../vouchers';
 
 const VALID_BOOKING_STATUSES: readonly BookingStatus[] = [
   'PENDING_APPROVAL',
@@ -20,6 +22,8 @@ const VALID_BOOKING_STATUSES: readonly BookingStatus[] = [
   'REJECTED',
   'CANCELLED',
 ];
+
+const MAX_PURPOSE_LENGTH = 200;
 
 interface SpaceLookupRow {
   id: string;
@@ -29,17 +33,9 @@ interface SpaceLookupRow {
   hourly_rate: number;
 }
 
-interface VoucherRow {
-  code: string;
-  type: VoucherType;
-  value: number;
-  min_spend: number;
-  quota: number;
-  expires_at: string;
-}
-
 interface BookingJoinRow {
   id: string;
+  booking_code: string;
   space_id: string;
   space_name: string;
   space_city: string;
@@ -50,6 +46,7 @@ interface BookingJoinRow {
   start_time: string;
   end_time: string;
   attendees: number;
+  purpose: string | null;
   subtotal: number;
   discount: number;
   total_amount: number;
@@ -68,6 +65,7 @@ type TxResult<T> =
 function mapBookingRow(row: BookingJoinRow): BookingItem {
   return {
     id: row.id,
+    bookingCode: row.booking_code,
     spaceId: row.space_id,
     spaceName: row.space_name,
     spaceCity: row.space_city,
@@ -78,6 +76,7 @@ function mapBookingRow(row: BookingJoinRow): BookingItem {
     startTime: row.start_time,
     endTime: row.end_time,
     attendees: row.attendees,
+    purpose: row.purpose,
     subtotal: row.subtotal,
     discount: row.discount,
     totalAmount: row.total_amount,
@@ -90,23 +89,67 @@ function mapBookingRow(row: BookingJoinRow): BookingItem {
   };
 }
 
+const BOOKING_JOIN_SELECT = `
+  SELECT
+    b.id, b.booking_code, b.space_id, s.name AS space_name, s.city AS space_city,
+    b.user_id, u.name AS user_name, u.email AS user_email,
+    b.date, b.start_time, b.end_time, b.attendees, b.purpose,
+    b.subtotal, b.discount, b.total_amount, b.voucher_code,
+    b.status, b.rejection_reason, b.approved_by, b.created_at, b.updated_at
+  FROM bookings b
+  JOIN spaces s ON s.sandbox_id = b.sandbox_id AND s.id = b.space_id
+  JOIN users u ON u.sandbox_id = b.sandbox_id AND u.id = b.user_id
+`;
+
 function getBookingDetail(db: Database, sandboxId: string, bookingId: string): BookingItem | null {
   const row = db
     .query<BookingJoinRow, [string, string]>(
-      `SELECT
-         b.id, b.space_id, s.name AS space_name, s.city AS space_city,
-         b.user_id, u.name AS user_name, u.email AS user_email,
-         b.date, b.start_time, b.end_time, b.attendees,
-         b.subtotal, b.discount, b.total_amount, b.voucher_code,
-         b.status, b.rejection_reason, b.approved_by, b.created_at, b.updated_at
-       FROM bookings b
-       JOIN spaces s ON s.sandbox_id = b.sandbox_id AND s.id = b.space_id
-       JOIN users u ON u.sandbox_id = b.sandbox_id AND u.id = b.user_id
+      `${BOOKING_JOIN_SELECT}
        WHERE b.sandbox_id = ? AND b.id = ?`,
     )
     .get(sandboxId, bookingId);
 
   return row ? mapBookingRow(row) : null;
+}
+
+function rollbackBookingPaymentAndVoucher(
+  db: Database,
+  sandboxId: string,
+  booking: BookingItem,
+  refundType: 'BOOKING_REFUND_CANCEL' | 'BOOKING_REFUND_REJECT',
+  description: string,
+  createdAt: string,
+): string {
+  db.query(
+    'UPDATE users SET wallet_balance = wallet_balance + ? WHERE sandbox_id = ? AND id = ?',
+  ).run(booking.totalAmount, sandboxId, booking.userId);
+
+  const updatedUser = db
+    .query<{ wallet_balance: number }, [string, string]>(
+      'SELECT wallet_balance FROM users WHERE sandbox_id = ? AND id = ?',
+    )
+    .get(sandboxId, booking.userId);
+
+  insertWalletTransaction(db, {
+    sandboxId,
+    userId: booking.userId,
+    bookingId: booking.id,
+    type: refundType,
+    amount: booking.totalAmount,
+    balanceAfter: updatedUser?.wallet_balance ?? booking.totalAmount,
+    description,
+    createdAt,
+  });
+
+  if (booking.voucherCode) {
+    db.query(
+      'UPDATE vouchers SET quota = quota + 1 WHERE sandbox_id = ? AND code = ?',
+    ).run(sandboxId, booking.voucherCode);
+  }
+
+  return booking.voucherCode
+    ? `Saldo ${formatRupiah(booking.totalAmount)} dan kuota voucher sudah dikembalikan.`
+    : `Saldo ${formatRupiah(booking.totalAmount)} sudah dikembalikan.`;
 }
 
 function insertNotification(
@@ -154,6 +197,7 @@ export function createBookingsRoutes(
     const sandboxId = c.get('sandboxId');
     const authUser = getAuthUserOrFail(c);
     const statusFilter = c.req.query('status')?.trim() ?? '';
+    const q = c.req.query('q')?.trim() ?? '';
 
     if (
       statusFilter.length > 0 &&
@@ -177,17 +221,17 @@ export function createBookingsRoutes(
       params.push(statusFilter);
     }
 
+    if (q.length > 0) {
+      conditions.push(
+        `(LOWER(b.booking_code) LIKE LOWER(?) OR LOWER(s.name) LIKE LOWER(?) OR LOWER(s.city) LIKE LOWER(?) OR LOWER(u.name) LIKE LOWER(?) OR LOWER(u.email) LIKE LOWER(?) OR LOWER(COALESCE(b.purpose, '')) LIKE LOWER(?))`,
+      );
+      const pattern = `%${q}%`;
+      params.push(pattern, pattern, pattern, pattern, pattern, pattern);
+    }
+
     const rows = db
       .query<BookingJoinRow, string[]>(
-        `SELECT
-           b.id, b.space_id, s.name AS space_name, s.city AS space_city,
-           b.user_id, u.name AS user_name, u.email AS user_email,
-           b.date, b.start_time, b.end_time, b.attendees,
-           b.subtotal, b.discount, b.total_amount, b.voucher_code,
-           b.status, b.rejection_reason, b.approved_by, b.created_at, b.updated_at
-         FROM bookings b
-         JOIN spaces s ON s.sandbox_id = b.sandbox_id AND s.id = b.space_id
-         JOIN users u ON u.sandbox_id = b.sandbox_id AND u.id = b.user_id
+        `${BOOKING_JOIN_SELECT}
          WHERE ${conditions.join(' AND ')}
          ORDER BY b.created_at DESC, b.rowid DESC`,
       )
@@ -203,7 +247,7 @@ export function createBookingsRoutes(
       return jsonError(c, 422, 'Format JSON tidak valid.');
     }
 
-    const { spaceId, date, startTime, endTime, attendees, voucherCode } = parsed.data;
+    const { spaceId, date, startTime, endTime, attendees, voucherCode, purpose } = parsed.data;
     const errors: FieldErrors = {};
 
     const cleanSpaceId = typeof spaceId === 'string' ? spaceId.trim() : '';
@@ -247,6 +291,20 @@ export function createBookingsRoutes(
       } else {
         const trimmed = voucherCode.trim().toUpperCase();
         normalizedVoucherCode = trimmed.length > 0 ? trimmed : null;
+      }
+    }
+
+    let cleanPurpose: string | null = null;
+    if (purpose !== undefined && purpose !== null) {
+      if (typeof purpose !== 'string') {
+        errors.purpose = ['Keperluan meeting harus berupa teks.'];
+      } else {
+        const trimmed = purpose.trim();
+        if (trimmed.length > MAX_PURPOSE_LENGTH) {
+          errors.purpose = [`Keperluan meeting maksimal ${MAX_PURPOSE_LENGTH} karakter.`];
+        } else {
+          cleanPurpose = trimmed.length > 0 ? trimmed : null;
+        }
       }
     }
 
@@ -296,59 +354,22 @@ export function createBookingsRoutes(
         };
       }
 
-      // 2. Validate voucher (422)
+      // 2. Validate voucher via shared helper (422)
       let discount = 0;
       let appliedVoucherCode: string | null = null;
 
       if (normalizedVoucherCode) {
-        const voucher = db
-          .query<VoucherRow, [string, string]>(
-            'SELECT code, type, value, min_spend, quota, expires_at FROM vouchers WHERE sandbox_id = ? AND code = ?',
-          )
-          .get(sandboxId, normalizedVoucherCode);
-
-        if (!voucher) {
-          return {
-            ok: false,
-            status: 422,
-            message: 'Kode voucher tidak ditemukan.',
-            errors: { voucherCode: ['Kode voucher tidak ditemukan.'] },
-          };
+        const voucherResult = validateAndCalculateVoucher(
+          db,
+          sandboxId,
+          normalizedVoucherCode,
+          subtotal,
+        );
+        if (!voucherResult.ok) {
+          return voucherResult;
         }
-
-        if (new Date(voucher.expires_at).getTime() < Date.now()) {
-          return {
-            ok: false,
-            status: 422,
-            message: 'Voucher sudah kedaluwarsa.',
-            errors: { voucherCode: ['Voucher sudah kedaluwarsa.'] },
-          };
-        }
-
-        if (voucher.quota <= 0) {
-          return {
-            ok: false,
-            status: 422,
-            message: 'Kuota voucher sudah habis.',
-            errors: { voucherCode: ['Kuota voucher sudah habis.'] },
-          };
-        }
-
-        if (subtotal < voucher.min_spend) {
-          const msg = `Minimal transaksi untuk voucher ini ${formatRupiah(voucher.min_spend)}.`;
-          return {
-            ok: false,
-            status: 422,
-            message: msg,
-            errors: { voucherCode: [msg] },
-          };
-        }
-
-        discount =
-          voucher.type === 'PERCENT'
-            ? Math.floor((subtotal * voucher.value) / 100)
-            : Math.min(voucher.value, subtotal);
-        appliedVoucherCode = voucher.code;
+        discount = voucherResult.discount;
+        appliedVoucherCode = voucherResult.voucher.code;
       }
 
       const totalAmount = Math.max(0, subtotal - discount);
@@ -373,10 +394,12 @@ export function createBookingsRoutes(
         };
       }
 
+      const newWalletBalance = userRow.wallet_balance - totalAmount;
+
       // 4. Atomic wallet deduction + voucher quota decrement
       db.query(
-        'UPDATE users SET wallet_balance = wallet_balance - ? WHERE sandbox_id = ? AND id = ?',
-      ).run(totalAmount, sandboxId, authUser.id);
+        'UPDATE users SET wallet_balance = ? WHERE sandbox_id = ? AND id = ?',
+      ).run(newWalletBalance, sandboxId, authUser.id);
 
       if (appliedVoucherCode) {
         db.query(
@@ -384,28 +407,31 @@ export function createBookingsRoutes(
         ).run(sandboxId, appliedVoucherCode);
       }
 
-      // 5. Determine initial status by threshold
+      // 5. Determine initial status by threshold & insert booking + wallet ledger
       const status: BookingStatus =
         totalAmount >= APPROVAL_THRESHOLD ? 'PENDING_APPROVAL' : 'CONFIRMED';
 
       const bookingId = `bkg-${crypto.randomUUID()}`;
+      const bookingCode = `BK-${bookingId.replace(/^bkg?-/, '').slice(0, 6).toUpperCase()}`;
       const now = new Date().toISOString();
 
       db.query(
         `INSERT INTO bookings (
-           sandbox_id, id, space_id, user_id, date, start_time, end_time, attendees,
-           subtotal, discount, total_amount, voucher_code, status, rejection_reason,
+           sandbox_id, id, booking_code, space_id, user_id, date, start_time, end_time, attendees,
+           purpose, subtotal, discount, total_amount, voucher_code, status, rejection_reason,
            approved_by, created_at, updated_at
-         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, NULL, ?, ?)`,
+         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, NULL, ?, ?)`,
       ).run(
         sandboxId,
         bookingId,
+        bookingCode,
         space.id,
         authUser.id,
         cleanDate,
         cleanStartTime,
         cleanEndTime,
         parsedAttendees!,
+        cleanPurpose,
         subtotal,
         discount,
         totalAmount,
@@ -414,6 +440,17 @@ export function createBookingsRoutes(
         now,
         now,
       );
+
+      insertWalletTransaction(db, {
+        sandboxId,
+        userId: authUser.id,
+        bookingId,
+        type: 'BOOKING_DEBIT',
+        amount: -totalAmount,
+        balanceAfter: newWalletBalance,
+        description: `Booking ${bookingCode} — ${space.name}`,
+        createdAt: now,
+      });
 
       // 6. Create notifications
       if (status === 'CONFIRMED') {
@@ -523,21 +560,15 @@ export function createBookingsRoutes(
         `UPDATE bookings SET status = 'CANCELLED', updated_at = ? WHERE sandbox_id = ? AND id = ?`,
       ).run(now, sandboxId, booking.id);
 
-      // Refund wallet
-      db.query(
-        'UPDATE users SET wallet_balance = wallet_balance + ? WHERE sandbox_id = ? AND id = ?',
-      ).run(booking.totalAmount, sandboxId, booking.userId);
-
-      // Restore voucher quota if used
-      if (booking.voucherCode) {
-        db.query(
-          'UPDATE vouchers SET quota = quota + 1 WHERE sandbox_id = ? AND code = ?',
-        ).run(sandboxId, booking.voucherCode);
-      }
-
-      const refundCopy = booking.voucherCode
-        ? `Saldo ${formatRupiah(booking.totalAmount)} dan kuota voucher sudah dikembalikan.`
-        : `Saldo ${formatRupiah(booking.totalAmount)} sudah dikembalikan.`;
+      // Refund wallet, record ledger & restore voucher quota if used
+      const refundCopy = rollbackBookingPaymentAndVoucher(
+        db,
+        sandboxId,
+        booking,
+        'BOOKING_REFUND_CANCEL',
+        `Refund pembatalan ${booking.bookingCode} — ${booking.spaceName}`,
+        now,
+      );
 
       insertNotification(db, {
         sandboxId,
@@ -652,21 +683,15 @@ export function createBookingsRoutes(
          WHERE sandbox_id = ? AND id = ?`,
       ).run(cleanReason, authUser.id, now, sandboxId, booking.id);
 
-      // Refund wallet
-      db.query(
-        'UPDATE users SET wallet_balance = wallet_balance + ? WHERE sandbox_id = ? AND id = ?',
-      ).run(booking.totalAmount, sandboxId, booking.userId);
-
-      // Restore voucher quota if used
-      if (booking.voucherCode) {
-        db.query(
-          'UPDATE vouchers SET quota = quota + 1 WHERE sandbox_id = ? AND code = ?',
-        ).run(sandboxId, booking.voucherCode);
-      }
-
-      const refundCopy = booking.voucherCode
-        ? `Saldo ${formatRupiah(booking.totalAmount)} dan kuota voucher sudah dikembalikan.`
-        : `Saldo ${formatRupiah(booking.totalAmount)} sudah dikembalikan.`;
+      // Refund wallet, record ledger & restore voucher quota if used
+      const refundCopy = rollbackBookingPaymentAndVoucher(
+        db,
+        sandboxId,
+        booking,
+        'BOOKING_REFUND_REJECT',
+        `Refund penolakan ${booking.bookingCode} — ${booking.spaceName}`,
+        now,
+      );
 
       insertNotification(db, {
         sandboxId,

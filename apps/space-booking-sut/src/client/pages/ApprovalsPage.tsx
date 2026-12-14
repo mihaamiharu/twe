@@ -1,7 +1,13 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, Navigate } from 'react-router-dom';
-import { AlertCircle, Check, XCircle } from 'lucide-react';
-import { apiFetch, formatApiErrorMessage, formatRupiah, type BookingItem } from '../api';
+import { AlertCircle, Check, Eye, Search, XCircle } from 'lucide-react';
+import {
+  apiFetch,
+  formatApiErrorMessage,
+  formatDateTime,
+  formatRupiah,
+  type BookingItem,
+} from '../api';
 import { useAuth } from '../auth-context';
 import { Modal } from '../components/Modal';
 
@@ -12,9 +18,14 @@ export function ApprovalsPage() {
 
   const [allBookings, setAllBookings] = useState<BookingItem[]>([]);
   const [activeTab, setActiveTab] = useState<ApprovalTab>('PENDING');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [activeSearch, setActiveSearch] = useState('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
+
+  // Detail modal state
+  const [detailTarget, setDetailTarget] = useState<BookingItem | null>(null);
 
   // Reject modal state
   const [rejectTarget, setRejectTarget] = useState<BookingItem | null>(null);
@@ -22,12 +33,14 @@ export function ApprovalsPage() {
   const [rejectModalError, setRejectModalError] = useState<string | null>(null);
   const [rejecting, setRejecting] = useState(false);
 
-  const loadBookings = useCallback(async (showSpinner = false) => {
+  const loadBookings = useCallback(async (queryText: string, showSpinner = false) => {
     if (showSpinner) setLoading(true);
     setError(null);
+    const trimmed = queryText.trim();
+    const url = trimmed ? `/bookings?q=${encodeURIComponent(trimmed)}` : '/bookings';
     try {
-      const data = await apiFetch<{ items: BookingItem[] }>('/bookings');
-      setAllBookings(data.items);
+      const data = await apiFetch<{ items: BookingItem[] }>(url);
+      setAllBookings(Array.isArray(data?.items) ? data.items : []);
     } catch (err) {
       setError(formatApiErrorMessage(err, 'Gagal memuat antrean persetujuan.'));
     } finally {
@@ -40,7 +53,7 @@ export function ApprovalsPage() {
 
   useEffect(() => {
     if (!authLoading && userId && userRole === 'APPROVER') {
-      void loadBookings(true);
+      void loadBookings('', true);
     } else if (!authLoading) {
       setLoading(false);
     }
@@ -86,12 +99,25 @@ export function ApprovalsPage() {
     );
   }
 
+  const handleSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmed = searchQuery.trim();
+    setActiveSearch(trimmed);
+    void loadBookings(trimmed, true);
+  };
+
+  const handleResetSearch = () => {
+    setSearchQuery('');
+    setActiveSearch('');
+    void loadBookings('', true);
+  };
+
   const handleApprove = async (bookingId: string) => {
     setError(null);
     setBusyId(bookingId);
     try {
       await apiFetch<BookingItem>(`/bookings/${bookingId}/approve`, { method: 'POST' });
-      await Promise.all([loadBookings(), refreshNotifications()]);
+      await Promise.all([loadBookings(activeSearch), refreshNotifications()]);
       showToast('Booking disetujui (CONFIRMED).');
     } catch (err) {
       setError(formatApiErrorMessage(err, 'Gagal menyetujui booking.'));
@@ -133,7 +159,7 @@ export function ApprovalsPage() {
       });
       setRejectTarget(null);
       setRejectReason('');
-      await Promise.all([loadBookings(), refreshNotifications()]);
+      await Promise.all([loadBookings(activeSearch), refreshNotifications()]);
       showToast(
         usedVoucher
           ? 'Booking ditolak (REJECTED). Saldo, kuota voucher, dan slot sudah dikembalikan.'
@@ -180,6 +206,30 @@ export function ApprovalsPage() {
         </div>
       ) : null}
 
+      <section className="card" aria-label="Pencarian pengajuan" style={{ marginBottom: 20 }}>
+        <form onSubmit={handleSearchSubmit} className="approval-search-form" noValidate>
+          <div className="form-group" style={{ marginBottom: 0, flex: '1 1 280px' }}>
+            <label htmlFor="approval-search">Cari Pengajuan</label>
+            <input
+              id="approval-search"
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Cari kode booking, ruang, nama pemesan, atau keperluan..."
+            />
+          </div>
+          <div className="btn-row">
+            <button type="submit" className="btn btn-primary">
+              <Search size={15} aria-hidden="true" />
+              Cari
+            </button>
+            <button type="button" className="btn btn-secondary" onClick={handleResetSearch}>
+              Reset
+            </button>
+          </div>
+        </form>
+      </section>
+
       <div className="tabs-bar" role="tablist" aria-label="Tampilan daftar approval">
         <button
           type="button"
@@ -207,9 +257,11 @@ export function ApprovalsPage() {
         <p className="empty-state">Memuat antrean persetujuan...</p>
       ) : visibleRows.length === 0 ? (
         <p className="empty-state">
-          {activeTab === 'PENDING'
-            ? 'Belum ada booking yang menunggu persetujuan.'
-            : 'Belum ada booking yang diproses.'}
+          {activeSearch
+            ? 'Tidak ada pengajuan yang cocok dengan pencarian.'
+            : activeTab === 'PENDING'
+              ? 'Belum ada booking yang menunggu persetujuan.'
+              : 'Belum ada booking yang diproses.'}
         </p>
       ) : (
         <div className="table-wrap">
@@ -227,6 +279,11 @@ export function ApprovalsPage() {
               {visibleRows.map((booking) => (
                 <tr key={booking.id}>
                   <td>
+                    {booking.bookingCode ? (
+                      <div style={{ marginBottom: 4 }}>
+                        <span className="booking-code-pill tabular">{booking.bookingCode}</span>
+                      </div>
+                    ) : null}
                     <div style={{ fontWeight: 600 }}>{booking.userName}</div>
                     <div className="muted" style={{ fontSize: 12 }}>
                       {booking.userEmail}
@@ -243,6 +300,11 @@ export function ApprovalsPage() {
                     <div className="muted" style={{ fontSize: 12 }}>
                       {booking.attendees} peserta
                     </div>
+                    {booking.purpose ? (
+                      <div className="muted" style={{ fontSize: 12, marginTop: 4 }}>
+                        Keperluan: {booking.purpose}
+                      </div>
+                    ) : null}
                   </td>
                   <td>
                     <div className="price">{formatRupiah(booking.totalAmount)}</div>
@@ -261,32 +323,38 @@ export function ApprovalsPage() {
                     ) : null}
                   </td>
                   <td>
-                    {activeTab === 'PENDING' ? (
-                      <div className="btn-row">
-                        <button
-                          type="button"
-                          className="btn btn-primary btn-sm"
-                          disabled={busyId === booking.id}
-                          onClick={() => void handleApprove(booking.id)}
-                        >
-                          <Check size={14} aria-hidden="true" />
-                          Approve
-                        </button>
-                        <button
-                          type="button"
-                          className="btn btn-danger-outline btn-sm"
-                          disabled={busyId === booking.id}
-                          onClick={() => openRejectModal(booking)}
-                        >
-                          <XCircle size={14} aria-hidden="true" />
-                          Reject
-                        </button>
-                      </div>
-                    ) : (
-                      <span className="muted" style={{ fontSize: 12 }}>
-                        Selesai
-                      </span>
-                    )}
+                    <div className="btn-row">
+                      {activeTab === 'PENDING' ? (
+                        <>
+                          <button
+                            type="button"
+                            className="btn btn-primary btn-sm"
+                            disabled={busyId === booking.id}
+                            onClick={() => void handleApprove(booking.id)}
+                          >
+                            <Check size={14} aria-hidden="true" />
+                            Approve
+                          </button>
+                          <button
+                            type="button"
+                            className="btn btn-danger-outline btn-sm"
+                            disabled={busyId === booking.id}
+                            onClick={() => openRejectModal(booking)}
+                          >
+                            <XCircle size={14} aria-hidden="true" />
+                            Reject
+                          </button>
+                        </>
+                      ) : null}
+                      <button
+                        type="button"
+                        className="btn btn-secondary btn-sm"
+                        onClick={() => setDetailTarget(booking)}
+                      >
+                        <Eye size={14} aria-hidden="true" />
+                        Detail
+                      </button>
+                    </div>
                   </td>
                 </tr>
               ))}
@@ -294,6 +362,99 @@ export function ApprovalsPage() {
           </table>
         </div>
       )}
+
+      <Modal
+        open={Boolean(detailTarget)}
+        onClose={() => setDetailTarget(null)}
+        title="Detail Pengajuan Booking"
+        subtitle={
+          detailTarget
+            ? `${detailTarget.spaceName} · ${detailTarget.bookingCode || detailTarget.id}`
+            : undefined
+        }
+      >
+        {detailTarget ? (
+          <div>
+            <div className="summary-box">
+              {detailTarget.bookingCode ? (
+                <div className="summary-row">
+                  <span className="muted">Kode Booking</span>
+                  <strong className="tabular">{detailTarget.bookingCode}</strong>
+                </div>
+              ) : null}
+              <div className="summary-row">
+                <span className="muted">Status</span>
+                <span className={`badge badge-${detailTarget.status}`}>{detailTarget.status}</span>
+              </div>
+              <div className="summary-row">
+                <span className="muted">Pemesan</span>
+                <strong>
+                  {detailTarget.userName} ({detailTarget.userEmail})
+                </strong>
+              </div>
+              <div className="summary-row">
+                <span className="muted">Ruang</span>
+                <span>
+                  {detailTarget.spaceName} ({detailTarget.spaceCity})
+                </span>
+              </div>
+              <div className="summary-row">
+                <span className="muted">Jadwal</span>
+                <span className="tabular">
+                  {detailTarget.date} ({detailTarget.startTime}–{detailTarget.endTime})
+                </span>
+              </div>
+              <div className="summary-row">
+                <span className="muted">Peserta</span>
+                <span>{detailTarget.attendees} orang</span>
+              </div>
+              <div className="summary-row">
+                <span className="muted">Keperluan</span>
+                <span>{detailTarget.purpose || '—'}</span>
+              </div>
+              <div className="summary-row">
+                <span className="muted">Subtotal</span>
+                <span className="tabular">{formatRupiah(detailTarget.subtotal)}</span>
+              </div>
+              {detailTarget.discount > 0 ? (
+                <div className="summary-row">
+                  <span className="muted">Diskon ({detailTarget.voucherCode})</span>
+                  <span className="tabular" style={{ color: 'var(--success)' }}>
+                    -{formatRupiah(detailTarget.discount)}
+                  </span>
+                </div>
+              ) : null}
+              <div
+                className="summary-row"
+                style={{ borderTop: '1px solid var(--border)', paddingTop: 8, marginTop: 8 }}
+              >
+                <strong>Total Bayar</strong>
+                <strong className="price">{formatRupiah(detailTarget.totalAmount)}</strong>
+              </div>
+              <div className="summary-row">
+                <span className="muted">Diajukan pada</span>
+                <span className="tabular">{formatDateTime(detailTarget.createdAt)}</span>
+              </div>
+            </div>
+
+            {detailTarget.status === 'REJECTED' && detailTarget.rejectionReason ? (
+              <div className="rejection-box" style={{ marginBottom: 16 }}>
+                <strong>Alasan penolakan:</strong> {detailTarget.rejectionReason}
+              </div>
+            ) : null}
+
+            <div className="btn-row" style={{ justifyContent: 'flex-end' }}>
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={() => setDetailTarget(null)}
+              >
+                Tutup
+              </button>
+            </div>
+          </div>
+        ) : null}
+      </Modal>
 
       <Modal
         open={Boolean(rejectTarget)}
@@ -308,6 +469,12 @@ export function ApprovalsPage() {
         {rejectTarget ? (
           <form onSubmit={handleConfirmReject} noValidate>
             <div className="summary-box">
+              {rejectTarget.bookingCode ? (
+                <div className="summary-row">
+                  <span className="muted">Kode Booking</span>
+                  <strong className="tabular">{rejectTarget.bookingCode}</strong>
+                </div>
+              ) : null}
               <div className="summary-row">
                 <span className="muted">Jadwal</span>
                 <span className="tabular">

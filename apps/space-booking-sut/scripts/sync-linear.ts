@@ -6,7 +6,7 @@
  *
  * Syncs:
  * - 1 Project: "TWE Labs — Space Booking SUT (Batch 1)"
- * - 5 Project Documents (docs/linear/01..05-*.md)
+ * - 6 Project Documents (docs/linear/01..06-*.md)
  * - 6 Project Milestones (M1..M6)
  * - 20 Granular Issues (parsed from docs/linear/issues/M1..M6-*.md)
  */
@@ -69,6 +69,7 @@ const PROJECT_DOCS = [
     file: '04-web-ui-spec-and-locator-guide.md',
   },
   { title: '05 — Engineering Log & Release Notes', file: '05-engineering-log-and-release-notes.md' },
+  { title: '06 — QA Scenario Matrix (API + Web E2E)', file: '06-qa-scenario-matrix.md' },
 ];
 
 const MILESTONE_FILES = [
@@ -79,9 +80,19 @@ const MILESTONE_FILES = [
     name: 'M4 — Voucher, Wallet, Approval Flow & Notifications',
     file: 'M4-voucher-wallet-approval-notifications.md',
   },
-  { name: 'M5 — Semantic Web UI (4 Pages)', file: 'M5-semantic-web-ui.md' },
+  { name: 'M5 — Semantic Web UI (5 Pages)', file: 'M5-semantic-web-ui.md' },
   { name: 'M6 — QA Verification & Release', file: 'M6-qa-verification-and-release.md' },
 ];
+
+function getMilestonePrefix(name: string): string | null {
+  const match = name.match(/^(M\d+)\b/);
+  return match?.[1] ?? null;
+}
+
+function getIssuePrefix(title: string): string | null {
+  const match = title.match(/^(SUT-\d+)\b/);
+  return match?.[1] ?? null;
+}
 
 export interface ParsedIssue {
   title: string;
@@ -254,9 +265,9 @@ async function main() {
         project(id: $id) {
           id
           name
-          documents(first: 20) { nodes { id title } }
+          documents(first: 25) { nodes { id title } }
           projectMilestones(first: 20) { nodes { id name } }
-          issues(first: 50) { nodes { id title } }
+          issues(first: 100) { nodes { id title } }
         }
       }
     `,
@@ -269,7 +280,7 @@ async function main() {
     console.log(`Found existing Project: ${project.name}`);
   }
 
-  // 3. Sync 5 Project Documents
+  // 3. Sync Project Documents
   for (const doc of PROJECT_DOCS) {
     const content = fs.readFileSync(path.join(DOCS_DIR, doc.file), 'utf8');
     const existing = project.documents.nodes.find((d) => d.title === doc.title);
@@ -305,9 +316,14 @@ async function main() {
   const doneState = team.states.nodes.find((s) => s.type === 'completed');
   const todoState = team.states.nodes.find((s) => s.type === 'unstarted');
 
-  // 4. Sync 6 Milestones & 20 Issues
+  // 4. Sync 6 Milestones & 20 Issues (prefix matching prevents duplicates when titles evolve)
   for (const m of MILESTONE_FILES) {
-    let milestone = project.projectMilestones.nodes.find((pm) => pm.name === m.name);
+    const milestonePrefix = getMilestonePrefix(m.name);
+    let milestone = project.projectMilestones.nodes.find(
+      (pm) =>
+        pm.name === m.name ||
+        (milestonePrefix !== null && getMilestonePrefix(pm.name) === milestonePrefix),
+    );
     if (!milestone) {
       const created = await gql<{
         projectMilestoneCreate: { success: boolean; projectMilestone: { id: string; name: string } | null };
@@ -327,6 +343,22 @@ async function main() {
       }
       milestone = created.projectMilestoneCreate.projectMilestone;
       console.log(`  Created Milestone: ${milestone.name}`);
+    } else if (milestone.name !== m.name) {
+      const renamed = await gql<{ projectMilestoneUpdate: { success: boolean } }>(
+        `
+        mutation UpdateMilestone($id: String!, $input: ProjectMilestoneUpdateInput!) {
+          projectMilestoneUpdate(id: $id, input: $input) { success }
+        }
+      `,
+        { id: milestone.id, input: { name: m.name } },
+      );
+      if (!renamed.projectMilestoneUpdate.success) {
+        throw new Error(
+          `Gagal memperbarui Milestone "${m.name}" (projectMilestoneUpdate.success = false).`,
+        );
+      }
+      milestone = { ...milestone, name: m.name };
+      console.log(`  Renamed Milestone: ${milestone.name}`);
     } else {
       console.log(`  Found Milestone: ${milestone.name}`);
     }
@@ -337,7 +369,12 @@ async function main() {
     for (const issue of issues) {
       const stateId =
         issue.status.toLowerCase() === 'done' ? doneState?.id : todoState?.id;
-      const existingIssue = project.issues.nodes.find((i) => i.title === issue.title);
+      const issuePrefix = getIssuePrefix(issue.title);
+      const existingIssue = project.issues.nodes.find(
+        (i) =>
+          i.title === issue.title ||
+          (issuePrefix !== null && getIssuePrefix(i.title) === issuePrefix),
+      );
       if (existingIssue) {
         const updated = await gql<{ issueUpdate: { success: boolean } }>(
           `
@@ -348,6 +385,7 @@ async function main() {
           {
             id: existingIssue.id,
             input: {
+              title: issue.title,
               description: issue.description,
               projectMilestoneId: milestone.id,
               ...(stateId ? { stateId } : {}),

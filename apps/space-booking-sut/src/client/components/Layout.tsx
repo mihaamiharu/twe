@@ -5,7 +5,10 @@ import {
   Building2,
   CheckCircle2,
   ChevronDown,
+  Clock,
   LogOut,
+  MapPin,
+  ShieldCheck,
   Wallet,
   X,
 } from 'lucide-react';
@@ -91,9 +94,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
   };
 
   const recentNotifications = notifications.slice(0, 5);
+  const isSpacesActive =
+    location.pathname === '/spaces' || location.pathname.startsWith('/spaces/');
 
   return (
-    <>
+    <div className="app-shell">
       <header className="site-header">
         <div className="header-inner">
           <div className="brand-group">
@@ -102,16 +107,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 <Building2 size={18} />
               </span>
               <span>TWE Space</span>
-              <span className="brand-tag">Labs</span>
             </Link>
-            {sandboxId ? <span className="sandbox-pill">Sandbox: {sandboxId}</span> : null}
           </div>
 
           <nav className="main-nav" aria-label="Navigasi utama">
-            <Link
-              to="/spaces"
-              aria-current={location.pathname === '/spaces' ? 'page' : undefined}
-            >
+            <Link to="/spaces" aria-current={isSpacesActive ? 'page' : undefined}>
               Daftar Ruang
             </Link>
             {user?.role === 'MEMBER' ? (
@@ -130,7 +130,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 Approval
               </Link>
             ) : null}
-            <a href="/docs">API Docs</a>
           </nav>
 
           <div className="header-actions" ref={actionsRef}>
@@ -235,7 +234,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
                         <div className="muted" style={{ fontSize: 12 }}>
                           {user.email}
                         </div>
-                        <span className="sandbox-pill" style={{ display: 'inline-block', marginTop: 6 }}>
+                        <span
+                          className="sandbox-pill"
+                          style={{ display: 'inline-block', marginTop: 6 }}
+                        >
                           {user.role === 'APPROVER' ? 'Approver' : 'Member'}
                         </span>
                       </div>
@@ -270,6 +272,60 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
       <main className="page-container">{children}</main>
 
+      <footer className="site-footer">
+        <div className="footer-inner">
+          <div className="footer-grid">
+            <div className="footer-brand-col">
+              <div className="brand" style={{ marginBottom: 8 }}>
+                <span className="brand-icon" aria-hidden="true">
+                  <Building2 size={17} />
+                </span>
+                <span>TWE Space</span>
+              </div>
+              <p className="footer-desc">
+                Platform reservasi ruang kerja, meeting room, studio kreatif, dan auditorium
+                profesional untuk kebutuhan kolaborasi tim modern.
+              </p>
+            </div>
+
+            <div className="footer-col">
+              <h3>Kota Operasional & Jam Layanan</h3>
+              <ul className="footer-list">
+                <li>
+                  <MapPin size={14} aria-hidden="true" />
+                  <span>Jakarta · Bandung · Yogyakarta · Surabaya</span>
+                </li>
+                <li>
+                  <Clock size={14} aria-hidden="true" />
+                  <span>Senin–Minggu, 08:00–21:00 WIB</span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="footer-col">
+              <h3>Kebijakan & Developer</h3>
+              <p className="footer-policy">
+                <ShieldCheck size={14} aria-hidden="true" style={{ flexShrink: 0, marginTop: 2 }} />
+                <span>
+                  Pembatalan fleksibel: saldo wallet dan kuota voucher otomatis kembali jika booking
+                  dibatalkan atau ditolak.
+                </span>
+              </p>
+              <div className="footer-links">
+                <a href="/docs">API Docs</a>
+                <span aria-hidden="true">·</span>
+                <a href="/openapi.json">OpenAPI</a>
+              </div>
+            </div>
+          </div>
+
+          <div className="footer-bottom">
+            <span>© {new Date().getFullYear()} TWE Space. Seluruh hak cipta dilindungi.</span>
+            {sandboxId ? <span className="footer-sandbox">Sandbox: {sandboxId}</span> : null}
+          </div>
+        </div>
+      </footer>
+
       {toast ? (
         <div className="toast-container">
           <div role="status" className="toast">
@@ -286,6 +342,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </div>
         </div>
       ) : null}
-    </>
+    </div>
   );
 }

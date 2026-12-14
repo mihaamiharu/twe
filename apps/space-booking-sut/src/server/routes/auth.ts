@@ -1,6 +1,7 @@
 import type { Database } from 'bun:sqlite';
 import { Hono } from 'hono';
 import { hashPassword, verifyPassword } from '../crypto';
+import { insertWalletTransaction } from '../db';
 import { signAuthToken } from '../jwt';
 import { createRequireAuth, getAuthUserOrFail } from '../middleware';
 import { INITIAL_MEMBER_WALLET } from '../seed';
@@ -62,11 +63,26 @@ export function createAuthRoutes(db: Database): Hono<AppEnv> {
     const passwordHash = await hashPassword(rawPassword);
     const now = new Date().toISOString();
 
-    try {
+    const insertTx = db.transaction(() => {
       db.query(`
         INSERT INTO users (sandbox_id, id, name, email, password_hash, role, wallet_balance, created_at)
         VALUES (?, ?, ?, ?, ?, 'MEMBER', ?, ?)
       `).run(sandboxId, userId, cleanName, cleanEmail, passwordHash, INITIAL_MEMBER_WALLET, now);
+
+      insertWalletTransaction(db, {
+        sandboxId,
+        userId,
+        bookingId: null,
+        type: 'INITIAL_CREDIT',
+        amount: INITIAL_MEMBER_WALLET,
+        balanceAfter: INITIAL_MEMBER_WALLET,
+        description: 'Saldo awal pendaftaran Member',
+        createdAt: now,
+      });
+    });
+
+    try {
+      insertTx();
     } catch (err) {
       const errCode = (err as { code?: string })?.code;
       const errMsg = err instanceof Error ? err.message : String(err);

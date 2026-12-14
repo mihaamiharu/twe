@@ -1,5 +1,17 @@
 export type UserRole = 'MEMBER' | 'APPROVER';
 export type BookingStatus = 'PENDING_APPROVAL' | 'CONFIRMED' | 'REJECTED' | 'CANCELLED';
+export type VoucherType = 'PERCENT' | 'FIXED';
+export type SpaceSortOption =
+  | 'featured'
+  | 'price_asc'
+  | 'price_desc'
+  | 'capacity_desc'
+  | 'rating_desc';
+export type WalletTransactionType =
+  | 'INITIAL_CREDIT'
+  | 'BOOKING_DEBIT'
+  | 'BOOKING_REFUND_CANCEL'
+  | 'BOOKING_REFUND_REJECT';
 
 export interface PublicUser {
   id: string;
@@ -24,11 +36,27 @@ export interface SpaceItem {
   hourlyRate: number;
   facilities: string[];
   description: string;
+  category: string;
+  floor: string;
+  rating: number;
+  reviewCount: number;
+  operatingHours: string;
+  imageUrl: string;
+  cancellationPolicy: string;
   bookedSlots?: BookedSlot[];
+}
+
+export interface SpacesListResponse {
+  items: SpaceItem[];
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
 }
 
 export interface BookingItem {
   id: string;
+  bookingCode: string;
   spaceId: string;
   spaceName: string;
   spaceCity: string;
@@ -39,6 +67,7 @@ export interface BookingItem {
   startTime: string;
   endTime: string;
   attendees: number;
+  purpose: string | null;
   subtotal: number;
   discount: number;
   totalAmount: number;
@@ -48,6 +77,38 @@ export interface BookingItem {
   approvedBy: string | null;
   createdAt: string;
   updatedAt: string;
+}
+
+export interface VoucherPreviewResponse {
+  valid: boolean;
+  voucher: {
+    code: string;
+    type: VoucherType;
+    value: number;
+    minSpend: number;
+    remainingQuota: number;
+  };
+  hours: number;
+  subtotal: number;
+  discount: number;
+  totalAmount: number;
+  requiresApproval: boolean;
+}
+
+export interface WalletTransactionItem {
+  id: string;
+  userId: string;
+  bookingId: string | null;
+  type: WalletTransactionType;
+  amount: number;
+  balanceAfter: number;
+  description: string;
+  createdAt: string;
+}
+
+export interface WalletTransactionsResponse {
+  balance: number;
+  items: WalletTransactionItem[];
 }
 
 export interface NotificationItem {
@@ -134,6 +195,20 @@ export function setStoredToken(token: string | null): void {
 
 export function formatRupiah(amount: number): string {
   return `Rp ${amount.toLocaleString('id-ID')}`;
+}
+
+export function formatDateTime(isoString: string): string {
+  const date = new Date(isoString);
+  if (Number.isNaN(date.getTime())) {
+    return isoString;
+  }
+  return date.toLocaleString('id-ID', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  });
 }
 
 export function formatApiErrorMessage(err: unknown, fallback: string): string {

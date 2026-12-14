@@ -2,7 +2,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'bun:tes
 import type { Database } from 'bun:sqlite';
 import { createApp } from '../src/server/app';
 import { createDatabase } from '../src/server/db';
-import { SEED_PASSWORD } from '../src/server/seed';
+import { SEED_PASSWORD, SEED_SPACES } from '../src/server/seed';
 
 let db: Database;
 let app: ReturnType<typeof createApp>;
@@ -40,7 +40,11 @@ async function req(
   );
 
   const contentType = res.headers.get('content-type') ?? '';
-  const data = contentType.includes('application/json') ? await res.json() : await res.text();
+  const data = contentType.includes('application/json')
+    ? await res.json()
+    : contentType.startsWith('image/')
+      ? new Uint8Array(await res.arrayBuffer())
+      : await res.text();
   return { status: res.status, headers: res.headers, data };
 }
 
@@ -77,7 +81,11 @@ describe('System, OpenAPI & Content Negotiation', () => {
     const openapi = await req('/openapi.json');
     expect(openapi.status).toBe(200);
     expect(openapi.data.openapi).toBe('3.0.3');
+    expect(openapi.data.info.version).toBe('2.0.0');
     expect(openapi.data.paths['/bookings']).toBeDefined();
+    expect(openapi.data.paths['/spaces/{id}']).toBeDefined();
+    expect(openapi.data.paths['/vouchers/preview']).toBeDefined();
+    expect(openapi.data.paths['/wallet/transactions']).toBeDefined();
     expect(openapi.data.paths['/health'].get.parameters).toEqual(
       expect.arrayContaining([expect.objectContaining({ name: 'X-Sandbox-Id', in: 'header' })]),
     );
@@ -109,7 +117,7 @@ describe('System, OpenAPI & Content Negotiation', () => {
     expect(invalid.data.errors['X-Sandbox-Id']).toBeDefined();
   });
 
-  test('GET /spaces serves JSON for API clients and HTML for browser navigation', async () => {
+  test('GET /spaces and /spaces/:id serve JSON for API clients and HTML for browser navigation', async () => {
     const apiRes = await req('/spaces', { headers: { Accept: '*/*' } });
     expect(apiRes.status).toBe(200);
     expect(Array.isArray(apiRes.data.items)).toBe(true);
@@ -120,6 +128,38 @@ describe('System, OpenAPI & Content Negotiation', () => {
     expect(htmlRes.status).toBe(200);
     expect(htmlRes.headers.get('content-type')).toContain('text/html');
     expect(String(htmlRes.data)).toContain(`content="${SANDBOX}"`);
+
+    const detailHtmlRes = await req('/spaces/space-jkt-merdeka', {
+      headers: { Accept: 'text/html,application/xhtml+xml', 'Sec-Fetch-Mode': 'navigate' },
+    });
+    expect(detailHtmlRes.status).toBe(200);
+    expect(detailHtmlRes.headers.get('content-type')).toContain('text/html');
+    expect(String(detailHtmlRes.data)).toContain(`content="${SANDBOX}"`);
+  });
+
+  test('GET /images/spaces/:file serves WebP images (200) and blocks path traversal (404)', async () => {
+    const imgRes = await req('/images/spaces/space-jkt-merdeka.webp');
+    expect(imgRes.status).toBe(200);
+    expect(imgRes.headers.get('content-type')).toContain('image/webp');
+    expect(imgRes.data).toBeInstanceOf(Uint8Array);
+    const bytes = imgRes.data as Uint8Array;
+    expect(bytes.byteLength).toBeGreaterThan(100);
+    expect(new TextDecoder().decode(bytes.slice(0, 4))).toBe('RIFF');
+    expect(new TextDecoder().decode(bytes.slice(8, 12))).toBe('WEBP');
+
+    const missingImg = await req('/images/spaces/tidak-ada.webp');
+    expect(missingImg.status).toBe(404);
+
+    const traversalPaths = [
+      '/images/spaces/%2e%2e/%2e%2e/package.json',
+      '/images/spaces/..%2f..%2fsrc/server/index.ts',
+      '/images/spaces/space-jkt-merdeka.webp%00.png',
+      '/images/spaces/../../package.json',
+    ];
+    for (const badPath of traversalPaths) {
+      const res = await req(badPath);
+      expect(res.status).toBe(404);
+    }
   });
 });
 
@@ -194,7 +234,125 @@ describe('Auth & RBAC (200, 201, 401, 403, 409, 422)', () => {
 });
 
 describe('Spaces Catalog & Filters', () => {
-  test('GET /spaces supports city, minCapacity, date, q and returns 422 on invalid query', async () => {
+  test('GET /spaces without pagination returns all 12 seeded spaces across 4 cities with metadata', async () => {
+    const res = await req('/spaces');
+    expect(res.status).toBe(200);
+    expect(res.data.total).toBe(12);
+    expect(res.data.page).toBe(1);
+    expect(res.data.limit).toBe(12);
+    expect(res.data.totalPages).toBe(1);
+    expect(res.data.items).toHaveLength(12);
+
+    const cities = new Set(res.data.items.map((s: any) => s.city));
+    expect(cities).toEqual(new Set(['Jakarta', 'Bandung', 'Yogyakarta', 'Surabaya']));
+
+    for (const space of res.data.items) {
+      expect(typeof space.category).toBe('string');
+      expect(typeof space.floor).toBe('string');
+      expect(typeof space.rating).toBe('number');
+      expect(typeof space.reviewCount).toBe('number');
+      expect(typeof space.operatingHours).toBe('string');
+      expect(space.imageUrl).toMatch(/^\/images\/spaces\/.+\.webp$/);
+      expect(typeof space.cancellationPolicy).toBe('string');
+      expect(space.bookedSlots).toBeUndefined();
+    }
+  });
+
+  test('GET /spaces supports category, multi-facility (comma & repeated), sort, and page/limit slicing + 422 validation', async () => {
+    // Category filter (case-insensitive)
+    const studios = await req('/spaces?category=creative%20studio');
+    expect(studios.status).toBe(200);
+    expect(studios.data.total).toBe(3);
+    expect(studios.data.items.every((s: any) => s.category === 'Creative Studio')).toBe(true);
+
+    // Multi-facility filter: comma-separated vs repeated query
+    const facComma = await req('/spaces?facility=Whiteboard,Smart%20TV');
+    const facRepeated = await req('/spaces?facility=Whiteboard&facility=Smart%20TV');
+    expect(facComma.status).toBe(200);
+    expect(facRepeated.status).toBe(200);
+    expect(facComma.data.total).toBe(3);
+    expect(facComma.data.items.map((s: any) => s.id)).toEqual(
+      facRepeated.data.items.map((s: any) => s.id),
+    );
+    for (const space of facComma.data.items) {
+      expect(space.facilities).toContain('Whiteboard');
+      expect(space.facilities).toContain('Smart TV');
+    }
+
+    // Sorting modes
+    const featured = await req('/spaces?sort=featured');
+    expect(featured.status).toBe(200);
+    expect(featured.data.items.map((s: any) => s.id)).toEqual(SEED_SPACES.map((s) => s.id));
+
+    const priceAsc = await req('/spaces?sort=price_asc');
+    expect(priceAsc.status).toBe(200);
+    expect(priceAsc.data.items[0].id).toBe('space-jog-malioboro');
+    expect(priceAsc.data.items[11].id).toBe('space-jkt-sudirman');
+    const ascRates = priceAsc.data.items.map((s: any) => s.hourlyRate);
+    expect(ascRates).toEqual([...ascRates].sort((a, b) => a - b));
+
+    const priceDesc = await req('/spaces?sort=price_desc');
+    expect(priceDesc.status).toBe(200);
+    expect(priceDesc.data.items[0].id).toBe('space-jkt-sudirman');
+    expect(priceDesc.data.items[11].id).toBe('space-jog-malioboro');
+    const descRates = priceDesc.data.items.map((s: any) => s.hourlyRate);
+    expect(descRates).toEqual([...descRates].sort((a, b) => b - a));
+
+    const capacityDesc = await req('/spaces?sort=capacity_desc');
+    expect(capacityDesc.status).toBe(200);
+    expect(capacityDesc.data.items[0].capacity).toBe(20);
+    const caps = capacityDesc.data.items.map((s: any) => s.capacity);
+    expect(caps).toEqual([...caps].sort((a, b) => b - a));
+
+    const ratingDesc = await req('/spaces?sort=rating_desc');
+    expect(ratingDesc.status).toBe(200);
+    expect(ratingDesc.data.items[0].id).toBe('space-jkt-sudirman');
+    const ratings = ratingDesc.data.items.map((s: any) => s.rating);
+    expect(ratings).toEqual([...ratings].sort((a, b) => b - a));
+
+    // Pagination slicing
+    const page1 = await req('/spaces?page=1&limit=6');
+    expect(page1.status).toBe(200);
+    expect(page1.data).toMatchObject({ total: 12, page: 1, limit: 6, totalPages: 2 });
+    expect(page1.data.items).toHaveLength(6);
+
+    const page2DefaultLimit = await req('/spaces?page=2');
+    expect(page2DefaultLimit.status).toBe(200);
+    expect(page2DefaultLimit.data).toMatchObject({ total: 12, page: 2, limit: 6, totalPages: 2 });
+    expect(page2DefaultLimit.data.items).toHaveLength(6);
+
+    const p1Ids = new Set(page1.data.items.map((s: any) => s.id));
+    expect(page2DefaultLimit.data.items.every((s: any) => !p1Ids.has(s.id))).toBe(true);
+
+    const page3Custom = await req('/spaces?page=3&limit=5');
+    expect(page3Custom.status).toBe(200);
+    expect(page3Custom.data).toMatchObject({ total: 12, page: 3, limit: 5, totalPages: 3 });
+    expect(page3Custom.data.items).toHaveLength(2);
+
+    const outOfRangePage = await req('/spaces?page=99&limit=6');
+    expect(outOfRangePage.status).toBe(200);
+    expect(outOfRangePage.data).toMatchObject({ total: 12, page: 99, limit: 6, totalPages: 2 });
+    expect(outOfRangePage.data.items).toHaveLength(0);
+
+    // Invalid sort, page, limit -> 422
+    const badSort = await req('/spaces?sort=most_popular');
+    expect(badSort.status).toBe(422);
+    expect(badSort.data.errors.sort).toBeDefined();
+
+    for (const invalidPage of ['0', '-2', 'abc']) {
+      const badPage = await req(`/spaces?page=${invalidPage}`);
+      expect(badPage.status).toBe(422);
+      expect(badPage.data.errors.page).toBeDefined();
+    }
+
+    for (const invalidLimit of ['0', '51', 'xyz']) {
+      const badLimit = await req(`/spaces?limit=${invalidLimit}`);
+      expect(badLimit.status).toBe(422);
+      expect(badLimit.data.errors.limit).toBeDefined();
+    }
+  });
+
+  test('GET /spaces supports city, minCapacity, date, q and GET /spaces/:id supports ?date= bookedSlots & 422/404', async () => {
     const jkt = await req('/spaces?city=Jakarta&minCapacity=10');
     expect(jkt.status).toBe(200);
     expect(jkt.data.items).toHaveLength(1);
@@ -214,6 +372,39 @@ describe('Spaces Catalog & Filters', () => {
     const detail = await req('/spaces/space-jkt-merdeka');
     expect(detail.status).toBe(200);
     expect(detail.data.name).toBe('Ruang Merdeka');
+    expect(detail.data.category).toBe('Meeting Room');
+    expect(detail.data.floor).toBe('Lantai 12');
+    expect(detail.data.imageUrl).toBe('/images/spaces/space-jkt-merdeka.webp');
+    expect(detail.data.bookedSlots).toBeUndefined();
+
+    // Seed booking & inspect bookedSlots via GET /spaces/:id?date=
+    const member1 = await login('member1@twe.test');
+    const created = await req('/bookings', {
+      method: 'POST',
+      token: member1.token,
+      body: {
+        spaceId: 'space-jkt-merdeka',
+        date: FUTURE_DATE,
+        startTime: '10:00',
+        endTime: '12:00',
+        attendees: 4,
+      },
+    });
+    expect(created.status).toBe(201);
+
+    const detailWithDate = await req(`/spaces/space-jkt-merdeka?date=${FUTURE_DATE}`);
+    expect(detailWithDate.status).toBe(200);
+    expect(detailWithDate.data.bookedSlots).toEqual([
+      { startTime: '10:00', endTime: '12:00', status: 'CONFIRMED' },
+    ]);
+
+    const detailOtherDate = await req('/spaces/space-jkt-merdeka?date=2028-06-16');
+    expect(detailOtherDate.status).toBe(200);
+    expect(detailOtherDate.data.bookedSlots).toEqual([]);
+
+    const badDetailDate = await req('/spaces/space-jkt-merdeka?date=2028-02-30');
+    expect(badDetailDate.status).toBe(422);
+    expect(badDetailDate.data.errors.date).toBeDefined();
 
     const missing = await req('/spaces/space-tidak-ada');
     expect(missing.status).toBe(404);
@@ -736,5 +927,393 @@ describe('Bookings, Vouchers (5 DDT), Double-Booking, IDOR, Approval & Rollback'
     });
     expect(exhausted.status).toBe(422);
     expect(exhausted.data.message.toLowerCase()).toContain('habis');
+  });
+
+  test('POST /vouchers/preview: 401 guest, 404 missing space, 422 validation & 4 DDT negative cases, 200 HEMAT20 non-mutating', async () => {
+    // 401 guest
+    const guestRes = await req('/vouchers/preview', {
+      method: 'POST',
+      body: {
+        spaceId: 'space-jkt-merdeka',
+        startTime: '09:00',
+        endTime: '11:00',
+        voucherCode: 'HEMAT20',
+      },
+    });
+    expect(guestRes.status).toBe(401);
+
+    const member1 = await login('member1@twe.test');
+
+    // 404 missing space
+    const missingSpace = await req('/vouchers/preview', {
+      method: 'POST',
+      token: member1.token,
+      body: {
+        spaceId: 'space-tidak-ada',
+        startTime: '09:00',
+        endTime: '11:00',
+        voucherCode: 'HEMAT20',
+      },
+    });
+    expect(missingSpace.status).toBe(404);
+
+    // 422 invalid time range & missing voucherCode
+    const badTime = await req('/vouchers/preview', {
+      method: 'POST',
+      token: member1.token,
+      body: {
+        spaceId: 'space-jkt-merdeka',
+        startTime: '14:00',
+        endTime: '11:00',
+        voucherCode: 'HEMAT20',
+      },
+    });
+    expect(badTime.status).toBe(422);
+    expect(badTime.data.errors.endTime).toBeDefined();
+
+    const emptyCode = await req('/vouchers/preview', {
+      method: 'POST',
+      token: member1.token,
+      body: {
+        spaceId: 'space-jkt-merdeka',
+        startTime: '09:00',
+        endTime: '11:00',
+        voucherCode: '   ',
+      },
+    });
+    expect(emptyCode.status).toBe(422);
+    expect(emptyCode.data.errors.voucherCode).toBeDefined();
+
+    // 200 valid HEMAT20 (below threshold)
+    const validLow = await req('/vouchers/preview', {
+      method: 'POST',
+      token: member1.token,
+      body: {
+        spaceId: 'space-jkt-merdeka',
+        startTime: '09:00',
+        endTime: '11:00',
+        voucherCode: 'hemat20',
+      },
+    });
+    expect(validLow.status).toBe(200);
+    expect(validLow.data).toEqual({
+      valid: true,
+      voucher: {
+        code: 'HEMAT20',
+        type: 'PERCENT',
+        value: 20,
+        minSpend: 200_000,
+        remainingQuota: 5,
+      },
+      hours: 2,
+      subtotal: 300_000,
+      discount: 60_000,
+      totalAmount: 240_000,
+      requiresApproval: false,
+    });
+
+    // 200 valid HEMAT20 (above threshold -> requiresApproval true)
+    const validHigh = await req('/vouchers/preview', {
+      method: 'POST',
+      token: member1.token,
+      body: {
+        spaceId: 'space-jkt-sudirman',
+        startTime: '09:00',
+        endTime: '11:00',
+        voucherCode: 'HEMAT20',
+      },
+    });
+    expect(validHigh.status).toBe(200);
+    expect(validHigh.data.totalAmount).toBe(560_000);
+    expect(validHigh.data.requiresApproval).toBe(true);
+
+    // 4 DDT negative cases -> 422
+    const invalidCases = [
+      { code: 'EXPIRED10', expectedMsg: 'kedaluwarsa' },
+      { code: 'HABIS50', expectedMsg: 'habis' },
+      { code: 'MIN1JT', expectedMsg: 'Minimal transaksi' },
+      { code: 'TIDAKADA', expectedMsg: 'tidak ditemukan' },
+    ];
+    for (const tc of invalidCases) {
+      const res = await req('/vouchers/preview', {
+        method: 'POST',
+        token: member1.token,
+        body: {
+          spaceId: 'space-jkt-merdeka',
+          startTime: '09:00',
+          endTime: '11:00',
+          voucherCode: tc.code,
+        },
+      });
+      expect(res.status).toBe(422);
+      expect(res.data.message.toLowerCase()).toContain(tc.expectedMsg.toLowerCase());
+      expect(res.data.errors.voucherCode).toBeDefined();
+    }
+
+    // Confirm wallet and quota remained untouched after all previews
+    const me = await req('/auth/me', { token: member1.token });
+    expect(me.data.user.walletBalance).toBe(1_000_000);
+
+    const previewAgain = await req('/vouchers/preview', {
+      method: 'POST',
+      token: member1.token,
+      body: {
+        spaceId: 'space-jkt-merdeka',
+        startTime: '09:00',
+        endTime: '11:00',
+        voucherCode: 'HEMAT20',
+      },
+    });
+    expect(previewAgain.status).toBe(200);
+    expect(previewAgain.data.voucher.remainingQuota).toBe(5);
+  });
+
+  test('POST /bookings generates bookingCode (BK-...) and validates optional purpose (max 200 chars)', async () => {
+    const member1 = await login('member1@twe.test');
+
+    // Without purpose -> null, bookingCode BK-...
+    const noPurpose = await req('/bookings', {
+      method: 'POST',
+      token: member1.token,
+      body: {
+        spaceId: 'space-jog-malioboro',
+        date: FUTURE_DATE,
+        startTime: '09:00',
+        endTime: '10:00',
+        attendees: 2,
+      },
+    });
+    expect(noPurpose.status).toBe(201);
+    expect(noPurpose.data.bookingCode).toMatch(/^BK-[A-F0-9]{6}$/);
+    expect(noPurpose.data.purpose).toBeNull();
+
+    // With purpose trimmed + exactly 200 chars -> 201
+    const maxPurpose = 'P'.repeat(200);
+    const withPurpose = await req('/bookings', {
+      method: 'POST',
+      token: member1.token,
+      body: {
+        spaceId: 'space-jog-malioboro',
+        date: FUTURE_DATE,
+        startTime: '10:00',
+        endTime: '11:00',
+        attendees: 2,
+        purpose: `  ${maxPurpose}  `,
+      },
+    });
+    expect(withPurpose.status).toBe(201);
+    expect(withPurpose.data.bookingCode).toMatch(/^BK-[A-F0-9]{6}$/);
+    expect(withPurpose.data.purpose).toBe(maxPurpose);
+
+    // >200 chars -> 422
+    const tooLong = await req('/bookings', {
+      method: 'POST',
+      token: member1.token,
+      body: {
+        spaceId: 'space-jog-malioboro',
+        date: FUTURE_DATE,
+        startTime: '11:00',
+        endTime: '12:00',
+        attendees: 2,
+        purpose: 'P'.repeat(201),
+      },
+    });
+    expect(tooLong.status).toBe(422);
+    expect(tooLong.data.errors.purpose).toBeDefined();
+
+    // Non-string purpose -> 422
+    const nonString = await req('/bookings', {
+      method: 'POST',
+      token: member1.token,
+      body: {
+        spaceId: 'space-jog-malioboro',
+        date: FUTURE_DATE,
+        startTime: '11:00',
+        endTime: '12:00',
+        attendees: 2,
+        purpose: 12345,
+      },
+    });
+    expect(nonString.status).toBe(422);
+    expect(nonString.data.errors.purpose).toBeDefined();
+  });
+
+  test('GET /wallet/transactions: 401 guest, INITIAL_CREDIT on seed & register, DEBIT, REFUND_CANCEL, REFUND_REJECT & balanceAfter', async () => {
+    // 401 guest
+    expect((await req('/wallet/transactions')).status).toBe(401);
+
+    // New registered user starts with INITIAL_CREDIT (+1,000,000)
+    const regRes = await req('/auth/register', {
+      method: 'POST',
+      body: { name: 'Rina Ledger', email: 'rina-ledger@twe.test', password: 'Password123!' },
+    });
+    expect(regRes.status).toBe(201);
+    const regLedger = await req('/wallet/transactions', { token: regRes.data.token });
+    expect(regLedger.status).toBe(200);
+    expect(regLedger.data.balance).toBe(1_000_000);
+    expect(regLedger.data.items).toHaveLength(1);
+    expect(regLedger.data.items[0]).toMatchObject({
+      type: 'INITIAL_CREDIT',
+      amount: 1_000_000,
+      balanceAfter: 1_000_000,
+      bookingId: null,
+    });
+
+    // Seeded member1 also has INITIAL_CREDIT
+    const member1 = await login('member1@twe.test');
+    const approver = await login('approver@twe.test');
+    const initLedger = await req('/wallet/transactions', { token: member1.token });
+    expect(initLedger.status).toBe(200);
+    expect(initLedger.data.balance).toBe(1_000_000);
+    expect(initLedger.data.items).toHaveLength(1);
+    expect(initLedger.data.items[0].type).toBe('INITIAL_CREDIT');
+
+    // Booking 1 (240k CONFIRMED) -> Cancel (refund 240k)
+    const b1 = await req('/bookings', {
+      method: 'POST',
+      token: member1.token,
+      body: {
+        spaceId: 'space-jkt-merdeka',
+        date: FUTURE_DATE,
+        startTime: '09:00',
+        endTime: '11:00',
+        attendees: 3,
+        voucherCode: 'HEMAT20',
+      },
+    });
+    expect(b1.status).toBe(201);
+
+    const cancelRes = await req(`/bookings/${b1.data.id}/cancel`, {
+      method: 'POST',
+      token: member1.token,
+    });
+    expect(cancelRes.status).toBe(200);
+
+    // Booking 2 (560k PENDING_APPROVAL) -> Reject (refund 560k)
+    const b2 = await req('/bookings', {
+      method: 'POST',
+      token: member1.token,
+      body: {
+        spaceId: 'space-jkt-sudirman',
+        date: FUTURE_DATE,
+        startTime: '13:00',
+        endTime: '15:00',
+        attendees: 10,
+        voucherCode: 'HEMAT20',
+      },
+    });
+    expect(b2.status).toBe(201);
+
+    const rejectRes = await req(`/bookings/${b2.data.id}/reject`, {
+      method: 'POST',
+      token: approver.token,
+      body: { reason: 'Ruang dipakai townhall' },
+    });
+    expect(rejectRes.status).toBe(200);
+
+    const finalLedger = await req('/wallet/transactions', { token: member1.token });
+    expect(finalLedger.status).toBe(200);
+    expect(finalLedger.data.balance).toBe(1_000_000);
+    expect(finalLedger.data.items).toHaveLength(5);
+
+    // Ordered newest first
+    expect(finalLedger.data.items.map((tx: any) => tx.type)).toEqual([
+      'BOOKING_REFUND_REJECT',
+      'BOOKING_DEBIT',
+      'BOOKING_REFUND_CANCEL',
+      'BOOKING_DEBIT',
+      'INITIAL_CREDIT',
+    ]);
+    expect(finalLedger.data.items[0]).toMatchObject({
+      bookingId: b2.data.id,
+      amount: 560_000,
+      balanceAfter: 1_000_000,
+    });
+    expect(finalLedger.data.items[1]).toMatchObject({
+      bookingId: b2.data.id,
+      amount: -560_000,
+      balanceAfter: 440_000,
+    });
+    expect(finalLedger.data.items[2]).toMatchObject({
+      bookingId: b1.data.id,
+      amount: 240_000,
+      balanceAfter: 1_000_000,
+    });
+    expect(finalLedger.data.items[3]).toMatchObject({
+      bookingId: b1.data.id,
+      amount: -240_000,
+      balanceAfter: 760_000,
+    });
+    expect(finalLedger.data.items[3].description).toContain(b1.data.bookingCode);
+    expect(finalLedger.data.items[4]).toMatchObject({
+      bookingId: null,
+      amount: 1_000_000,
+      balanceAfter: 1_000_000,
+    });
+  });
+
+  test('GET /bookings?q=... filters by bookingCode, purpose, spaceName/city, and user without leaking other member data', async () => {
+    const member1 = await login('member1@twe.test');
+    const member2 = await login('member2@twe.test');
+    const approver = await login('approver@twe.test');
+
+    const b1 = await req('/bookings', {
+      method: 'POST',
+      token: member1.token,
+      body: {
+        spaceId: 'space-jkt-sudirman',
+        date: FUTURE_DATE,
+        startTime: '09:00',
+        endTime: '11:00',
+        attendees: 10,
+        purpose: 'Townhall Engineering Q4',
+      },
+    });
+    expect(b1.status).toBe(201);
+
+    const b2 = await req('/bookings', {
+      method: 'POST',
+      token: member2.token,
+      body: {
+        spaceId: 'space-bdg-braga',
+        date: FUTURE_DATE,
+        startTime: '13:00',
+        endTime: '15:00',
+        attendees: 6,
+        purpose: 'Review Kontrak Vendor',
+      },
+    });
+    expect(b2.status).toBe(201);
+
+    // MEMBER scoped search by purpose (case-insensitive)
+    const m1Purpose = await req('/bookings?q=townhall', { token: member1.token });
+    expect(m1Purpose.status).toBe(200);
+    expect(m1Purpose.data.items).toHaveLength(1);
+    expect(m1Purpose.data.items[0].id).toBe(b1.data.id);
+
+    // MEMBER cannot see member2's booking via ?q=
+    const m1Isolated = await req('/bookings?q=Vendor', { token: member1.token });
+    expect(m1Isolated.status).toBe(200);
+    expect(m1Isolated.data.items).toHaveLength(0);
+
+    // APPROVER search by bookingCode, userName, city, and combined with status
+    const byCode = await req(`/bookings?q=${encodeURIComponent(b2.data.bookingCode)}`, {
+      token: approver.token,
+    });
+    expect(byCode.status).toBe(200);
+    expect(byCode.data.items).toHaveLength(1);
+    expect(byCode.data.items[0].id).toBe(b2.data.id);
+
+    const byUser = await req('/bookings?q=Siti', { token: approver.token });
+    expect(byUser.status).toBe(200);
+    expect(byUser.data.items).toHaveLength(1);
+    expect(byUser.data.items[0].userEmail).toBe('member2@twe.test');
+
+    const byCityAndStatus = await req('/bookings?status=PENDING_APPROVAL&q=Bandung', {
+      token: approver.token,
+    });
+    expect(byCityAndStatus.status).toBe(200);
+    expect(byCityAndStatus.data.items).toHaveLength(1);
+    expect(byCityAndStatus.data.items[0].spaceId).toBe('space-bdg-braga');
   });
 });

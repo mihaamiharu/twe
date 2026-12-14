@@ -12,16 +12,17 @@
 Sebagai **QA & Developer**, saya ingin aplikasi Space Booking SUT berjalan dalam satu server same-origin (API + Web UI + Swagger UI) dengan skema database terisolasi per `sandbox_id` agar mudah dijalankan lokal maupun dideploy tanpa masalah CORS.
 
 ### Business Rules & Edge Cases
-- Semua tabel data dinamis (`users`, `spaces`, `vouchers`, `bookings`, `notifications`) wajib menyertakan kolom `sandbox_id` sebagai bagian dari primary key/unique constraint.
+- Semua tabel data dinamis (`users`, `spaces`, `vouchers`, `bookings`, `wallet_transactions`, `notifications`) wajib menyertakan kolom `sandbox_id` sebagai bagian dari primary key/unique constraint.
 - Format respon error global konsisten dalam JSON: `{ "message": string, "errors"?: Record<string, string[]> }`.
 - JSON body malformed pada request `POST`/`PATCH` menghasilkan `422` (atau `400`) dengan pesan error JSON yang konsisten, tidak pernah crash `500`.
-- Content negotiation pada `GET /spaces` dan `GET /bookings` membedakan navigasi browser (`text/html`) vs API call (`application/json` / `*/*`).
+- Content negotiation pada `GET /spaces`, `GET /spaces/:id`, dan `GET /bookings` membedakan navigasi browser (`text/html`) vs API call (`application/json` / `*/*`).
+- Gambar katalog ruang lokal disajikan dari `GET /images/*` (`.webp`) dengan proteksi *path traversal* (`404`).
 
 ### Acceptance Criteria (Given / When / Then)
 - **Happy Path:**
   - **Given** server Space Booking SUT dijalankan pada port konfigurasi (`4000`)
   - **When** tabel SQLite diinisialisasi saat startup
-  - **Then** seluruh tabel (`sandboxes`, `users`, `spaces`, `vouchers`, `bookings`, `notifications`) terbuat otomatis dengan indeks `sandbox_id` dan WAL mode aktif.
+  - **Then** seluruh tabel (`sandboxes`, `users`, `spaces`, `vouchers`, `bookings`, `wallet_transactions`, `notifications`) terbuat otomatis (dan kolom v2.0 bermigrasi idempoten via `ensureColumn`) dengan indeks `sandbox_id` serta WAL mode aktif.
 - **Negative / Validation Cases:**
   - **Given** client mengirim body JSON rusak ke endpoint `POST`
   - **When** server mem-parse payload
@@ -38,7 +39,7 @@ Sebagai **QA & Developer**, saya ingin aplikasi Space Booking SUT berjalan dalam
 - Uji request API memakai `Accept: */*` (default Playwright `APIRequestContext`) dan `Accept: application/json`.
 
 ### Completion Note
-Implementasi selesai pada `apps/space-booking-sut/src/server/app.ts`, `db.ts`, dan `index.ts`. SQLite WAL aktif dengan composite PK `(sandbox_id, id/code)` di semua tabel dinamis, format error JSON konsisten, dan content negotiation same-origin pada `/spaces` & `/bookings`. Terverifikasi di `tests/api.test.ts`.
+Implementasi selesai pada `apps/space-booking-sut/src/server/app.ts`, `db.ts`, dan `index.ts` (diperbarui di v2.0.0). SQLite WAL aktif dengan composite PK `(sandbox_id, id/code)` pada `users`, `spaces`, `vouchers`, `bookings`, `wallet_transactions`, dan `notifications`, migrasi idempoten `ensureColumn`, static asset `/images/*` + proteksi *path traversal*, format error JSON konsisten, serta content negotiation same-origin pada `/spaces`, `/spaces/:id`, dan `/bookings`. Terverifikasi di `tests/api.test.ts`.
 
 ---
 
@@ -92,8 +93,9 @@ Sebagai **QA Engineer yang menjalankan test paralel**, saya ingin setiap worker/
 - Jika header `X-Sandbox-Id` tidak dikirim atau kosong, nilai default adalah `"default"`.
 - Karakter valid `X-Sandbox-Id`: `^[a-zA-Z0-9._-]{1,64}$`; jika tidak valid → `422`.
 - Sandbox yang belum pernah diakses akan di-seed otomatis (*lazy auto-seed*) pada request pertama.
-- `POST /testing/reset` hanya menghapus dan men-seed ulang baris dengan `sandbox_id` pemanggil; data milik sandbox lain (`sb-1` vs `sb-2`) tidak boleh tersentuh sama sekali.
-- Data seed deterministik mencakup: 3 akun (`member1@twe.test`, `member2@twe.test`, `approver@twe.test`), 5 ruang di 3 kota, dan 5 skenario voucher (`HEMAT20`, `EXPIRED10`, `HABIS50`, `MIN1JT`, plus `TIDAKADA` yang sengaja tidak ada).
+- `POST /testing/reset` hanya menghapus dan men-seed ulang baris dengan `sandbox_id` pemanggil (termasuk `wallet_transactions`); data milik sandbox lain (`sb-1` vs `sb-2`) tidak boleh tersentuh sama sekali.
+- Data seed deterministik mencakup: 3 akun (`member1@twe.test`, `member2@twe.test`, `approver@twe.test`), entri `INITIAL_CREDIT` (`Rp 1.000.000`) untuk akun `MEMBER`, 12 ruang di 4 kota (`Jakarta`, `Bandung`, `Yogyakarta`, `Surabaya`), dan 5 skenario voucher (`HEMAT20`, `EXPIRED10`, `HABIS50`, `MIN1JT`, plus `TIDAKADA` yang sengaja tidak ada).
+- Sandbox worker selain `"default"` yang berusia lebih dari `SANDBOX_TTL_HOURS` (default `24` jam) dibersihkan otomatis oleh `pruneStaleSandboxes`.
 
 ### Acceptance Criteria (Given / When / Then)
 - **Happy Path:**
@@ -116,4 +118,4 @@ Sebagai **QA Engineer yang menjalankan test paralel**, saya ingin setiap worker/
 - Uji dua request paralel ke `sb-1` dan `sb-2` memakai `Promise.all` untuk memastikan nol race condition dan nol kebocoran data lintas sandbox.
 
 ### Completion Note
-Implementasi selesai pada `src/server/middleware.ts`, `src/server/db.ts`, `src/server/seed.ts`, dan `src/server/crypto.ts`. Hash password akun seed di-cache sekali per proses sehingga `POST /testing/reset` berjalan dalam ~1–3ms (<100ms). Isolasi konkuren `sb-1` vs `sb-2` terverifikasi hijau di `tests/sandbox-parallel.test.ts`.
+Implementasi selesai pada `src/server/middleware.ts`, `src/server/db.ts`, `src/server/seed.ts`, `src/server/index.ts`, dan `src/server/crypto.ts`. Hash password akun seed di-cache sekali per proses sehingga `POST /testing/reset` berjalan dalam ~1–3ms (<100ms), mencakup 12 ruang di 4 kota + `INITIAL_CREDIT` pada `wallet_transactions` serta pembersihan periodik `pruneStaleSandboxes`. Isolasi konkuren `sb-1` vs `sb-2` dan pruning terverifikasi hijau di `tests/sandbox-parallel.test.ts`.

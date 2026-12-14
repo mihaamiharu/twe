@@ -5,45 +5,50 @@
 
 ---
 
-## SUT-11 — Validasi Voucher (5 Kombinasi DDT) & Potong Saldo Wallet
+## SUT-11 — Validasi & Pratinjau Voucher (`POST /vouchers/preview`), Potong Saldo & Wallet Ledger (`GET /wallet/transactions`)
 **Status:** `Done`
 
 ### User Story
-Sebagai **MEMBER**, saya ingin memasukkan kode voucher saat membuat booking agar memperoleh potongan harga yang valid dan saldo wallet saya terpotong akurat.
+Sebagai **MEMBER**, saya ingin menyimulasikan kode voucher sebelum submit (`POST /vouchers/preview`), memotong saldo secara atomik saat booking, dan memantau riwayat mutasi saldo saya lewat `GET /wallet/transactions`.
 
 ### Business Rules & Edge Cases
 - Kode voucher opsional; jika dikirim string kosong/whitespace diabaikan (dianggap tanpa voucher). Jika diisi, dinormalisasi `.trim().toUpperCase()`.
+- **`POST /vouchers/preview`:** Membutuhkan Bearer JWT (`401` jika guest), memvalidasi `spaceId` (`404` jika tidak ada), `startTime`/`endTime` (`422` jika invalid/`endTime <= startTime`), serta 5 skenario DDT voucher di bawah. Mengembalikan `{ valid: true, voucher, hours, subtotal, discount, totalAmount, requiresApproval }` **tanpa** mengurangi kuota voucher atau saldo wallet.
 - 5 skenario voucher wajib (Data-Driven Testing JSON):
-  1. `HEMAT20` (valid, `PERCENT 20%`, `minSpend: 200000`, `quota: 5`, `expiresAt: 2099`) → `201`, diskon 20%, kuota berkurang 1.
+  1. `HEMAT20` (valid, `PERCENT 20%`, `minSpend: 200000`, `quota: 5`, `expiresAt: 2099`) → `201`/`200`, diskon 20%, kuota berkurang 1 hanya saat `POST /bookings`.
   2. `EXPIRED10` (`expiresAt: 2020`) → `422` (`Voucher sudah kedaluwarsa.`).
   3. `HABIS50` (`quota: 0`) → `422` (`Kuota voucher sudah habis.`).
-  4. `MIN1JT` (`minSpend: 1000000`) → `422` (`Minimal transaksi untuk voucher ini adalah Rp 1.000.000.`) jika `subtotal < 1000000`.
+  4. `MIN1JT` (`minSpend: 1000000`) → `422` (`Minimal transaksi untuk voucher ini Rp 1.000.000.`) jika `subtotal < 1000000`.
   5. `TIDAKADA` (tidak terdaftar) → `422` (`Kode voucher tidak ditemukan.`).
-- Pengecekan saldo wallet: jika `user.walletBalance < totalAmount` → **`422`** (`Saldo wallet tidak mencukupi.`).
-- Pemotongan saldo wallet dan pengurangan kuota voucher terjadi secara atomik bersama insert booking.
+- Pengecekan saldo wallet: jika `user.walletBalance < totalAmount` → **`422`** (`Saldo wallet belum cukup untuk booking ini.`).
+- **`GET /wallet/transactions`:** Membutuhkan Bearer JWT (`401` jika guest), mengembalikan `{ balance, items }` terurut terbaru lebih dulu dengan tipe mutasi `INITIAL_CREDIT` (`+1.000.000` saat seed & register), `BOOKING_DEBIT` (`-totalAmount`), `BOOKING_REFUND_CANCEL` (`+totalAmount`), dan `BOOKING_REFUND_REJECT` (`+totalAmount`) lengkap dengan `balanceAfter`.
 
 ### Acceptance Criteria (Given / When / Then)
 - **Happy Path:**
-  - **Given** `member1` memesan `space-jkt-merdeka` 2 jam (`subtotal: 300000`) dengan `voucherCode: "HEMAT20"`
-  - **When** `POST /bookings` dipanggil
-  - **Then** status `201`, `discount: 60000`, `totalAmount: 240000`, saldo `member1` menjadi `760000`, dan kuota `HEMAT20` berkurang dari `5` ke `4`.
+  - **Given** `member1` menyimulasikan `HEMAT20` pada `space-jkt-merdeka` 2 jam via `POST /vouchers/preview`
+  - **Then** status `200` dengan `discount: 60000`, `totalAmount: 240000`, `requiresApproval: false`, dan kuota `HEMAT20` tetap `5` serta saldo tetap `1000000`.
+  - **When** `POST /bookings` dipanggil dengan payload sama
+  - **Then** status `201`, saldo `member1` menjadi `760000`, kuota `HEMAT20` berkurang dari `5` ke `4`, dan `GET /wallet/transactions` mencatat `BOOKING_DEBIT` (`-240000`, `balanceAfter: 760000`).
 - **Negative / Validation Cases:**
-  - **When** `POST /bookings` memakai `EXPIRED10`, `HABIS50`, `MIN1JT` (subtotal `300000`), atau `TIDAKADA`
+  - **When** `POST /vouchers/preview` atau `POST /bookings` memakai `EXPIRED10`, `HABIS50`, `MIN1JT` (subtotal `300000`), atau `TIDAKADA`
   - **Then** server mengembalikan `422` dengan error pada `errors.voucherCode`, saldo wallet & kuota tidak berubah.
+  - **When** `POST /vouchers/preview` atau `GET /wallet/transactions` dipanggil tanpa token
+  - **Then** server mengembalikan `401`.
   - **When** `member1` memesan `space-jkt-sudirman` 3 jam (`subtotal: 1050000`) tanpa voucher saat saldo `1000000`
-  - **Then** server mengembalikan `422` (`Saldo wallet tidak mencukupi.`).
+  - **Then** server mengembalikan `422` (`Saldo wallet belum cukup untuk booking ini.`).
 - **Side Effects:**
   - Pemakaian voucher `HEMAT20` sebanyak 5 kali berturut-turut akan membuat pemakaian ke-6 ditolak `422` (`Kuota voucher sudah habis.`).
 
 ### Contract Snapshot
-- Field `POST /bookings`: `voucherCode?: string`
-- Field Response `201`: `subtotal`, `discount`, `totalAmount`, `voucherCode`
+- `POST /vouchers/preview`: `{ spaceId, startTime, endTime, voucherCode }` → `200 VoucherPreviewResponse` | `401` | `404` | `422`
+- `GET /wallet/transactions` → `200 { balance, items: WalletTransaction[] }` | `401`
+- Field `POST /bookings`: `voucherCode?: string` → `subtotal`, `discount`, `totalAmount`, `voucherCode`
 
 ### QA Testing Notes
-- Ideal untuk JSON Data-Driven Testing (Sesi 6) dengan 5 baris kombinasi voucher pada file `data/vouchers.json`.
+- Ideal untuk JSON Data-Driven Testing (Sesi 6) dengan 5 baris kombinasi voucher pada file `data/vouchers.json`, plus verifikasi *read-only* `POST /vouchers/preview` dan konsistensi `balanceAfter` pada `GET /wallet/transactions`.
 
 ### Completion Note
-Implementasi selesai pada `src/server/routes/bookings.ts` dan `src/server/seed.ts`. Seluruh 5 skenario DDT (`HEMAT20`, `EXPIRED10`, `HABIS50`, `MIN1JT`, `TIDAKADA`), pengecekan kuota habis setelah pemakaian ke-5, dan validasi saldo kurang (`422`) terverifikasi di `tests/api.test.ts` dan `starter-playwright/tests/api/vouchers-ddt.spec.ts`.
+Implementasi selesai pada `src/server/vouchers.ts`, `src/server/routes/vouchers.ts`, `src/server/routes/wallet.ts`, `src/server/routes/bookings.ts`, `src/server/routes/auth.ts`, dan `src/server/seed.ts`. Seluruh 5 skenario DDT, endpoint `POST /vouchers/preview` (*non-mutating*), ledger `GET /wallet/transactions`, kuota habis setelah pemakaian ke-5, serta validasi saldo kurang (`422`) terverifikasi di `tests/api.test.ts` dan `starter-playwright/tests/api/vouchers-ddt.spec.ts`.
 
 ---
 
@@ -61,7 +66,7 @@ Sebagai **APPROVER**, saya ingin menyetujui atau menolak booking bernilai `>= Rp
 - Pada `Reject`:
   - Body `{ reason: string }` wajib diisi (kosong atau hanya spasi → **`422`**).
   - Status berubah menjadi `REJECTED`, `rejectionReason` disimpan (trimmed).
-  - Rollback atomik: kembalikan saldo `totalAmount` ke wallet `MEMBER`, kembalikan kuota voucher (`+1`) bila dipakai, bebaskan slot jadwal, dan buat notifikasi ke `MEMBER` yang mencantumkan teks alasan penolakan.
+  - Rollback atomik: kembalikan saldo `totalAmount` ke wallet `MEMBER`, catat mutasi `BOOKING_REFUND_REJECT` di `wallet_transactions`, kembalikan kuota voucher (`+1`) bila dipakai, bebaskan slot jadwal, dan buat notifikasi ke `MEMBER` yang mencantumkan teks alasan penolakan.
 - Pada `Approve`:
   - Status berubah menjadi `CONFIRMED`, `approvedBy` menyimpan ID `APPROVER`, dan buat notifikasi persetujuan ke `MEMBER`.
 

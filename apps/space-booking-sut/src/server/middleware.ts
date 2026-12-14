@@ -41,7 +41,8 @@ export function createSandboxMiddleware(db: Database): MiddlewareHandler<AppEnv>
       pathname === '/openapi.json' ||
       pathname === '/docs' ||
       pathname === '/testing/reset' ||
-      pathname.startsWith('/assets/');
+      pathname.startsWith('/assets/') ||
+      pathname.startsWith('/images/');
 
     if (!isStaticOrMeta) {
       await ensureSandboxSeeded(db, sandboxId);

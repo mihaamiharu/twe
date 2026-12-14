@@ -17,7 +17,10 @@ export default defineConfig({
       '/docs': 'http://localhost:4000',
       '/testing': 'http://localhost:4000',
       '/auth': 'http://localhost:4000',
+      '/vouchers': 'http://localhost:4000',
+      '/wallet': 'http://localhost:4000',
       '/notifications': 'http://localhost:4000',
+      '/images': 'http://localhost:4000',
     },
   },
 });

@@ -52,7 +52,7 @@ export function LoginPage() {
       <section className="auth-showcase" aria-label="Informasi platform">
         <div>
           <span className="brand-tag" style={{ display: 'inline-block', marginBottom: 14 }}>
-            TWE Space · Labs
+            TWE Space
           </span>
           <h2>Booking ruang meeting & approval tim, semua di satu tempat</h2>
           <p>
@@ -64,10 +64,10 @@ export function LoginPage() {
             <div className="auth-feature-item">
               <Building2 size={18} color="#5eead4" aria-hidden="true" />
               <div>
-                <strong>Tersedia di 3 Kota</strong>
+                <strong>Tersedia di 4 Kota</strong>
                 <div style={{ color: '#cbd5e1' }}>
-                  Jakarta, Bandung, dan Yogyakarta. Langsung cek slot kosong di tanggal yang kamu
-                  mau.
+                  Jakarta, Bandung, Yogyakarta, dan Surabaya. Langsung cek slot kosong di tanggal
+                  yang kamu mau.
                 </div>
               </div>
             </div>

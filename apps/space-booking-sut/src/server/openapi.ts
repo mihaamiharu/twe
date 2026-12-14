@@ -36,7 +36,23 @@ export function buildOpenApiSpec(serverUrl = '/'): Record<string, unknown> {
 
   const spaceSchema = {
     type: 'object',
-    required: ['id', 'name', 'city', 'address', 'capacity', 'hourlyRate', 'facilities', 'description'],
+    required: [
+      'id',
+      'name',
+      'city',
+      'address',
+      'capacity',
+      'hourlyRate',
+      'facilities',
+      'description',
+      'category',
+      'floor',
+      'rating',
+      'reviewCount',
+      'operatingHours',
+      'imageUrl',
+      'cancellationPolicy',
+    ],
     properties: {
       id: { type: 'string', example: 'space-jkt-merdeka' },
       name: { type: 'string', example: 'Ruang Merdeka' },
@@ -46,6 +62,16 @@ export function buildOpenApiSpec(serverUrl = '/'): Record<string, unknown> {
       hourlyRate: { type: 'integer', example: 150000 },
       facilities: { type: 'array', items: { type: 'string' } },
       description: { type: 'string' },
+      category: { type: 'string', example: 'Meeting Room' },
+      floor: { type: 'string', example: 'Lantai 12' },
+      rating: { type: 'number', example: 4.8 },
+      reviewCount: { type: 'integer', example: 32 },
+      operatingHours: { type: 'string', example: '08:00–21:00 WIB' },
+      imageUrl: { type: 'string', example: '/images/spaces/space-jkt-merdeka.webp' },
+      cancellationPolicy: {
+        type: 'string',
+        example: 'Gratis batal sebelum jadwal dimulai; saldo & kuota voucher kembali otomatis.',
+      },
       bookedSlots: {
         type: 'array',
         items: {
@@ -64,6 +90,7 @@ export function buildOpenApiSpec(serverUrl = '/'): Record<string, unknown> {
     type: 'object',
     required: [
       'id',
+      'bookingCode',
       'spaceId',
       'spaceName',
       'spaceCity',
@@ -74,6 +101,7 @@ export function buildOpenApiSpec(serverUrl = '/'): Record<string, unknown> {
       'startTime',
       'endTime',
       'attendees',
+      'purpose',
       'subtotal',
       'discount',
       'totalAmount',
@@ -86,6 +114,7 @@ export function buildOpenApiSpec(serverUrl = '/'): Record<string, unknown> {
     ],
     properties: {
       id: { type: 'string' },
+      bookingCode: { type: 'string', example: 'BK-A1B2C3' },
       spaceId: { type: 'string', example: 'space-jkt-merdeka' },
       spaceName: { type: 'string', example: 'Ruang Merdeka' },
       spaceCity: { type: 'string', example: 'Jakarta' },
@@ -96,6 +125,7 @@ export function buildOpenApiSpec(serverUrl = '/'): Record<string, unknown> {
       startTime: { type: 'string', example: '09:00' },
       endTime: { type: 'string', example: '11:00' },
       attendees: { type: 'integer', example: 4 },
+      purpose: { type: 'string', nullable: true, example: 'Sprint Planning Q3' },
       subtotal: { type: 'integer', example: 300000 },
       discount: { type: 'integer', example: 60000 },
       totalAmount: { type: 'integer', example: 240000 },
@@ -135,15 +165,62 @@ export function buildOpenApiSpec(serverUrl = '/'): Record<string, unknown> {
     },
   };
 
+  const walletTransactionSchema = {
+    type: 'object',
+    required: ['id', 'userId', 'bookingId', 'type', 'amount', 'balanceAfter', 'description', 'createdAt'],
+    properties: {
+      id: { type: 'string' },
+      userId: { type: 'string' },
+      bookingId: { type: 'string', nullable: true },
+      type: {
+        type: 'string',
+        enum: [
+          'INITIAL_CREDIT',
+          'BOOKING_DEBIT',
+          'BOOKING_REFUND_CANCEL',
+          'BOOKING_REFUND_REJECT',
+        ],
+      },
+      amount: { type: 'integer', example: -240000 },
+      balanceAfter: { type: 'integer', example: 760000 },
+      description: { type: 'string', example: 'Booking BK-A1B2C3 — Ruang Merdeka' },
+      createdAt: { type: 'string', format: 'date-time' },
+    },
+  };
+
+  const voucherPreviewResponseSchema = {
+    type: 'object',
+    required: ['valid', 'voucher', 'hours', 'subtotal', 'discount', 'totalAmount', 'requiresApproval'],
+    properties: {
+      valid: { type: 'boolean', example: true },
+      voucher: {
+        type: 'object',
+        required: ['code', 'type', 'value', 'minSpend', 'remainingQuota'],
+        properties: {
+          code: { type: 'string', example: 'HEMAT20' },
+          type: { type: 'string', enum: ['PERCENT', 'FIXED'] },
+          value: { type: 'integer', example: 20 },
+          minSpend: { type: 'integer', example: 200000 },
+          remainingQuota: { type: 'integer', example: 5 },
+        },
+      },
+      hours: { type: 'number', example: 2 },
+      subtotal: { type: 'integer', example: 300000 },
+      discount: { type: 'integer', example: 60000 },
+      totalAmount: { type: 'integer', example: 240000 },
+      requiresApproval: { type: 'boolean', example: false },
+    },
+  };
+
   const errRef = { $ref: '#/components/schemas/ErrorResponse' };
 
   return {
     openapi: '3.0.3',
     info: {
       title: 'TWE Labs — Space Booking SUT API',
-      version: '1.0.0',
+      version: '2.0.0',
       description:
-        'Target latihan API & Web Hybrid Automation untuk kelas Ngulik Playwright (Batch 1) dan Ngulik Maestro. Mendukung isolasi per X-Sandbox-Id dan reset deterministik lewat POST /testing/reset.',
+        'Target latihan API & Web Hybrid Automation untuk kelas Ngulik Playwright (v2.0.0) dan Ngulik Maestro. Mendukung isolasi per X-Sandbox-Id dan reset deterministik lewat POST /testing/reset.',
     },
     servers: [{ url: serverUrl }],
     components: {
@@ -160,6 +237,8 @@ export function buildOpenApiSpec(serverUrl = '/'): Record<string, unknown> {
         Space: spaceSchema,
         Booking: bookingSchema,
         Notification: notificationSchema,
+        WalletTransaction: walletTransactionSchema,
+        VoucherPreviewResponse: voucherPreviewResponseSchema,
       },
     },
     paths: {
@@ -314,13 +393,31 @@ export function buildOpenApiSpec(serverUrl = '/'): Record<string, unknown> {
       '/spaces': {
         get: {
           tags: ['Spaces'],
-          summary: 'Daftar katalog ruang dengan filter city, minCapacity, date, q',
+          summary: 'Daftar katalog ruang dengan filter, sorting, dan paginasi opsional',
           parameters: [
             sandboxHeaderParam,
             { name: 'city', in: 'query', schema: { type: 'string', example: 'Jakarta' } },
+            { name: 'category', in: 'query', schema: { type: 'string', example: 'Meeting Room' } },
             { name: 'minCapacity', in: 'query', schema: { type: 'integer', minimum: 1, example: 6 } },
             { name: 'date', in: 'query', schema: { type: 'string', example: '2027-06-15' } },
             { name: 'q', in: 'query', schema: { type: 'string', example: 'Merdeka' } },
+            {
+              name: 'facility',
+              in: 'query',
+              description: 'Filter fasilitas (bisa dipisah koma atau diulang; semua fasilitas harus dimiliki ruang)',
+              schema: { type: 'string', example: 'Whiteboard,Smart TV' },
+            },
+            {
+              name: 'sort',
+              in: 'query',
+              schema: {
+                type: 'string',
+                enum: ['featured', 'price_asc', 'price_desc', 'capacity_desc', 'rating_desc'],
+                default: 'featured',
+              },
+            },
+            { name: 'page', in: 'query', schema: { type: 'integer', minimum: 1, example: 1 } },
+            { name: 'limit', in: 'query', schema: { type: 'integer', minimum: 1, maximum: 50, example: 6 } },
           ],
           responses: {
             '200': {
@@ -329,8 +426,13 @@ export function buildOpenApiSpec(serverUrl = '/'): Record<string, unknown> {
                 'application/json': {
                   schema: {
                     type: 'object',
+                    required: ['items', 'total', 'page', 'limit', 'totalPages'],
                     properties: {
                       items: { type: 'array', items: { $ref: '#/components/schemas/Space' } },
+                      total: { type: 'integer', example: 12 },
+                      page: { type: 'integer', example: 1 },
+                      limit: { type: 'integer', example: 6 },
+                      totalPages: { type: 'integer', example: 2 },
                     },
                   },
                 },
@@ -343,14 +445,50 @@ export function buildOpenApiSpec(serverUrl = '/'): Record<string, unknown> {
       '/spaces/{id}': {
         get: {
           tags: ['Spaces'],
-          summary: 'Detail ruang berdasarkan ID',
+          summary: 'Detail ruang berdasarkan ID (opsional ?date=YYYY-MM-DD untuk bookedSlots)',
           parameters: [
             sandboxHeaderParam,
             { name: 'id', in: 'path', required: true, schema: { type: 'string', example: 'space-jkt-merdeka' } },
+            { name: 'date', in: 'query', required: false, schema: { type: 'string', example: '2028-06-15' } },
           ],
           responses: {
             '200': { description: 'Detail ruang', content: { 'application/json': { schema: { $ref: '#/components/schemas/Space' } } } },
             '404': { description: 'Ruang tidak ditemukan', content: { 'application/json': { schema: errRef } } },
+            '422': { description: 'Parameter date tidak valid', content: { 'application/json': { schema: errRef } } },
+          },
+        },
+      },
+      '/vouchers/preview': {
+        post: {
+          tags: ['Vouchers'],
+          summary: 'Validasi kode voucher dan hitung simulasi diskon tanpa mengubah kuota/saldo',
+          security: [{ bearerAuth: [] }],
+          parameters: [sandboxHeaderParam],
+          requestBody: {
+            required: true,
+            content: {
+              'application/json': {
+                schema: {
+                  type: 'object',
+                  required: ['spaceId', 'startTime', 'endTime', 'voucherCode'],
+                  properties: {
+                    spaceId: { type: 'string', example: 'space-jkt-merdeka' },
+                    startTime: { type: 'string', example: '09:00' },
+                    endTime: { type: 'string', example: '11:00' },
+                    voucherCode: { type: 'string', example: 'HEMAT20' },
+                  },
+                },
+              },
+            },
+          },
+          responses: {
+            '200': {
+              description: 'Pratinjau voucher valid',
+              content: { 'application/json': { schema: { $ref: '#/components/schemas/VoucherPreviewResponse' } } },
+            },
+            '401': { description: 'Unauthenticated', content: { 'application/json': { schema: errRef } } },
+            '404': { description: 'Ruang tidak ditemukan', content: { 'application/json': { schema: errRef } } },
+            '422': { description: 'Validasi payload atau voucher gagal', content: { 'application/json': { schema: errRef } } },
           },
         },
       },
@@ -373,6 +511,7 @@ export function buildOpenApiSpec(serverUrl = '/'): Record<string, unknown> {
                     startTime: { type: 'string', example: '09:00' },
                     endTime: { type: 'string', example: '11:00' },
                     attendees: { type: 'integer', minimum: 1, example: 4 },
+                    purpose: { type: 'string', maxLength: 200, example: 'Sprint Review Tim Produk' },
                     voucherCode: { type: 'string', example: 'HEMAT20' },
                   },
                 },
@@ -401,6 +540,12 @@ export function buildOpenApiSpec(serverUrl = '/'): Record<string, unknown> {
                 type: 'string',
                 enum: ['PENDING_APPROVAL', 'CONFIRMED', 'REJECTED', 'CANCELLED'],
               },
+            },
+            {
+              name: 'q',
+              in: 'query',
+              description: 'Cari berdasarkan bookingCode, nama/kota ruang, nama/email pemesan, atau keperluan',
+              schema: { type: 'string', example: 'Sudirman' },
             },
           ],
           responses: {
@@ -524,6 +669,32 @@ export function buildOpenApiSpec(serverUrl = '/'): Record<string, unknown> {
           },
         },
       },
+      '/wallet/transactions': {
+        get: {
+          tags: ['Wallet'],
+          summary: 'Riwayat mutasi saldo wallet milik user yang login (terbaru lebih dulu)',
+          security: [{ bearerAuth: [] }],
+          parameters: [sandboxHeaderParam],
+          responses: {
+            '200': {
+              description: 'Saldo terkini dan riwayat mutasi wallet',
+              content: {
+                'application/json': {
+                  schema: {
+                    type: 'object',
+                    required: ['balance', 'items'],
+                    properties: {
+                      balance: { type: 'integer', example: 760000 },
+                      items: { type: 'array', items: { $ref: '#/components/schemas/WalletTransaction' } },
+                    },
+                  },
+                },
+              },
+            },
+            '401': { description: 'Unauthenticated', content: { 'application/json': { schema: errRef } } },
+          },
+        },
+      },
       '/notifications': {
         get: {
           tags: ['Notifications'],
@@ -595,7 +766,7 @@ export function renderSwaggerHtml(): string {
 </head>
 <body>
   <div class="twe-topbar">
-    <div><strong>TWE Labs — Space Booking SUT</strong> · API Reference (Batch 1)</div>
+    <div><strong>TWE Labs — Space Booking SUT</strong> · API Reference (v2.0.0)</div>
     <div>
       <a href="/spaces">Buka Web UI</a>
       <a href="/openapi.json">OpenAPI JSON</a>

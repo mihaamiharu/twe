@@ -5,6 +5,33 @@
 
 ---
 
+## Release `v2.0.0` — Production-Grade Experience
+
+### Konteks Perubahan
+Setelah rilis `v1.1.0` sukses memvalidasi alur inti dan realistic locators, versi `v2.0.0` menghadirkan peningkatan menyeluruh pada katalog ruang, fitur pra-booking, transparansi saldo wallet, serta estetika aplikasi SaaS siap produksi tanpa mengorbankan determinisme test maupun kompatibilitas mundur *starter repo*:
+
+1. **Katalog 12 Ruang di 4 Kota & Foto Lokal WebP:**
+   - Memperluas seed katalog dari 5 ruang (3 kota) menjadi **12 ruang di 4 kota** (`Jakarta`, `Bandung`, `Yogyakarta`, `Surabaya`) dan 5 kategori (`Meeting Room`, `Creative Studio`, `Boardroom`, `Focus Pod`, `Auditorium`) lengkap dengan atribut `category`, `floor`, `rating`, `reviewCount`, `operatingHours`, `imageUrl`, dan `cancellationPolicy` (`src/server/seed.ts`, `src/server/db.ts`).
+   - Menambahkan 12 aset foto lokal `.webp` (`src/client/public/images/spaces/*.webp`) yang disajikan aman oleh `src/server/app.ts` di `/images/*` (prioritas `dist/client/images`, fallback `src/client/public/images`, dan proteksi *path traversal*).
+   - `GET /spaces` diperkaya dengan filter `category`, multi-`facility` (dipisah koma maupun query berulang), `sort` (`featured`, `price_asc`, `price_desc`, `capacity_desc`, `rating_desc`), serta paginasi server-side opsional (`page`, `limit`, respon `{ items, total, page, limit, totalPages }`). Tanpa `page`/`limit`, seluruh item yang cocok dikembalikan untuk menjaga kompatibilitas API & starter test.
+2. **Halaman Detail Ruang (`/spaces/:id`) & Slot Availability Checker:**
+   - `GET /spaces/:id` kini mendukung `?date=YYYY-MM-DD` opsional untuk mengembalikan `bookedSlots` aktif (`422` bila format `date` invalid) serta *content negotiation* `Accept: text/html` agar navigasi langsung ke `/spaces/:id` menyajikan SPA.
+   - Menambahkan halaman `src/client/pages/SpaceDetailPage.tsx` dengan `<nav aria-label="Breadcrumb">`, hero foto ruang, metadata lengkap, kebijakan pembatalan, pemilih jadwal interaktif **`Cek Ketersediaan Slot`** (`Tersedia` / `Terisi`), penanganan `404` (`Ruang tidak ditemukan`), dan tombol sticky `Pesan Ruang` menggunakan komponen bersama `BookingDrawer.tsx`.
+3. **Pratinjau Voucher (`POST /vouchers/preview`), `bookingCode` & `purpose`:**
+   - Menambahkan endpoint `POST /vouchers/preview` (`src/server/routes/vouchers.ts`, `src/server/vouchers.ts`) untuk menyimulasikan validasi 5 skenario DDT dan menghitung `discount`, `totalAmount`, serta `requiresApproval` secara *read-only* tanpa menyentuh kuota voucher atau saldo wallet.
+   - Menambahkan `bookingCode` (`BK-XXXXXX`) dan field opsional `purpose` (`Keperluan Meeting`, maks. 200 karakter → `422` bila lebih) pada `POST /bookings`, plus tombol **`Terapkan`** & **`Hapus`** voucher di `BookingDrawer.tsx` beserta evaluasi dinamis peringatan `PENDING_APPROVAL` berdasarkan total bersih efektif.
+4. **Wallet Transactions Ledger (`GET /wallet/transactions`) & Pencarian Approval (`GET /bookings?q=`):**
+   - Menambahkan tabel `wallet_transactions` dan endpoint `GET /wallet/transactions` (`src/server/routes/wallet.ts`) yang mencatat `INITIAL_CREDIT` (`+1.000.000` saat seed & register), `BOOKING_DEBIT`, `BOOKING_REFUND_CANCEL`, dan `BOOKING_REFUND_REJECT` beserta `balanceAfter`.
+   - Menambahkan panel **`Riwayat Saldo`** dan modal **`Detail Booking`** di `/bookings`, serta search bar **`Cari Pengajuan`** (`GET /bookings?q=...`) dan modal **`Detail Pengajuan Booking`** di `/approvals`.
+5. **Polish Header/Footer (`Layout.tsx`) & OpenAPI v2.0.0:**
+   - Merapikan `<header>` (`TWE Space` bersih tanpa `Labs`, `Sandbox:`, atau `API Docs`) dan memindahkan informasi operasional 4 kota, kebijakan pembatalan, tautan `API Docs`/`OpenAPI`, dan indikator `Sandbox: <id>` ke `<footer>` (`role="contentinfo"`).
+   - Memperbarui `src/server/openapi.ts` ke versi `2.0.0` termasuk skema `WalletTransaction` dan `VoucherPreviewResponse`.
+6. **Ekspansi QA Test Suite & Sinkronisasi Linear Docs:**
+   - Memperluas [tests/api.test.ts](../../tests/api.test.ts) dan [tests/sandbox-parallel.test.ts](../../tests/sandbox-parallel.test.ts) hingga **21 test case (473 `expect()` assertions)** dan [tests/e2e/hybrid-smoke.spec.ts](../../tests/e2e/hybrid-smoke.spec.ts) menjadi **7 skenario Playwright Chromium paralel**.
+   - Memverifikasi kompatibilitas penuh `starter-playwright/` (`npx tsc --noEmit` 0 errors dan **8/8 passed** terhadap server v2.0.0), serta menyelaraskan seluruh dokumen `docs/linear/*` dan `issues/M3..M6`.
+
+---
+
 ## Release `v1.1.0` — Production UI/UX & Realistic Locator Revamp
 
 ### Konteks Perubahan

@@ -33,7 +33,7 @@ Sebagai **QA Lead**, saya ingin memiliki API test suite lengkap dan uji isolasi 
 - Pastikan setiap test case memverifikasi nilai bisnis (saldo, status, kuota, notifikasi), bukan sekadar `expect(res.status).toBe(200)`.
 
 ### Completion Note
-Implementasi selesai pada `tests/api.test.ts` dan `tests/sandbox-parallel.test.ts`. Seluruh 13 test case (184 assertions) mencakup `200`, `201`, `401`, `403` (RBAC & IDOR), `404`, `409` (termasuk concurrent duplicate registration race), `422`, rollback saldo/voucher/slot, dan isolasi paralel `sb-1` vs `sb-2` lulus hijau 100% (`POST /testing/reset` < 3ms).
+Implementasi v2.0.0 selesai pada `tests/api.test.ts` dan `tests/sandbox-parallel.test.ts`. Seluruh **21 test case (473 `expect()` assertions)** mencakup 12 ruang di 4 kota, filter `category` / multi-`facility` / `sort` / `page` & `limit`, `GET /spaces/:id?date=` (`bookedSlots` & SPA HTML), static WebP `/images/spaces/*` + *path traversal* guard, `POST /vouchers/preview`, `bookingCode` (`BK-...`) & `purpose`, `GET /wallet/transactions` (`INITIAL_CREDIT`, `BOOKING_DEBIT`, `BOOKING_REFUND_CANCEL`, `BOOKING_REFUND_REJECT`), `GET /bookings?q=...`, `200`–`422`, rollback saldo/voucher/slot, dan isolasi paralel `sb-1` vs `sb-2` (termasuk `wallet_transactions`) lulus hijau 100% (`POST /testing/reset` < 5ms).
 
 ---
 
@@ -47,10 +47,13 @@ Sebagai **Instruktur & QA**, saya ingin menjalankan Playwright Hybrid E2E smoke 
 - Menggunakan custom fixtures dengan isolasi `X-Sandbox-Id` dinamis dan `ctx.dispose()` saat teardown.
 - Tanpa `waitForTimeout` dan tanpa XPath/CSS rapuh (menggunakan *scoping* produksi: `getByRole('row').filter(...)`, `getByRole('dialog')`, `getByRole('tab')`, `getByRole('article').filter(...)`).
 - Skenario E2E wajib:
-  1. Seed booking `>= Rp 500.000` (`PENDING_APPROVAL`) via API sebagai `MEMBER` → login `APPROVER` di Chromium `/approvals` → `Approve` baris tabel + cek tab `Riwayat Keputusan` → logout via Account Menu → verifikasi status `CONFIRMED` & notifikasi di UI maupun API.
+  1. Seed booking `>= Rp 500.000` (`PENDING_APPROVAL`) via API sebagai `MEMBER` → login `APPROVER` di Chromium `/approvals` → `Approve` baris tabel + cek tab `Riwayat` → logout via Account Menu → verifikasi status `CONFIRMED` & notifikasi di UI maupun API.
   2. Seed booking `>= Rp 500.000` dengan voucher `HEMAT20` via API → login `APPROVER` → klik `Reject` → uji validasi alasan kosong di dalam `Reject` modal → isi alasan & `Tolak Booking` → verifikasi status `REJECTED`, alasan tampil di `/bookings`, saldo wallet & kuota voucher kembali, slot jadwal bebas.
   3. Intersepsi `page.route()` menyimulasikan HTTP `500` dan empty list pada `GET /spaces` → verifikasi pesan error ramah tampil di `role="alert"` dan empty state di `role="status"`.
   4. Flow Web UI `MEMBER`: buka Booking Drawer di `/spaces` → buat booking → cek Header Notification Bell popover → navigasi ke `/bookings` → tandai dibaca → batalkan via Cancel Confirmation Modal → cek tab `CANCELLED` & refund wallet.
+  5. Katalog & Layout v2.0.0: verifikasi `<header>` bersih (`TWE Space` tanpa `Labs`/`API Docs`/`Sandbox:`) vs `<footer>` (`API Docs`, `OpenAPI`, `Sandbox:`), paginasi `Menampilkan 1–6 dari 12 ruang` → halaman 2 (`7–12`), chip `Surabaya`, sorting (`Urutkan`), chip multi-`Fasilitas`, dan foto `.webp` termuat (`naturalWidth > 0`).
+  6. Halaman Detail `/spaces/:id`, Voucher Preview & Ledger: navigasi `Lihat Detail`, breadcrumb, `Cek Ketersediaan Slot`, booking langsung dari detail page memakai `Keperluan Meeting` + `Terapkan` (`EXPIRED10` alert & `HEMAT20` preview + evaluasi dinamis peringatan `>= Rp 500.000`), receipt `bookingCode`/`purpose`, modal `Detail` & `Batalkan` di `/bookings`, serta verifikasi ledger `Riwayat Saldo`.
+  7. Approvals Search & Detail Modal: search bar `Cari Pengajuan` (`GET /bookings?q=...`) di `/approvals`, `bookingCode` & `purpose` di tabel, modal `Detail Pengajuan Booking`, `Reject` & `Approve`, serta `Refund Penolakan` di `Riwayat Saldo`.
 
 ### Acceptance Criteria (Given / When / Then)
 - **Happy Path:**
@@ -70,7 +73,7 @@ Sebagai **Instruktur & QA**, saya ingin menjalankan Playwright Hybrid E2E smoke 
 - Verifikasi bahwa `extraHTTPHeaders: { 'X-Sandbox-Id': sandboxId }` pada browser context menyinkronkan data yang di-seed lewat `memberApi` secara instan.
 
 ### Completion Note
-Implementasi selesai pada `tests/e2e/playwright.config.ts`, `fixtures.ts`, dan `hybrid-smoke.spec.ts`. Seluruh 4 test Playwright Chromium paralel dengan alur produksi (Booking Drawer, Bell Popover, Account Menu, Status Tabs, Cancel Modal, Approvals Table & Reject Modal) lulus hijau tanpa `waitForTimeout` maupun CSS/XPath rapuh.
+Implementasi v2.0.0 selesai pada `tests/e2e/playwright.config.ts`, `fixtures.ts`, dan `hybrid-smoke.spec.ts`. Seluruh **7 test Playwright Chromium paralel** (4 skenario hybrid smoke dasar + 3 skenario v2.0.0: katalog/paginasi/footer, `/spaces/:id` + voucher preview + `Riwayat Saldo`, serta search/detail `/approvals`) lulus hijau 100% tanpa `waitForTimeout` maupun CSS/XPath rapuh.
 
 ---
 
@@ -105,4 +108,4 @@ Sebagai **peserta Ngulik Playwright Batch 1**, saya ingin starter repo Playwrigh
 - Uji starter repo secara langsung terhadap server SUT lokal sebelum menandai M6 selesai.
 
 ### Completion Note
-Implementasi selesai pada `apps/space-booking-sut/starter-playwright/` (`api` + `chromium`, `package-lock.json`, `.env.example`, GitHub Actions workflow, custom fixtures `ctx.dispose()`, POM tabel/modal pada `ApprovalsPage.ts`, `data/vouchers.json` 5 kombinasi DDT) serta `apps/space-booking-sut/Dockerfile`. Starter repo terverifikasi hijau **8/8 passed** langsung terhadap server SUT lokal.
+Implementasi selesai pada `apps/space-booking-sut/starter-playwright/` (`api` + `chromium`, `package-lock.json`, `.env.example`, GitHub Actions workflow, custom fixtures `ctx.dispose()`, POM tabel/modal pada `ApprovalsPage.ts`, `data/vouchers.json` 5 kombinasi DDT) serta `apps/space-booking-sut/Dockerfile`. Starter repo terverifikasi kompatibel 100% terhadap SUT v2.0.0 (`npx tsc --noEmit` 0 errors dan Playwright suite **8/8 passed**).
